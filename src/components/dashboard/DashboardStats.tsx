@@ -19,8 +19,8 @@ const SCORE_TIER_CLASS: Record<ScoreTier, string> = {
 };
 
 const StatCard = ({ label, value, colorClass }: Readonly<StatCardProps>) => (
-  <Card className="gap-0.5 p-3.5">
-    <p className="text-muted-foreground font-mono text-xs">{label}</p>
+  <Card className="gap-0.5 p-4">
+    <p className="text-muted-foreground text-xs">{label}</p>
     <p className={cn("mt-1 text-2xl font-semibold", colorClass)}>{value}</p>
   </Card>
 );
@@ -32,7 +32,7 @@ export const DashboardStats = ({
     stats.avgMockScore === null ? null : scoreTier(stats.avgMockScore);
 
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <StatCard label="active jobs" value={String(stats.activeJobs)} />
       <StatCard
         label="interviews this week"

@@ -34,7 +34,7 @@ export const Section = ({
 
   return (
     <div className="space-y-1 py-2">
-      <h2 className="text-sm font-bold">{title}</h2>
+      <h2 className="text-sm font-semibold">{title}</h2>
       <div className="bg-muted/50 overflow-hidden rounded-md border text-xs *:py-2 *:text-xs">
         {rows.map((row) =>
           row.changed ? (

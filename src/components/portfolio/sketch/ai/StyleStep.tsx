@@ -13,7 +13,7 @@ export const StyleStep: React.FC<StyleStepProps> = ({
 }) => {
   return (
     <div className="space-y-4">
-      <div className="text-md text-muted-foreground font-bold">
+      <div className="text-md text-muted-foreground font-semibold">
         Choose Aesthetic Theme & Tone
       </div>
 
@@ -22,7 +22,7 @@ export const StyleStep: React.FC<StyleStepProps> = ({
           const isSelected = preset.id === selectedPresetId;
           return (
             <button
-              className={`flex w-full cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+              className={`flex w-full cursor-pointer flex-col justify-between rounded-lg border p-4 text-left transition-all ${
                 isSelected
                   ? "border-primary bg-primary/5 shadow-md"
                   : "border-border bg-card hover:border-primary/50"
@@ -34,7 +34,7 @@ export const StyleStep: React.FC<StyleStepProps> = ({
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-foreground text-sm font-bold">
+                  <span className="text-foreground text-sm font-semibold">
                     {preset.name}
                   </span>
                   <Badge variant="secondary">{preset.badge}</Badge>

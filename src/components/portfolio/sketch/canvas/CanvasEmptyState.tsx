@@ -35,7 +35,7 @@ export const CanvasEmptyState: React.FC<CanvasEmptyStateProps> = ({
 
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-      <div className="border-border bg-card pointer-events-auto max-w-sm space-y-4 rounded-2xl border p-6 text-center shadow-xl backdrop-blur-md">
+      <div className="border-border bg-card pointer-events-auto max-w-sm space-y-4 rounded-xl border p-6 text-center shadow-md backdrop-blur-md">
         <div className="bg-primary/10 text-primary mx-auto flex h-12 w-12 items-center justify-center rounded-xl">
           <BrowsersIcon size={24} weight="duotone" />
         </div>

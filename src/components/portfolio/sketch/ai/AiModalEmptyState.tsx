@@ -10,11 +10,11 @@ export const AiModalEmptyState: React.FC<AiModalEmptyStateProps> = ({
   onCreateFrame,
 }) => (
   <div className="mx-auto max-w-md space-y-4 px-4 py-12 text-center">
-    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-500">
+    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
       <DesktopIcon size={24} />
     </div>
     <div className="space-y-1">
-      <h3 className="text-foreground text-sm font-bold">
+      <h3 className="text-foreground text-sm font-semibold">
         No Artboards on Canvas
       </h3>
       <p className="text-muted-foreground text-xs leading-relaxed">

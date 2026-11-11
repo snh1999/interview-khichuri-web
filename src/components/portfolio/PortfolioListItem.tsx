@@ -79,7 +79,7 @@ export const PortfolioListItem = ({ portfolio }: Readonly<IProps>) => {
   return (
     <div className="border-muted-foreground/25 flex items-center gap-3 rounded-lg border p-3">
       <button
-        className="flex min-w-0 flex-1 items-center gap-3 text-left"
+        className="focus-visible:ring-ring flex min-w-0 flex-1 items-center gap-3 rounded-sm text-left focus-visible:ring-2 focus-visible:outline-none"
         onClick={handleOpen}
         type="button"
       >

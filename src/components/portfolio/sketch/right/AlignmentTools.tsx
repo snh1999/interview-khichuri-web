@@ -27,7 +27,7 @@ export const AlignmentTools: React.FC = () => {
   const handleAlignBottom = () => alignSelectedElements("bottom");
   return (
     <div className="space-y-1.5">
-      <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+      <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
         Align Selection
       </span>
       <div className="border-border/70 bg-muted/40 flex items-center gap-1 rounded-xl border p-1">

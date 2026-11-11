@@ -80,7 +80,7 @@ const EngineOptionCard = ({
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="text-muted-foreground text-[0.7rem] leading-snug">
+      <CardContent className="text-muted-foreground text-xxs leading-snug">
         {description}
       </CardContent>
       {hint === undefined ? null : (
@@ -111,7 +111,9 @@ export const SpokenEngineSection = ({
 
   return (
     <div className="flex flex-col gap-3">
-      <span className="text-base font-bold">Select spoken voice engine</span>
+      <span className="text-base font-semibold">
+        Select spoken voice engine
+      </span>
       <RadioGroup
         className="grid grid-cols-1 gap-3 sm:grid-cols-3"
         onValueChange={handleToggle}

@@ -21,7 +21,7 @@ export const CompanyInfoSection = ({ company }: Readonly<IProps>) => {
   return (
     <Card className="w-full">
       <CardHeader>
-        <h1 className="font-heading text-xl font-medium wrap-break-word">
+        <h1 className="font-heading text-xl font-semibold wrap-break-word">
           {company.name}
         </h1>
         {company.aliases?.length ? (

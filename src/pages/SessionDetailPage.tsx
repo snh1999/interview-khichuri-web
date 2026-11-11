@@ -45,7 +45,7 @@ const SessionDetailContent = () => {
       <SessionInfoSection session={session} />
 
       <Tabs onValueChange={handleTabValueChange} value={currentTab}>
-        <TabsList className="bg-card w-full py-0" variant="line">
+        <TabsList className="w-full" variant="line">
           {TABS.map((tab) => (
             <TabsTrigger key={tab.key} value={tab.key}>
               <tab.icon className="size-4" />

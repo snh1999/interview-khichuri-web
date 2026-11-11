@@ -46,7 +46,7 @@ export const ProfileCard = ({
           className={
             isCompact
               ? "text-foreground text-lg font-semibold"
-              : "text-foreground text-2xl font-bold"
+              : "text-foreground text-2xl font-semibold"
           }
         >
           {user.name}

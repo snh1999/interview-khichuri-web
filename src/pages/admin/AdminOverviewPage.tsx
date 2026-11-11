@@ -34,8 +34,15 @@ const AdminOverviewContent = () => {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="font-heading text-xl font-semibold">Admin Overview</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="font-heading text-2xl font-semibold tracking-tight">
+            Admin Overview
+          </h1>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Health, growth and usage across the product.
+          </p>
+        </div>
         <HealthBadge />
       </div>
 
@@ -121,7 +128,7 @@ const AdminOverviewContent = () => {
 
 const AdminOverviewSkeleton = () => (
   <div aria-busy="true" className="flex flex-col gap-6">
-    <Skeleton className="h-7 w-40" />
+    <Skeleton className="h-8 w-40" />
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {[0, 1, 2, 3].map((card) => (
         <SkeletonCard compact key={card} noFooter>

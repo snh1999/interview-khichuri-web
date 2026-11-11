@@ -326,7 +326,7 @@ export const LiveInterview = ({ interview }: { interview: IInterview }) => {
             {panes.chat ? null : (
               <div className="bg-background shrink-0">
                 <div className="border-border border-t px-4 py-2">
-                  <p className="text-muted-foreground text-[10px] font-medium tracking-wide uppercase">
+                  <p className="text-muted-foreground text-xxs font-medium tracking-wide uppercase">
                     Question
                   </p>
                   <p className="text-sm">{questionText}</p>

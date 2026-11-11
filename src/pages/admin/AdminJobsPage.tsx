@@ -10,10 +10,12 @@ const AdminJobsPage = () => {
   const { currentTab, handleTabChange } = useTabs("all");
 
   return (
-    <div>
-      <div className="mb-6">
-        <h1 className="font-heading text-xl font-semibold">Jobs</h1>
-        <p className="text-muted-foreground text-sm">
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="font-heading text-2xl font-semibold tracking-tight">
+          Jobs
+        </h1>
+        <p className="text-muted-foreground mt-1 text-sm">
           Inspect every crawled job or review failed crawls and retry them.
         </p>
       </div>

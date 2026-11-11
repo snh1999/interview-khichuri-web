@@ -78,7 +78,7 @@ export const LibraryTab: React.FC = () => {
 
   return (
     <div className="flex-1 space-y-4 overflow-y-auto p-3 text-xs">
-      <div className="text-muted-foreground text-xxs px-1 font-bold tracking-wider uppercase">
+      <div className="text-muted-foreground text-xxs px-1 font-semibold tracking-wider uppercase">
         Click to Insert Component
       </div>
 

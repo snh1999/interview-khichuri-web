@@ -10,7 +10,16 @@ const AdminLookupsPage = () => {
   const { currentTab, handleTabChange } = useTabs("roles");
 
   return (
-    <div>
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="font-heading text-2xl font-semibold tracking-tight">
+          Lookups
+        </h1>
+        <p className="text-muted-foreground mt-1 text-sm">
+          Manage the roles, topics and industries used across the app.
+        </p>
+      </div>
+
       <AppErrorSuspense fallback={LookupsPageSkeleton}>
         <Tabs onValueChange={handleTabChange} value={currentTab}>
           <TabsList className="mb-6 w-full">

@@ -91,7 +91,7 @@ const FitScoreCard = ({
           <div className="grid grid-cols-2 gap-2 sm:flex-1 sm:grid-cols-4">
             {cards.map((card) => (
               <div
-                className="bg-muted/60 flex flex-col gap-1 rounded-lg border p-2"
+                className="bg-muted/40 ring-foreground/8 flex flex-col gap-1 rounded-md p-2.5 ring-1"
                 key={card.title}
               >
                 <span className="text-muted-foreground text-xs">

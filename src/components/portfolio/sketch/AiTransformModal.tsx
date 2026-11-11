@@ -327,7 +327,7 @@ export const AiTransformModal: React.FC<AiTransformModalProps> = ({
           selectedPresetId={selectedPresetId}
         />
 
-        <div className="text-md text-muted-foreground font-bold">
+        <div className="text-md text-muted-foreground font-semibold">
           Model Selection & Instructions
         </div>
       </div>

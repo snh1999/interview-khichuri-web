@@ -73,7 +73,7 @@ export const FrameTree: React.FC = () => {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between px-1">
-        <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+        <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
           Artboard Frames ({frameElements.length})
         </span>
       </div>
@@ -141,7 +141,7 @@ export const FrameTree: React.FC = () => {
                     aria-label="Toggle Visibility"
                     className={`cursor-pointer ${
                       frame.visible === false
-                        ? "text-muted-foreground/50"
+                        ? "text-muted-foreground"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                     // biome-ignore lint/performance/noJsxPropsBind: inline handler closes over the mapped element
@@ -168,7 +168,7 @@ export const FrameTree: React.FC = () => {
                     aria-label="Toggle Lock"
                     className={`cursor-pointer ${
                       frame.locked
-                        ? "font-bold text-amber-500"
+                        ? "font-semibold text-amber-500"
                         : "text-muted-foreground hover:text-foreground"
                     }`}
                     // biome-ignore lint/performance/noJsxPropsBind: inline handler closes over the mapped element
@@ -249,7 +249,7 @@ export const FrameTree: React.FC = () => {
                         <div className="flex min-w-0 items-center gap-1.5">
                           {getElementIcon(child)}
                           <span
-                            className={`truncate ${childVisible ? "" : "line-through opacity-50"}`}
+                            className={`truncate ${childVisible ? "" : "text-muted-foreground line-through"}`}
                           >
                             {child.name || child.type}
                           </span>
@@ -260,7 +260,7 @@ export const FrameTree: React.FC = () => {
                             className={
                               childVisible
                                 ? "text-muted-foreground hover:text-foreground"
-                                : "text-muted-foreground/40"
+                                : "text-muted-foreground"
                             }
                             // biome-ignore lint/performance/noJsxPropsBind: inline handler closes over the mapped element
                             onClick={(e) => {
@@ -282,7 +282,7 @@ export const FrameTree: React.FC = () => {
                           <Button
                             className={
                               childLocked
-                                ? "font-bold text-amber-500"
+                                ? "font-semibold text-amber-500"
                                 : "text-muted-foreground hover:text-foreground"
                             }
                             // biome-ignore lint/performance/noJsxPropsBind: inline handler closes over the mapped element

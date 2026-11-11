@@ -31,7 +31,7 @@ const PublicResumeContent = () => {
   const pdfSettings = entry.config.pdfSettings ?? {};
 
   return (
-    <div className="bg-background min-h-screen py-8">
+    <div className="bg-background min-h-screen px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <RenderProvider mode="web" settings={pdfSettings}>
           <ResumeComponent

@@ -46,7 +46,7 @@ export const PortfolioEditorPage = () => {
   }
 
   return (
-    <div className="fixed inset-x-0 top-12 bottom-0 z-40 flex flex-col">
+    <div className="fixed inset-x-0 top-14 bottom-0 z-40 flex flex-col">
       <PortfolioSketchPage />
     </div>
   );

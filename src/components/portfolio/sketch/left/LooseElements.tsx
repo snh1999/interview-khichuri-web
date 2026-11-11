@@ -61,7 +61,7 @@ export const LooseElements: React.FC = () => {
 
   return (
     <div className="border-border/60 space-y-2 border-t pt-2">
-      <div className="text-muted-foreground text-xxs px-1 font-bold tracking-wider uppercase">
+      <div className="text-muted-foreground text-xxs px-1 font-semibold tracking-wider uppercase">
         Loose Canvas Elements ({looseElements.length})
       </div>
       <div className="space-y-1">

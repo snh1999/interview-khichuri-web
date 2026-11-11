@@ -20,7 +20,7 @@ export const SidebarTabs: React.FC<SidebarTabsProps> = ({
       <button
         className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
           activeTab === "pages"
-            ? "bg-background text-foreground font-bold shadow-xs"
+            ? "bg-background text-foreground font-semibold shadow-xs"
             : "text-muted-foreground hover:text-foreground"
         }`}
         onClick={handlePagesTab}
@@ -36,7 +36,7 @@ export const SidebarTabs: React.FC<SidebarTabsProps> = ({
       <button
         className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
           activeTab === "templates"
-            ? "bg-background text-foreground font-bold shadow-xs"
+            ? "bg-background text-foreground font-semibold shadow-xs"
             : "text-muted-foreground hover:text-foreground"
         }`}
         onClick={handleTemplatesTab}
@@ -52,7 +52,7 @@ export const SidebarTabs: React.FC<SidebarTabsProps> = ({
       <button
         className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition-all ${
           activeTab === "library"
-            ? "bg-background text-foreground font-bold shadow-xs"
+            ? "bg-background text-foreground font-semibold shadow-xs"
             : "text-muted-foreground hover:text-foreground"
         }`}
         onClick={handleLibraryTab}

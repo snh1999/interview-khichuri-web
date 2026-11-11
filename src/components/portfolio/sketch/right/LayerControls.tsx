@@ -11,7 +11,7 @@ export const LayerControls: React.FC = () => {
   const handleSendToBack = () => reorderElements(selectedElementIds, "bottom");
   return (
     <div className="border-border space-y-1.5 border-t pt-2">
-      <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+      <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
         Layer Hierarchy
       </span>
       <div className="grid grid-cols-4 gap-1">

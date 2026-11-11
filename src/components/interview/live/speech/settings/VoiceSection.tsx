@@ -59,10 +59,10 @@ const GeminiVoiceOption = ({
           <CheckIcon className="text-primary size-3.5 shrink-0" />
         ) : null}
       </span>
-      <span className="text-muted-foreground mt-0.5 block text-[0.7rem]">
+      <span className="text-muted-foreground text-xxs mt-0.5 block">
         {voice.description}
       </span>
-      <span className="text-muted-foreground/80 mt-1 block font-mono text-[0.65rem]">
+      <span className="text-muted-foreground text-xxs mt-1 block font-mono">
         Best for: {voice.bestFor}
       </span>
     </button>
@@ -103,7 +103,7 @@ const BrowserVoiceSection = ({
   return (
     <div className="border-border bg-primary/5 flex flex-col gap-3 rounded-xl border p-4">
       <div className="flex items-center justify-between">
-        <span className="text-md text-muted-foreground font-bold">
+        <span className="text-md text-muted-foreground font-semibold">
           Installed browser voice
         </span>
         <div className="flex gap-2">
@@ -155,7 +155,7 @@ const BrowserVoiceSection = ({
 
       {/*TODO  change select to show label */}
       {voices.length === 0 ? (
-        <p className="border-border bg-muted/40 rounded-lg border p-3 text-[0.7rem]">
+        <p className="border-border bg-muted/40 text-xxs rounded-lg border p-3">
           No browser voices were detected. Browser mode falls back to Google
           Cloud voice automatically, or install an English speech voice on your
           system.
@@ -254,7 +254,7 @@ export const VoiceSection = ({
   if (settings.engine === "google") {
     return (
       <div className="border-primary/25 bg-primary/5 flex flex-col gap-3 rounded-xl border p-4">
-        <span className="text-md font-bold">Google voice persona</span>
+        <span className="text-md font-semibold">Google voice persona</span>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {GEMINI_VOICES.map((voice) => (
             <GeminiVoiceOption

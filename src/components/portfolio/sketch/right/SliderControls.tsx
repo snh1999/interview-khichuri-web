@@ -69,7 +69,7 @@ export const SliderControls: React.FC<SliderControlsProps> = ({
           <span>Stroke Width</span>
           <div className="flex items-center gap-1">
             {strokeWidthState.isMixed ? (
-              <span className="mr-1 font-mono text-[9px] text-amber-500">
+              <span className="text-xxs mr-1 font-mono text-amber-500">
                 Mixed
               </span>
             ) : null}
@@ -109,7 +109,7 @@ export const SliderControls: React.FC<SliderControlsProps> = ({
           <span>Opacity</span>
           <div className="flex items-center gap-1">
             {opacityState.isMixed ? (
-              <span className="mr-1 font-mono text-[9px] text-amber-500">
+              <span className="text-xxs mr-1 font-mono text-amber-500">
                 Mixed
               </span>
             ) : null}
@@ -148,7 +148,7 @@ export const SliderControls: React.FC<SliderControlsProps> = ({
           <span>Corner Radius</span>
           <div className="flex items-center gap-1">
             {cornerRadiusState.isMixed ? (
-              <span className="mr-1 font-mono text-[9px] text-amber-500">
+              <span className="text-xxs mr-1 font-mono text-amber-500">
                 Mixed
               </span>
             ) : null}

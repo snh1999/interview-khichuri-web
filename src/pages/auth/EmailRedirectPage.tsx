@@ -87,7 +87,7 @@ const EmailRedirectPage = () => {
       hideFooter={hideFooter}
       hideOauth={hideOauth}
     >
-      <p className="text-muted-foreground/70">
+      <p className="text-muted-foreground">
         Please check your email and {message}. Check your spam folder if you
         don&apos;t see it within a few minutes.
       </p>
