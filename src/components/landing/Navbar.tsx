@@ -12,7 +12,7 @@ export const Navbar = () => (
         <span className="bg-primary/10 ring-primary/20 inline-flex h-8 w-8 items-center justify-center rounded-lg ring-1">
           <BowlFoodIcon className="text-primary h-4 w-4" weight="fill" />
         </span>
-        <span className="font-heading text-sm font-medium tracking-tight">
+        <span className="font-mono text-sm font-medium tracking-tight">
           Interview Khichuri
         </span>
       </Link>

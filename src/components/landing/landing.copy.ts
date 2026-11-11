@@ -30,7 +30,7 @@ export const HERO = {
   ctaPrimary: { href: REGISTER_PAGE, label: "Start prepping" },
   ctaSecondary: { href: "#dives", label: "Take the tour" },
   headline: ["Your whole job search", "in one workspace"],
-  sub: "A resume builder and reviewer, a board of every role you have applied to, a calendar of the dates you are working to — and a mock interview that listens to how you actually answer.",
+  sub: "A board of every role you have applied to, a calendar of the dates you are working to, a resume builder and reviewer, a portfolio builder and a mock interview to aid the preparation.",
   trust: ["No shared AI pool", "Keys encrypted at rest", "Open source"],
   image: {
     alt: "Interview Khichuri dashboard with job stats, a month calendar, and recent sessions",
@@ -383,18 +383,18 @@ export const FOOTER = {
         { href: "#decisions", label: "Decisions" },
       ],
     },
-    {
-      heading: "Source",
-      links: [
-        {
-          href: REPO_WEB,
-          external: true,
-          icon: GithubLogoIcon,
-          label: "Web app",
-        },
-        { href: REPO_API, external: true, icon: GithubLogoIcon, label: "API" },
-      ],
-    },
+    // {
+    //   heading: "Source",
+    //   links: [
+    //     {
+    //       href: REPO_WEB,
+    //       external: true,
+    //       icon: GithubLogoIcon,
+    //       label: "Web app",
+    //     },
+    //     { href: REPO_API, external: true, icon: GithubLogoIcon, label: "API" },
+    //   ],
+    // },
     // TODO(snh1999): re-enable once there is a pricing page, a terms page, a
     // privacy policy, and a real contact address to put here. Commented out
     // rather than pointed at dead anchors.

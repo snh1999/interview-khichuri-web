@@ -28,45 +28,23 @@ export const FooterSection = () => (
             <div key={column.heading}>
               <h3 className="text-xs font-medium">{column.heading}</h3>
               <ul className="mt-3 space-y-2">
-                {column.links.map((link) => {
-                  const content = (
-                    <>
-                      {"icon" in link && link.icon ? (
-                        <link.icon className="h-3.5 w-3.5" weight="fill" />
-                      ) : null}
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      className="text-muted-foreground hover:text-foreground text-xs transition-colors"
+                      href={link.href}
+                    >
                       {link.label}
-                    </>
-                  );
-
-                  return (
-                    <li key={link.href}>
-                      {"external" in link && link.external ? (
-                        <a
-                          className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 text-xs transition-colors"
-                          href={link.href}
-                          rel="noreferrer"
-                          target="_blank"
-                        >
-                          {content}
-                        </a>
-                      ) : (
-                        <a
-                          className="text-muted-foreground hover:text-foreground text-xs transition-colors"
-                          href={link.href}
-                        >
-                          {link.label}
-                        </a>
-                      )}
-                    </li>
-                  );
-                })}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="border-border/50 mt-12 flex flex-col-reverse items-center gap-4 border-t pt-6 sm:flex-row sm:justify-between">
+      <div className="border-border/50 mt-12 hidden flex-col-reverse items-center gap-4 border-t pt-6 sm:flex-row sm:justify-between">
         <p className="text-muted-foreground text-xs">
           Built by{" "}
           <a
