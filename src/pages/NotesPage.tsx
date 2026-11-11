@@ -6,6 +6,7 @@ import {
 import { useState } from "react";
 import { type INote, useGetNote, useUpdateNote } from "@/api/notes";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense.tsx";
+import { PageHeader } from "@/components/common/PageHeader.tsx";
 import { NoteDetailDrawer } from "@/components/notes/NoteDetailDrawer.tsx";
 import { NoteFormDialog } from "@/components/notes/NoteFormDialog.tsx";
 import { NotesTab } from "@/components/notes/NotesTab.tsx";
@@ -65,13 +66,16 @@ const NotesContent = () => {
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Notes</h1>
-        <Button onClick={openCreateDialog} variant="outline">
-          <PlusCircleIcon className="size-3" weight="bold" />
-          New Note
-        </Button>
-      </div>
+      <PageHeader
+        actions={
+          <Button onClick={openCreateDialog} variant="outline">
+            <PlusCircleIcon className="size-3" weight="bold" />
+            New Note
+          </Button>
+        }
+        description="Notes and question banks from your preparation."
+        title="Notes"
+      />
 
       <Tabs
         className="flex-1"
@@ -126,11 +130,14 @@ const NotesContent = () => {
 
 const NotesPageSkeleton = () => (
   <div className="w-full space-y-4">
-    <div className="mb-2 flex items-center justify-between">
-      <Skeleton className="h-7 w-20" />
-      <Skeleton className="h-7 w-24" />
+    <div className="mb-2 flex flex-wrap items-end justify-between gap-3">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-20" />
+        <Skeleton className="h-4 w-64" />
+      </div>
+      <Skeleton className="h-8 w-24" />
     </div>
-    <Skeleton className="h-8 w-full" />
+    <Skeleton className="h-9 w-full" />
     <div className="space-y-1.5">
       <Skeleton className="h-16 w-full" />
       <Skeleton className="h-16 w-full" />
