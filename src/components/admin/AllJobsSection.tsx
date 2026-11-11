@@ -7,6 +7,7 @@ import {
   useAdminJobs,
 } from "@/api/admin/companies";
 import { JOB_STATES } from "@/api/jobs";
+import { AdminJobRowActions } from "@/components/admin/AdminJobRowActions.tsx";
 import {
   type adminTableFeatures,
   DataTable,
@@ -95,6 +96,12 @@ const columns: ColumnDef<typeof adminTableFeatures, IAdminJob>[] = [
       <DataTableColumnHeader column={column} title="Created" />
     ),
     cell: ({ row }) => formatDate(row.original.createdAt),
+  },
+  {
+    id: "actions",
+    enableHiding: false,
+    header: () => null,
+    cell: ({ row }) => <AdminJobRowActions job={row.original} />,
   },
 ];
 

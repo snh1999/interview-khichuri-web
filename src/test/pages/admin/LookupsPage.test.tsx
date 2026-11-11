@@ -49,8 +49,8 @@ describe("LookupsPage", () => {
     await screen.findByText("Staff Engineer");
 
     expect(
-      screen.queryByRole("heading", { name: "Lookups" })
-    ).not.toBeInTheDocument();
+      screen.getByRole("heading", { name: "Lookups" })
+    ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Roles" })).toBeInTheDocument();
     expect(screen.getByText("1")).toBeInTheDocument();
     expect(

@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/style/useNamingConvention: API field names are snake_case */
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { queryKeys } from "@/api";
 import { api } from "@/lib/api-client";
@@ -7,14 +8,69 @@ export const COMPANY_PROVIDERS = [
   "lever",
   "ashby",
   "scrape",
+  "json",
 ] as const;
 
 export type TCompanyProvider = (typeof COMPANY_PROVIDERS)[number];
+
+export type TCrawlFailureKind =
+  | "js_rendered"
+  | "no_candidates"
+  | "ai_unavailable"
+  | "blocked"
+  | "close_guard"
+  | "fetch_failed";
+
+/** What the admin can do about each crawl failure, shown beside the error. */
+export const CRAWL_FAILURE_HINTS: Record<TCrawlFailureKind, string> = {
+  js_rendered: "Set an API URL.",
+  no_candidates:
+    "Check the career page URL, or set an allowed host if jobs live elsewhere.",
+  ai_unavailable: "Add or unpause the owner admin's AI key.",
+  blocked: "Site blocks bots; retry later or use an ATS/API source.",
+  close_guard:
+    "Too many jobs would close; review, then force a crawl to confirm.",
+  fetch_failed:
+    "Read the error message. Retried every 6h; deterministic errors (for example more than 500 new jobs) repeat until the source changes.",
+};
+
+export const crawlFailureHint = (
+  kind?: TCrawlFailureKind | null
+): string | null => (kind ? (CRAWL_FAILURE_HINTS[kind] ?? null) : null);
 
 export const COMPANY_PROVIDER_OPTIONS = [
   { value: "none", label: "Unconfigured" },
   ...COMPANY_PROVIDERS.map((value) => ({ value, label: value })),
 ] as const;
+
+/** Dotted paths into one JSON row; mirrors the API's mapping schema. */
+export interface IApiMapping {
+  listPath?: string;
+  idField?: string;
+  urlField?: string;
+  urlTemplate?: string;
+  titleField: string;
+  locationField?: string;
+  descriptionField?: string;
+  companyField?: string;
+  skipFirst?: number;
+  pageParam?: string;
+  maxPages?: number;
+}
+
+export interface IApiPreviewJob {
+  externalId: string | null;
+  url: string;
+  title: string;
+  location: string | null;
+  description: string | null;
+}
+
+export interface IApiPreview {
+  mapping: IApiMapping;
+  sampleJobs: IApiPreviewJob[];
+  problems: { field: string; reason: string }[];
+}
 
 export interface IAdminCompany {
   id: number;
@@ -26,10 +82,15 @@ export interface IAdminCompany {
   provider?: TCompanyProvider | null;
   enabled?: boolean;
   atsBoardId?: string | null;
+  allowedHost?: string | null;
+  apiUrl?: string | null;
+  apiMapping?: IApiMapping | null;
   feed?: unknown;
   hash?: string | null;
   crawledAt?: string | null;
   crawlError?: string | null;
+  failureKind?: TCrawlFailureKind | null;
+  pageKind?: "spa" | "static" | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -49,6 +110,7 @@ export interface ICompanyInput {
   provider?: TCompanyProvider | null;
   enabled?: boolean;
   atsBoardId?: string | null;
+  allowedHost?: string | null;
 }
 
 export interface IUpdateCompanyInput extends Partial<ICompanyInput> {
@@ -160,6 +222,37 @@ export const useCrawlCompany = () =>
     },
   });
 
+export const usePreviewApiSource = () =>
+  useMutation({
+    mutationFn: async ({
+      id,
+      ...data
+    }: {
+      id: number;
+      apiUrl: string;
+      apiMapping?: IApiMapping;
+    }) => await api.post<IApiPreview>(`/company/${id}/api-preview`, data),
+  });
+
+export const useSaveApiSource = () =>
+  useMutation({
+    mutationFn: async ({
+      id,
+      ...data
+    }: {
+      id: number;
+      apiUrl: string;
+      apiMapping: IApiMapping;
+    }) => await api.put<IAdminCompany>(`/company/${id}/api-source`, data),
+    meta: {
+      invalidates: ({ id }: { id: number }) => [
+        queryKeys.admin.companies(),
+        queryKeys.lookups.companies,
+        queryKeys.lookups.company(id),
+      ],
+    },
+  });
+
 export const useAdminJobs = (query: IAdminJobsQuery = {}) =>
   useQuery({
     queryKey: queryKeys.admin.jobs(query as Record<string, unknown>),
@@ -184,6 +277,36 @@ export const useFailedJobs = () =>
     queryKey: queryKeys.admin.failedJobs,
     queryFn: async () => await api.get<IAdminJob[]>("/jobs/admin/failed"),
     throwOnError: true,
+  });
+
+export const useAdminUpdateJob = () =>
+  useMutation({
+    mutationFn: async ({
+      id,
+      ...data
+    }: { id: string } & Record<string, unknown>) =>
+      await api.patch<IAdminJob>(`/jobs/admin/${id}`, data),
+    meta: {
+      invalidates: ({ id }: { id: string }) => [
+        queryKeys.admin.failedJobs,
+        queryKeys.admin.jobs(),
+        queryKeys.jobs.all,
+        queryKeys.jobs.detail(id),
+      ],
+    },
+  });
+
+export const useDeleteAdminJob = () =>
+  useMutation({
+    mutationFn: async (id: string) =>
+      await api.delete<void>(`/jobs/admin/${id}`),
+    meta: {
+      invalidates: [
+        queryKeys.admin.failedJobs,
+        queryKeys.admin.jobs(),
+        queryKeys.jobs.all,
+      ],
+    },
   });
 
 export const useRetryFailedJob = () =>

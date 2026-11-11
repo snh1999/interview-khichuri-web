@@ -9,6 +9,7 @@ import {
   useRetryFailedJobs,
   useSetJobDescription,
 } from "@/api/admin/companies";
+import { AdminJobRowActions } from "@/components/admin/AdminJobRowActions.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import {
@@ -118,6 +119,7 @@ export const FailedJobsSection = () => {
                     >
                       Paste description
                     </Button>
+                    <AdminJobRowActions job={job} />
                   </div>
                 </TableCell>
               </TableRow>
