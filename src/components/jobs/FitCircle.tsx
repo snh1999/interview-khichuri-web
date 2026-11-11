@@ -25,8 +25,8 @@ export const FitCircle = ({ score }: { score: number }) => {
       progressClassName={SCORE_TEXT_CLASS[tone]}
       renderLabel={gradeFrom}
       showLabel
-      size={30}
-      strokeWidth={3}
+      size={35}
+      strokeWidth={3.5}
       title={`Profile fit ${grade} (${score})`}
       value={score}
     />

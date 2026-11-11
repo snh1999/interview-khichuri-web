@@ -5,6 +5,7 @@ import {
   useCompanyJobs,
   useDiscoverJobs,
 } from "@/api/jobs";
+import { useProfile } from "@/api/profile/profiles";
 import { JobDiscoveryCard } from "@/components/jobs/view/JobDiscoveryCard.tsx";
 import {
   Empty,
@@ -12,6 +13,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { profileFacts, scoreJob } from "@/lib/deterministic-score.ts";
 import { useJobsStore } from "@/store/useJobsStore.ts";
 
 // TODO: discovery is unpaginated; add paging/load-more when result volume warrants it.
@@ -32,6 +34,13 @@ export const DiscoverTab = ({
   );
 
 const DiscoveryResults = ({ jobs }: Readonly<{ jobs: IJob[] }>) => {
+  const { data: profile } = useProfile();
+  const profileFactSet = useMemo(() => profileFacts(profile), [profile]);
+  const fitFor = (job: IJob) => {
+    const score = scoreJob(profileFactSet, job);
+    return score.hasSignal ? score.overall : undefined;
+  };
+
   if (jobs.length === 0) {
     return (
       <Empty fullHeight>
@@ -48,7 +57,7 @@ const DiscoveryResults = ({ jobs }: Readonly<{ jobs: IJob[] }>) => {
   return (
     <div className="grid gap-2.5 sm:grid-cols-2">
       {jobs.map((job) => (
-        <JobDiscoveryCard job={job} key={job.id} />
+        <JobDiscoveryCard fit={fitFor(job)} job={job} key={job.id} />
       ))}
     </div>
   );
