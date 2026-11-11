@@ -21,7 +21,7 @@ export const StatCard = ({
 }: Readonly<IProps>) => (
   <Card>
     <CardHeader className="flex flex-row items-center justify-between gap-2">
-      <CardTitle className="text-muted-foreground text-sm font-normal">
+      <CardTitle className="text-muted-foreground text-xs font-medium">
         {title}
       </CardTitle>
       {StatIcon ? (

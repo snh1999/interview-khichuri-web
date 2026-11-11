@@ -31,7 +31,6 @@ export const JobsSearchInput = ({
         <MagnifyingGlassIcon className="size-4" />
       </InputGroupAddon>
       <InputGroupInput
-        className="text-xs"
         onChange={handleChange}
         placeholder={placeholder}
         value={search}

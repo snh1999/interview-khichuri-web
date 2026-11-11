@@ -46,15 +46,15 @@ export const AdminSidebar = () => {
   const { pathname } = useLocation();
 
   return (
-    <Sidebar className="top-12 h-auto" collapsible="icon">
+    <Sidebar className="top-14 h-auto" collapsible="icon">
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu className="text-muted-foreground pt-5">
+            <SidebarMenu className="text-muted-foreground">
               {ADMIN_MENU.map((item) => (
                 <SidebarMenuItem key={item.name}>
                   <SidebarMenuButton
-                    className="text-md py-5"
+                    className="h-9 text-base"
                     isActive={isActivePath(pathname, item.url)}
                     render={<Link to={item.url} />}
                     tooltip={item.name}
@@ -73,7 +73,7 @@ export const AdminSidebar = () => {
             <SidebarMenu className="text-muted-foreground">
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  className="text-md py-5"
+                  className="h-9 text-base"
                   render={<Link to={HOMEPAGE} />}
                   tooltip="Back to app"
                 >

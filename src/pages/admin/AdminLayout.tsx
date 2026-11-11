@@ -19,13 +19,13 @@ export const AdminLayout = () => (
       <Header />
 
       {/* h-full important for right-scrollbar, min-h-0 important for horizontal sidebar*/}
-      <ScrollArea className="h-full min-h-0 w-full flex-1 rounded-md border">
+      <ScrollArea className="h-full min-h-0 w-full flex-1">
         {/* min-h-full ensuring footer is at the bottom */}
         <div className="flex min-h-full">
           <AdminSidebar />
           <div className="flex min-w-0 flex-1 flex-col">
             <main
-              className="mx-auto flex w-full flex-1 flex-col px-4 py-6 sm:px-6"
+              className="mx-auto flex w-full max-w-400 flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8"
               id="admin-main-content"
             >
               <Suspense fallback={<Spinner />}>

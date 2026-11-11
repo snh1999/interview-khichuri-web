@@ -3,6 +3,7 @@ import {
   BugIcon,
   BuildingsIcon,
   GearIcon,
+  HammerIcon,
   LightbulbFilamentIcon,
   NotebookIcon,
   PresentationChartIcon,
@@ -40,7 +41,7 @@ const SIDEBAR_MENU = [
   { name: "Profile", icon: ReadCvLogoIcon, url: PROFILE_PAGE },
   {
     name: "Builders",
-    icon: ReadCvLogoIcon,
+    icon: HammerIcon,
     url: RESUMES_PAGE,
   },
   { name: "Settings", icon: GearIcon, url: SETTINGS_PAGE },
@@ -49,7 +50,7 @@ const SIDEBAR_MENU = [
 export const AppSidebar = () => {
   const { pathname } = useLocation();
   return (
-    <Sidebar className="top-12 h-auto" collapsible="icon">
+    <Sidebar className="top-14 h-auto" collapsible="icon">
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
@@ -57,7 +58,7 @@ export const AppSidebar = () => {
               {SIDEBAR_MENU.map((item) => (
                 <SidebarMenuItem key={item.name}>
                   <SidebarMenuButton
-                    className="text-md py-5"
+                    className="h-9 text-base"
                     isActive={pathname === item.url}
                     render={<Link to={item.url} />}
                   >
@@ -75,7 +76,7 @@ export const AppSidebar = () => {
           <SidebarMenuItem>
             <FeedbackDialog
               trigger={
-                <SidebarMenuButton className="text-md py-5">
+                <SidebarMenuButton className="h-9 text-base">
                   <BugIcon />
                   <span>Report a bug</span>
                 </SidebarMenuButton>

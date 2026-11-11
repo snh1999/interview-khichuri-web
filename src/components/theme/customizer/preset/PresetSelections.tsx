@@ -31,7 +31,7 @@ export const PresetSelection = ({ hideSaved }: Readonly<IProps>) => {
 
           <div className="mt-0.5 pl-1 text-sm font-semibold">Saved</div>
           {userPresets.length === 0 ? (
-            <p className="text-muted-foreground/50 font-mono text-[11px]">
+            <p className="text-muted-foreground text-xxs font-mono">
               No saved presets yet.
             </p>
           ) : (

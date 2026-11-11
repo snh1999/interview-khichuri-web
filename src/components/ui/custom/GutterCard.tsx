@@ -73,7 +73,7 @@ export const GutterCard = ({
   return (
     <div
       className={cn(
-        "border-border rounded-xs border-l-2 bg-card py-2 px-4 text-left transition-colors",
+        "border-border rounded-xs border border-l-4 bg-card p-4 text-left transition-colors",
         style.gutter,
         onClick ? "cursor-pointer hover:bg-muted/40" : "",
         className
