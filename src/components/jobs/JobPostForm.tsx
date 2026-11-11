@@ -19,6 +19,7 @@ import {
 import { useJobPostForm } from "@/components/jobs/JobPostForm.helpers";
 import { parseJobLinks, STATUS_OPTIONS } from "@/components/jobs/jobs.helpers";
 import { useNavigateToJob } from "@/components/jobs/jobs.hooks";
+import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button";
 import { AsyncButton } from "@/components/ui/button/AsyncButton";
 import {
@@ -53,15 +54,16 @@ export const JobPostForm = ({
 }: IProps) => {
   const extractJob = useExtractJob();
 
-  const { form, isLoading, onSubmit, matchedJob, isSystemJob } = useJobPostForm(
-    {
+  const { form, isLoading, onSubmit, matchedJob, isSystemJob, isAdminEdit } =
+    useJobPostForm({
       job,
       open,
       initialDescription,
       initialUrl,
       onSuccess,
-    }
-  );
+    });
+
+  const isEditable = !isSystemJob || isAdminEdit;
 
   const description = form.watch("description");
   const links = form.watch("links");
@@ -127,6 +129,9 @@ export const JobPostForm = ({
       <DrawLogContent className="sm:max-w-2xl">
         <DrawLogHeader>
           <DrawLogTitle>{job ? "Edit Job" : "Add Job"}</DrawLogTitle>
+          {isAdminEdit ? (
+            <Badge variant="outline">System job — admin edit</Badge>
+          ) : null}
         </DrawLogHeader>
 
         <form onSubmit={onSubmit}>
@@ -145,7 +150,7 @@ export const JobPostForm = ({
               </div>
             ) : null}
 
-            {isSystemJob ? null : (
+            {isEditable ? (
               <>
                 <FormInput
                   form={form}
@@ -175,7 +180,7 @@ export const JobPostForm = ({
                   placeholder="e.g. Acme Corp"
                 />
                 <RolesCombobox
-                  disabled={Boolean(job)}
+                  disabled={Boolean(job) && !isAdminEdit}
                   form={form}
                   label="Role"
                   name="roleId"
@@ -234,63 +239,65 @@ export const JobPostForm = ({
                     selectData={CURRENCIES}
                   />
                 </div>
-              </>
-            )}
-
-            <div className="flex gap-2">
-              {isSystemJob ? null : (
                 <FormDatePicker
                   form={form}
                   label="Deadline"
                   name="deadline"
                   placeholder="Pick a deadline date..."
                 />
-              )}
-              <FormSelect
-                form={form}
-                label="Status"
-                name="status"
-                placeholder="Pick a status..."
-                selectData={STATUS_OPTIONS}
-              />
-            </div>
+              </>
+            ) : null}
 
-            <div className="flex gap-2">
-              <FormDatePicker
-                form={form}
-                label="Applied At"
-                name="appliedAt"
-                placeholder="Pick application date..."
-              />
+            {isAdminEdit ? null : (
+              <>
+                <div className="flex gap-2">
+                  <FormSelect
+                    form={form}
+                    label="Status"
+                    name="status"
+                    placeholder="Pick a status..."
+                    selectData={STATUS_OPTIONS}
+                  />
+                </div>
 
-              <FormDatePicker
-                form={form}
-                label="Interview Date"
-                name="interviewDate"
-                placeholder="Pick an interview date..."
-              />
-            </div>
+                <div className="flex gap-2">
+                  <FormDatePicker
+                    form={form}
+                    label="Applied At"
+                    name="appliedAt"
+                    placeholder="Pick application date..."
+                  />
 
-            <FormInput
-              form={form}
-              label="Notes"
-              name="notes"
-              placeholder="Additional notes..."
-              textArea
-            />
+                  <FormDatePicker
+                    form={form}
+                    label="Interview Date"
+                    name="interviewDate"
+                    placeholder="Pick an interview date..."
+                  />
+                </div>
 
-            {isSystemJob ? null : (
+                <FormInput
+                  form={form}
+                  label="Notes"
+                  name="notes"
+                  placeholder="Additional notes..."
+                  textArea
+                />
+              </>
+            )}
+
+            {isEditable ? (
               <FormArrayInput
                 form={form}
                 label="Links"
                 name="links"
                 placeholder="https://example.com/job"
               />
-            )}
+            ) : null}
           </DrawLogBody>
 
           <DrawLogFooter className="justify-between!">
-            {isSystemJob ? null : (
+            {isEditable ? (
               <AiActionButton
                 description="Choose an AI provider to extract job details from the description and links."
                 disabled={!hasExtractContent}
@@ -304,7 +311,7 @@ export const JobPostForm = ({
                 toastSuccessMessage="Job details extracted"
                 variant="outline"
               />
-            )}
+            ) : null}
 
             <div className="flex items-center gap-2">
               <DrawLogClose

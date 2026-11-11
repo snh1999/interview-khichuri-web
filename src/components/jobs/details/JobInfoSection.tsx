@@ -8,6 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card.tsx";
+import { parseDescriptionSections } from "@/lib/description-sections.ts";
 
 interface IProps {
   sectionId: string;
@@ -17,17 +18,20 @@ interface IProps {
 export const JobInfoSection = ({ sectionId, job }: IProps) => {
   const links = parseJobLinks(job.links);
   const notes = job.track?.notes;
+  const sections = parseDescriptionSections(job.description);
 
   return (
     <div className="space-y-4" id={sectionId}>
-      <Card className="px-1">
-        <CardHeader className="border-b">
-          <CardTitle>Description</CardTitle>
-        </CardHeader>
-        <CardContent className="pt-4">
-          <MarkdownContent content={job.description ?? ""} />
-        </CardContent>
-      </Card>
+      {sections.map((section) => (
+        <Card className="px-1" key={section.title}>
+          <CardHeader className="border-b">
+            <CardTitle>{section.title}</CardTitle>
+          </CardHeader>
+          <CardContent className="pt-4">
+            <MarkdownContent content={section.content} />
+          </CardContent>
+        </Card>
+      ))}
 
       {notes ? (
         <Card className="px-1">

@@ -6,7 +6,6 @@ import {
 import type { IJobWithTopics } from "@/api/jobs";
 import { useProfileQuery } from "@/api/profile/profiles.ts";
 import { JobActionButtons } from "@/components/jobs/details/JobActionButtons.tsx";
-import { JobLetterActions } from "@/components/jobs/details/JobLetterActions.tsx";
 import { JobSourceAndTimeline } from "@/components/jobs/details/JobSourceAndTimeline.tsx";
 import {
   JOB_STATUS_VARIANT,
@@ -28,7 +27,6 @@ export const JobDetailHeader = ({ job }: { job: IJobWithTopics }) => {
   const roleName = rolesMap.get(job.roleId ?? 0)?.name;
   const urgent = isUrgent(job.deadline ?? null);
   const { track } = job;
-  const isActionable = !job.state || job.state === "ok";
   const statusVariant = track ? JOB_STATUS_VARIANT[track.status] : "default";
   const variant = urgent ? "danger" : statusVariant;
 
@@ -68,7 +66,6 @@ export const JobDetailHeader = ({ job }: { job: IJobWithTopics }) => {
               status={track.status}
             />
           ) : null}
-          {isActionable ? <JobLetterActions job={job} /> : null}
 
           <JobActionButtons job={job} />
         </div>
