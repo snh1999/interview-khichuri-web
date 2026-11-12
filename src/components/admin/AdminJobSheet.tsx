@@ -18,13 +18,6 @@ import { Spinner } from "@/components/ui/spinner.tsx";
 import { useRolesMap, useTopicsMap } from "@/hooks/useLookupMap.ts";
 import { formatDateTime } from "@/lib/date";
 
-type TAdminJobDetail = IJobWithTopics & {
-  crawlError?: string | null;
-  missedCrawls?: number;
-  provider?: string | null;
-  stateChangedAt?: string | null;
-};
-
 interface IProps {
   jobId: string | null;
   open: boolean;
@@ -51,7 +44,7 @@ const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-const salaryText = (job: TAdminJobDetail): string => {
+const salaryText = (job: IJobWithTopics): string => {
   const { currency, salaryLower, salaryUpper } = job;
   const lower = salaryLower ?? null;
   const upper = salaryUpper ?? null;
@@ -65,7 +58,7 @@ const salaryText = (job: TAdminJobDetail): string => {
   return `${prefix}${lower ?? upper}`;
 };
 
-const JobDetails = ({ job }: { job: TAdminJobDetail }) => {
+const JobDetails = ({ job }: { job: IJobWithTopics }) => {
   const rolesMap = useRolesMap();
   const topicsMap = useTopicsMap();
   const roleName = rolesMap.get(job.roleId ?? 0)?.name;
@@ -152,7 +145,7 @@ export const AdminJobSheet = ({ jobId, open, onOpenChange }: IProps) => {
   const { data, error, isPending } = useJobQuery(open ? jobId : null);
   const [editOpen, setEditOpen] = useState(false);
   const navigateToJob = useNavigateToJob(jobId ?? "");
-  const job = data as TAdminJobDetail | undefined;
+  const job = data;
   const openEdit = useCallback(() => setEditOpen(true), []);
   const closeEdit = useCallback(() => setEditOpen(false), []);
   const closeSheet = useCallback(() => onOpenChange(false), [onOpenChange]);

@@ -91,6 +91,11 @@ export const useCreateSessionForm = ({
   const onSubmit = form.handleSubmit(async (data) => {
     const { topicNames, ...rest } = data;
     const topicIds = await resolveTopics("topicIds", "topicNames");
+    // A failed topic creation already toasted; saving now would drop the
+    // requested topics without saying so.
+    if (topicIds === null) {
+      return;
+    }
     const payload = {
       ...rest,
       ...(topicIds ? { topicIds } : {}),

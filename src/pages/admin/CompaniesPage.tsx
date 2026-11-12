@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import {
   crawlFailureHint,
   type IAdminCompany,
+  sourceProblem,
   useAdminCompanies,
   useCrawlCompany,
   useDeleteCompany,
@@ -61,29 +62,9 @@ import { createCompanySearch } from "@/lib/search.ts";
 import { isHttpUrl } from "@/lib/utils";
 
 const COLUMN_COUNT = 4;
-const ATS_BOARD_ID_PATTERN = /^[a-zA-Z0-9_-]+$/u;
 
 const timeAgo = (date: string | Date | undefined) =>
   date ? formatDistanceToNow(new Date(date), { addSuffix: true }) : "";
-
-const sourceProblem = (company: IAdminCompany): string | null => {
-  if (!company.provider) {
-    return "Set a provider before crawling";
-  }
-  if (company.provider === "scrape") {
-    return company.careerPageUrl?.trim()
-      ? null
-      : "Add a career page URL before crawling";
-  }
-  if (company.provider === "json") {
-    return company.apiUrl && company.apiMapping
-      ? null
-      : "Set an API source before crawling";
-  }
-  return ATS_BOARD_ID_PATTERN.test(company.atsBoardId ?? "")
-    ? null
-    : "Add a valid ATS board id before crawling";
-};
 
 export const CompaniesPage = () => {
   const [search, setSearch] = useState("");
@@ -477,9 +458,13 @@ const CompanyRow = ({
               Edit
             </DropdownMenuItem>
             {problem ? (
-              <DropdownMenuItem onClick={onEdit}>
+              // A JSON source lives in the sheet's API source dialog, not the
+              // company form.
+              <DropdownMenuItem
+                onClick={company.provider === "json" ? onOpen : onEdit}
+              >
                 <WarningIcon />
-                Fix source
+                {company.provider === "json" ? "Fix API source" : "Fix source"}
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem

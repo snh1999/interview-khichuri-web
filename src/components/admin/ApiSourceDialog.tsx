@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: mapping fields need their row key */
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   type IAdminCompany,
@@ -32,7 +32,6 @@ const MAPPING_FIELDS: { key: string; label: string; placeholder?: string }[] = [
   { key: "idField", label: "Id field", placeholder: "id" },
   { key: "locationField", label: "Location field" },
   { key: "descriptionField", label: "Description field" },
-  { key: "companyField", label: "Company field" },
   { key: "skipFirst", label: "Skip first rows" },
   { key: "pageParam", label: "Page parameter" },
   { key: "maxPages", label: "Max pages" },
@@ -45,6 +44,10 @@ const NUMBER_FIELDS: Record<
   skipFirst: { label: "Skip first rows", max: 1000, min: 0 },
   maxPages: { label: "Max pages", max: 50, min: 1 },
 };
+
+/** Identifies the inputs a preview belongs to; Save is only valid while it matches. */
+const signatureOf = (apiUrl: string, draft: TMappingDraft): string =>
+  JSON.stringify([apiUrl.trim(), draft]);
 
 const toDraft = (mapping?: IApiMapping | null): TMappingDraft =>
   Object.fromEntries(
@@ -117,16 +120,24 @@ const ApiSourceForm = ({
     toDraft(company.apiMapping)
   );
   const [preview, setPreview] = useState<IApiPreview | null>(null);
+  const [previewedFor, setPreviewedFor] = useState<string | null>(null);
   const [problems, setProblems] = useState<IApiPreview["problems"]>([]);
   const [error, setError] = useState<string | null>(null);
+  const previewRequest = useRef(0);
   const { mutate: previewSource, isPending: isPreviewing } =
     usePreviewApiSource();
   const { mutate: saveSource, isPending: isSaving } = useSaveApiSource();
   const hasDraft = Object.values(draft).some((value) => value.trim() !== "");
+  // Editing the URL or mapping after a preview makes its sample jobs stale.
+  const shownPreview =
+    preview && previewedFor === signatureOf(apiUrl, draft) ? preview : null;
 
   const runPreview = useCallback(() => {
+    const request = previewRequest.current + 1;
+    previewRequest.current = request;
     setError(null);
     setPreview(null);
+    setPreviewedFor(null);
     setProblems([]);
 
     // A saved or hand-typed mapping is used as-is: asking AI again would
@@ -149,11 +160,19 @@ const ApiSourceForm = ({
       },
       {
         onSuccess: (result) => {
+          if (previewRequest.current !== request) {
+            return;
+          }
+          const nextDraft = toDraft(result.mapping);
           setPreview(result);
           setProblems(result.problems);
-          setDraft(toDraft(result.mapping));
+          setDraft(nextDraft);
+          setPreviewedFor(signatureOf(apiUrl, nextDraft));
         },
         onError: (previewError) => {
+          if (previewRequest.current !== request) {
+            return;
+          }
           setError(previewError.message);
           // A rejected mapping still carries the per-field reasons.
           if (previewError instanceof ApiError) {
@@ -243,7 +262,7 @@ const ApiSourceForm = ({
         >
           Preview
         </AsyncButton>
-        <Button disabled={!preview} onClick={save} size="sm" type="button">
+        <Button disabled={!shownPreview} onClick={save} size="sm" type="button">
           {isSaving ? "Saving…" : "Save source"}
         </Button>
       </div>
@@ -261,10 +280,10 @@ const ApiSourceForm = ({
         </div>
       ) : null}
 
-      {preview ? (
+      {shownPreview ? (
         <div className="flex flex-col gap-2">
           <h3 className="font-heading text-sm font-medium">
-            Sample jobs ({preview.sampleJobs.length})
+            Sample jobs ({shownPreview.sampleJobs.length})
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -276,7 +295,7 @@ const ApiSourceForm = ({
                 </tr>
               </thead>
               <tbody>
-                {preview.sampleJobs.map((job) => (
+                {shownPreview.sampleJobs.map((job) => (
                   <tr className="border-t" key={job.url}>
                     <td className="py-1 pr-3">{job.title}</td>
                     <td className="py-1 pr-3">{job.location ?? "—"}</td>

@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import {
   crawlFailureHint,
   type IAdminCompany,
+  sourceProblem,
   useCrawlCompany,
 } from "@/api/admin/companies";
 import { JOBS_PAGE } from "@/app.constants.ts";
@@ -172,6 +173,7 @@ export const AdminCompanySheet = ({
   const navigate = useNavigate();
   const { mutate: crawlCompany, isPending: isCrawling } = useCrawlCompany();
   const [apiSourceOpen, setApiSourceOpen] = useState(false);
+  const problem = company ? sourceProblem(company) : null;
 
   const crawl = useCallback(() => {
     if (!company) {
@@ -220,13 +222,16 @@ export const AdminCompanySheet = ({
           </div>
         ) : null}
         {company ? (
-          <div className="bg-background sticky bottom-0 flex flex-wrap gap-2 border-t px-6 py-4">
+          <div className="bg-background sticky bottom-0 flex flex-wrap items-center gap-2 border-t px-6 py-4">
+            {problem ? (
+              <p className="text-muted-foreground w-full text-xs">{problem}</p>
+            ) : null}
             <Button onClick={edit} size="sm" type="button" variant="outline">
               <PencilLineIcon className="size-3" />
               Edit
             </Button>
             <Button
-              disabled={isCrawling}
+              disabled={isCrawling || Boolean(problem)}
               onClick={crawl}
               size="sm"
               type="button"

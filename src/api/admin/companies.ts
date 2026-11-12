@@ -52,7 +52,6 @@ export interface IApiMapping {
   titleField: string;
   locationField?: string;
   descriptionField?: string;
-  companyField?: string;
   skipFirst?: number;
   pageParam?: string;
   maxPages?: number;
@@ -94,6 +93,28 @@ export interface IAdminCompany {
   createdAt?: string;
   updatedAt?: string;
 }
+
+const ATS_BOARD_ID_PATTERN = /^[a-zA-Z0-9_-]+$/u;
+
+/** Why a manual crawl cannot start, or null when the source is configured. */
+export const sourceProblem = (company: IAdminCompany): string | null => {
+  if (!company.provider) {
+    return "Set a provider before crawling";
+  }
+  if (company.provider === "scrape") {
+    return company.careerPageUrl?.trim()
+      ? null
+      : "Add a career page URL before crawling";
+  }
+  if (company.provider === "json") {
+    return company.apiUrl && company.apiMapping
+      ? null
+      : "Set an API source before crawling";
+  }
+  return ATS_BOARD_ID_PATTERN.test(company.atsBoardId ?? "")
+    ? null
+    : "Add a valid ATS board id before crawling";
+};
 
 export interface IAdminCompanyQuery {
   name?: string;

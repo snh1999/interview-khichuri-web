@@ -103,6 +103,10 @@ export interface IJob extends Omit<ICommonFields, "description" | "deadline"> {
   deadline?: string | null;
   state?: TJobState | null;
   closedAt?: string | null;
+  // Crawl metadata the admin job sheet shows.
+  provider?: string | null;
+  missedCrawls?: number;
+  stateChangedAt?: string;
   createdAt: string;
   updatedAt: string;
   track?: ITrackedJob | null;

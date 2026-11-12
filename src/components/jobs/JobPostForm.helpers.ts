@@ -242,7 +242,12 @@ export const useJobPostForm = ({
     defaultValues: buildDefaultValues(job, initialDescription, initialUrl),
     resolver: async (values, context, options) => {
       const result = await baseResolver(values, context, options);
-      if (!isSystemJob || Object.keys(result.errors).length === 0) {
+      // Admins edit the canonical fields, so they need every field error.
+      if (
+        !isSystemJob ||
+        isAdminEdit ||
+        Object.keys(result.errors).length === 0
+      ) {
         return result;
       }
       const errors = Object.fromEntries(
@@ -311,6 +316,11 @@ export const useJobPostForm = ({
       isSystemJob && !isAdminEdit
         ? undefined
         : await resolveTopics("topicIds", "topicNames");
+    // A failed topic creation already toasted; saving now would drop the
+    // requested topics without saying so.
+    if (topicIds === null) {
+      return;
+    }
     const payload = {
       ...canonical,
       url: canonical.url || null,
