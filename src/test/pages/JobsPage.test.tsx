@@ -1,12 +1,16 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw/http";
 import { useLocation } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { IJob, IJobWithTrack } from "@/api/jobs";
 import { JobsPage } from "@/pages/JobsPage.tsx";
 import { useJobsStore } from "@/store/useJobsStore.ts";
 import { server } from "@/test/msw/server.ts";
 import { render } from "@/test/render.tsx";
+
+vi.mock("@/lib/auth/auth-client.ts", () => ({
+  useSession: () => ({ data: null }),
+}));
 
 const API = "*/api/v1";
 
