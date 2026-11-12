@@ -5,6 +5,7 @@ import { api } from "@/lib/api-client";
 export interface ICompany {
   id: number;
   name: string;
+  enabled?: boolean;
   aliases?: string[] | null;
   links?: { type: string; url: string }[] | null;
   careerPageUrl?: string | null;
@@ -23,7 +24,8 @@ export const useCompany = (id: number) =>
 
 export const useCompanies = () =>
   useSuspenseQuery({
-    queryFn: async () => await api.get<ICompany[]>("/company?sort=name:asc"),
+    queryFn: async () =>
+      await api.get<ICompany[]>("/company?sort=name:asc&enabled=true"),
     queryKey: queryKeys.lookups.companies,
     staleTime: 1000 * 60 * 30,
   });

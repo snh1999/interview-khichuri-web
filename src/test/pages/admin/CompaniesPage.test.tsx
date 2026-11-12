@@ -13,7 +13,8 @@ const ACME_PATTERN = /Acme/u;
 const ADDED_PATTERN = /Added/u;
 const DOSSIER_PATTERN = /fast growth/u;
 const DEVTOOLS_HINT_PATTERN = /Open DevTools → Network → Fetch\/XHR/u;
-const AI_UNAVAILABLE_PATTERN = /AI is unavailable/u;
+const AI_UNAVAILABLE_MESSAGE =
+  "AI is unavailable; enter the API mapping by hand";
 const SITE_BLOCKS_BOTS_PATTERN = /Site blocks bots/u;
 const SAMPLE_JOBS_PATTERN = /Sample jobs/u;
 
@@ -658,7 +659,7 @@ describe("CompaniesPage company sheet", () => {
       "https://acme.test/api/jobs"
     );
     await user.click(screen.getByRole("button", { name: "Preview" }));
-    expect(await screen.findByText(AI_UNAVAILABLE_PATTERN)).toBeInTheDocument();
+    expect(await screen.findByText(AI_UNAVAILABLE_MESSAGE)).toBeInTheDocument();
 
     await user.type(screen.getByLabelText("List path"), "jobs");
     await user.type(screen.getByLabelText("Title field"), "role");
