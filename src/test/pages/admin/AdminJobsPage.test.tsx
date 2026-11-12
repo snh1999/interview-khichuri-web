@@ -1,10 +1,28 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { HttpResponse, http } from "msw";
-import { describe, expect, it } from "vitest";
+import { useLocation } from "react-router";
+import { toast } from "sonner";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { IAdminJob } from "@/api/admin/companies";
 import AdminJobsPage from "@/pages/admin/AdminJobsPage.tsx";
 import { server } from "@/test/msw/server.ts";
 import { render } from "@/test/render.tsx";
+
+const authState = vi.hoisted(() => ({ role: null as string | null }));
+
+vi.mock("@/lib/auth/auth-client.ts", () => ({
+  useSession: () => ({
+    data: authState.role ? { user: { role: authState.role } } : null,
+  }),
+}));
+
+vi.mock("sonner", () => ({
+  toast: { error: vi.fn(), success: vi.fn() },
+}));
+
+beforeEach(() => {
+  authState.role = null;
+});
 
 const API = "*/api/v1";
 const COMPANY_HEADER_PATTERN = /Company/u;
@@ -20,6 +38,8 @@ const job: IAdminJob = {
   title: "Staff Engineer",
   url: "https://acme.test/jobs/1",
 };
+
+const LocationProbe = () => <div>{useLocation().pathname}</div>;
 
 describe("AdminJobsPage", () => {
   it("renders failed jobs and retries one", async () => {
@@ -86,6 +106,230 @@ describe("AdminJobsPage", () => {
 
     expect(await screen.findByText("No failed jobs.")).toBeInTheDocument();
     expect(screen.getByText("AI disabled")).toBeInTheDocument();
+  });
+});
+
+describe("AdminJobsPage job deletion", () => {
+  const serveFailedJob = (response?: HttpResponse) => {
+    const deleted: string[] = [];
+    server.use(
+      http.get(`${API}/jobs/admin/failed`, () => envelope([job])),
+      http.get(`${API}/jobs/admin/ai-status`, () =>
+        envelope({ enabled: true, pausedUntil: null })
+      ),
+      http.delete(`${API}/jobs/admin/:id`, ({ params }) => {
+        deleted.push(String(params.id));
+        return response ?? new HttpResponse(null, { status: 204 });
+      })
+    );
+    return { deleted };
+  };
+
+  it("deletes a failed job after confirming", async () => {
+    const { deleted } = serveFailedJob();
+
+    const { user } = render(<AdminJobsPage />, {
+      route: "/admin/jobs?tab=failed",
+    });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    const dialog = await screen.findByText("Delete job?");
+    expect(dialog).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Delete job" }));
+
+    await waitFor(() => {
+      expect(deleted).toEqual(["job-1"]);
+    });
+  });
+
+  it("keeps the job when the confirmation is cancelled", async () => {
+    const { deleted } = serveFailedJob();
+
+    const { user } = render(<AdminJobsPage />, {
+      route: "/admin/jobs?tab=failed",
+    });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await screen.findByText("Delete job?");
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+
+    await waitFor(() => {
+      expect(screen.queryByText("Delete job?")).not.toBeInTheDocument();
+    });
+    expect(deleted).toEqual([]);
+  });
+
+  it("toasts when the job is tracked by a user", async () => {
+    serveFailedJob(
+      HttpResponse.json(
+        {
+          data: null,
+          message: "This job is tracked by a user; untrack it first.",
+          statusCode: 409,
+        },
+        { status: 409 }
+      )
+    );
+
+    const { user } = render(<AdminJobsPage />, {
+      route: "/admin/jobs?tab=failed",
+    });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await screen.findByText("Delete job?");
+    await user.click(screen.getByRole("button", { name: "Delete job" }));
+
+    await waitFor(() => {
+      expect(toast.error).toHaveBeenCalledWith(
+        "This job is tracked by a user; untrack it first."
+      );
+    });
+  });
+});
+
+describe("AdminJobsPage job sheet", () => {
+  const detail = {
+    ...job,
+    companyId: 1,
+    createdAt: "2026-02-01T00:00:00.000Z",
+    description: "Build the interview platform.",
+    missedCrawls: 2,
+    provider: "scrape",
+    roleId: 2,
+    stateChangedAt: "2026-02-02T00:00:00.000Z",
+    topicIds: [1],
+    updatedAt: "2026-02-03T00:00:00.000Z",
+    workType: "remote",
+  };
+
+  const serveSheet = () => {
+    server.use(
+      http.get(`${API}/jobs/admin/failed`, () => envelope([job])),
+      http.get(`${API}/jobs/admin/ai-status`, () =>
+        envelope({ enabled: true, pausedUntil: null })
+      ),
+      http.get(`${API}/jobs/admin`, () => envelope({ items: [job], total: 1 })),
+      http.get(`${API}/jobs/job-1`, () => envelope(detail)),
+      http.get(`${API}/lookups/roles`, () =>
+        envelope([{ id: 2, isApproved: true, name: "Engineer" }])
+      ),
+      http.get(`${API}/lookups/topics`, () =>
+        envelope([{ id: 1, isApproved: true, name: "React" }])
+      )
+    );
+  };
+
+  it("opens from the failed tab and renders details", async () => {
+    serveSheet();
+
+    const { user } = render(<AdminJobsPage />, {
+      route: "/admin/jobs?tab=failed",
+    });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Inspect" }));
+
+    expect(
+      await screen.findByText("Build the interview platform.")
+    ).toBeInTheDocument();
+    expect(screen.getByText("React")).toBeInTheDocument();
+    expect(screen.getByText("Engineer")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument();
+  });
+
+  it("shows the crawl details of the inspected job", async () => {
+    serveSheet();
+
+    const { user } = render(<AdminJobsPage />, {
+      route: "/admin/jobs?tab=failed",
+    });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Inspect" }));
+
+    await screen.findByText("Build the interview platform.");
+    const sheet = await screen.findByRole("dialog");
+    expect(within(sheet).getByText("Provider")).toBeInTheDocument();
+    expect(within(sheet).getByText("scrape")).toBeInTheDocument();
+    expect(within(sheet).getByText("Missed crawls")).toBeInTheDocument();
+    expect(within(sheet).getByText("2")).toBeInTheDocument();
+  });
+
+  it("opens from the all tab", async () => {
+    serveSheet();
+
+    const { user } = render(<AdminJobsPage />, { route: "/admin/jobs" });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Inspect" }));
+
+    expect(
+      await screen.findByText("Build the interview platform.")
+    ).toBeInTheDocument();
+  });
+
+  it("edits a system job and submits role and topics", async () => {
+    authState.role = "admin";
+    serveSheet();
+    let patched: Record<string, unknown> | null = null;
+    server.use(
+      http.get(`${API}/company`, () => envelope([{ id: 1, name: "Acme" }])),
+      http.patch(`${API}/jobs/admin/:id`, async ({ request, params }) => {
+        const body = (await request.json()) as Record<string, unknown>;
+        patched = { ...body, id: params.id };
+        return envelope({ ...detail, ...body });
+      })
+    );
+
+    const { user } = render(<AdminJobsPage />, {
+      route: "/admin/jobs?tab=failed",
+    });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Inspect" }));
+    await screen.findByText("Build the interview platform.");
+    await user.click(screen.getByRole("button", { name: "Edit" }));
+
+    expect(
+      await screen.findByText("System job — admin edit")
+    ).toBeInTheDocument();
+    await user.clear(screen.getByLabelText("Title"));
+    await user.type(screen.getByLabelText("Title"), "Staff Engineer II");
+    await user.click(screen.getByRole("button", { name: "Update" }));
+
+    await waitFor(() => {
+      expect(patched).toMatchObject({
+        id: "job-1",
+        roleId: 2,
+        title: "Staff Engineer II",
+        topicIds: [1],
+      });
+    });
+  });
+
+  it("views the job as a user", async () => {
+    serveSheet();
+
+    const { user } = render(
+      <>
+        <AdminJobsPage />
+        <LocationProbe />
+      </>,
+      { route: "/admin/jobs?tab=failed" }
+    );
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Inspect" }));
+    await screen.findByText("Build the interview platform.");
+    await user.click(screen.getByRole("button", { name: "View as" }));
+
+    await waitFor(() => {
+      expect(screen.getByText("/jobs/job-1")).toBeInTheDocument();
+    });
   });
 });
 
@@ -175,6 +419,31 @@ describe("AdminJobsPage all jobs", () => {
       expect(params?.has("provider")).toBe(false);
       expect(params?.get("sort")).toBe("createdAt:desc");
       expect(params?.get("page")).toBe("1");
+    });
+  });
+
+  it("deletes a job from the all tab", async () => {
+    const deleted: string[] = [];
+    server.use(
+      http.get(`${API}/jobs/admin`, () => envelope({ items: [job], total: 1 })),
+      http.get(`${API}/jobs/admin/ai-status`, () =>
+        envelope({ enabled: true, pausedUntil: null })
+      ),
+      http.delete(`${API}/jobs/admin/:id`, ({ params }) => {
+        deleted.push(String(params.id));
+        return new HttpResponse(null, { status: 204 });
+      })
+    );
+
+    const { user } = render(<AdminJobsPage />, { route: "/admin/jobs" });
+    await screen.findByText("Staff Engineer");
+
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await screen.findByText("Delete job?");
+    await user.click(screen.getByRole("button", { name: "Delete job" }));
+
+    await waitFor(() => {
+      expect(deleted).toEqual(["job-1"]);
     });
   });
 

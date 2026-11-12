@@ -14,6 +14,7 @@ import { MonthGrid } from "@/components/dashboard/calendar/MonthGrid.tsx";
 import { UpsertEventForm } from "@/components/dashboard/calendar/upsertEvent/UpsertEventForm.tsx";
 import { useGetJobEvents } from "@/components/dashboard/calendar/useGetJobEvents.ts";
 import { WeekView } from "@/components/dashboard/calendar/WeekView.tsx";
+import { Card } from "@/components/ui/card.tsx";
 import {
   Empty,
   EmptyDescription,
@@ -103,10 +104,10 @@ const ScheduleContent = () => {
 
   return (
     <div className="w-full">
-      <div className="bg-card rounded-lg border p-6">
+      <Card className="p-4">
         <CalendarHeader />
 
-        <div className="mt-4">{renderView()}</div>
+        <div>{renderView()}</div>
 
         {allEvents.length === 0 && (
           <Empty className="py-8">
@@ -118,7 +119,7 @@ const ScheduleContent = () => {
             </EmptyHeader>
           </Empty>
         )}
-      </div>
+      </Card>
 
       <UpsertEventForm />
       <EventDrawlog />

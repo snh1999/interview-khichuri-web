@@ -7,7 +7,7 @@ export const DeepDives = () => (
       <DiveSection
         dive={dive}
         index={index}
-        key={dive.number}
+        key={dive.title}
         last={index === DEEP_DIVES.length - 1}
       />
     ))}

@@ -130,7 +130,8 @@ describe("useResolveLookupField", () => {
     expect(
       await screen.findByText("Failed to add Admin. Please try editing later.")
     ).toBeInTheDocument();
-    expect(screen.getByText("resolved=[1]")).toBeInTheDocument();
+    // null tells the caller the names were not created, so it can stop.
+    expect(screen.getByText("resolved=null")).toBeInTheDocument();
     expect(screen.getByText('ids=[1] names=["Admin"]')).toBeInTheDocument();
   });
 });

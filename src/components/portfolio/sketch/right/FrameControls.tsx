@@ -28,7 +28,7 @@ export const FrameControls: React.FC<FrameControlsProps> = ({
   };
   return (
     <div className="border-border space-y-3 border-t pt-2">
-      <div className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+      <div className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
         Artboard Properties
       </div>
 
@@ -43,11 +43,7 @@ export const FrameControls: React.FC<FrameControlsProps> = ({
         />
       </div>
 
-      <Button
-        className="mt-2 w-full font-bold shadow-md"
-        onClick={handleGenerateDesign}
-        size="sm"
-      >
+      <Button className="mt-2 w-full" onClick={handleGenerateDesign} size="sm">
         <SparkleIcon size={14} weight="fill" />
         <span>Add This Page</span>
       </Button>

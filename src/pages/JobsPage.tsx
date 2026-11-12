@@ -2,6 +2,7 @@ import { PlusCircleIcon, XIcon } from "@phosphor-icons/react";
 import { Suspense, useMemo } from "react";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";
 import { SkeletonCard } from "@/components/common/boundary/SkeletonCard";
+import { PageHeader } from "@/components/common/PageHeader.tsx";
 import { ViewToggle } from "@/components/common/ViewToggle.tsx";
 import { DiscoverTab } from "@/components/jobs/DiscoverTab.tsx";
 import { CompanyFilter } from "@/components/jobs/filters/CompanyFilter.tsx";
@@ -74,26 +75,28 @@ const JobsContent = () => {
 
   return (
     <Tabs className="flex-1" onValueChange={handleTabChange} value={tab}>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-4">
-          <TabsList>
-            <TabsTrigger value="tracked">Tracked</TabsTrigger>
-            <TabsTrigger value="discover">Discover</TabsTrigger>
-          </TabsList>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <JobsSortMenu
-            options={isTrackedTab ? JOB_SORT_OPTIONS : DISCOVER_SORT_OPTIONS}
-          />
-          {isTrackedTab ? <ViewToggle /> : null}
-          <Button onClick={openCreate}>
-            <PlusCircleIcon className="size-3" weight="bold" />
-            New Job
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        actions={
+          <>
+            <TabsList>
+              <TabsTrigger value="tracked">Tracked</TabsTrigger>
+              <TabsTrigger value="discover">Discover</TabsTrigger>
+            </TabsList>
+            <JobsSortMenu
+              options={isTrackedTab ? JOB_SORT_OPTIONS : DISCOVER_SORT_OPTIONS}
+            />
+            {isTrackedTab ? <ViewToggle /> : null}
+            <Button onClick={openCreate}>
+              <PlusCircleIcon className="size-3" weight="bold" />
+              New Job
+            </Button>
+          </>
+        }
+        description="Track your applications and discover new roles."
+        title="Jobs"
+      />
 
-      <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className="mb-5 flex flex-wrap items-center gap-2">
         <JobsSearchInput />
         {isTrackedTab ? (
           <>
@@ -141,7 +144,7 @@ const JobsContent = () => {
 };
 
 const JobsListSkeleton = () => (
-  <div className="grid gap-2.5 sm:grid-cols-2">
+  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
     {Array.from({ length: 6 }).map((_, index) => (
       <SkeletonCard key={index.toString()}>
         <Skeleton className="h-32 w-full" />
@@ -152,18 +155,21 @@ const JobsListSkeleton = () => (
 
 const JobsPageSkeleton = () => (
   <div className="w-full">
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-      <Skeleton className="h-8 w-24" />
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div className="space-y-2">
+        <Skeleton className="h-8 w-24" />
+        <Skeleton className="h-4 w-64" />
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <Skeleton className="h-8 w-28" />
         <Skeleton className="h-8 w-20" />
-        <Skeleton className="h-8 w-16" />
         <Skeleton className="h-8 w-24" />
       </div>
     </div>
-    <div className="mb-4 flex flex-wrap items-center gap-2">
-      <Skeleton className="h-10 min-w-0 flex-1" />
-      <Skeleton className="h-8 w-44" />
+    <div className="mb-5 flex flex-wrap items-center gap-2">
+      <Skeleton className="h-9 w-44" />
+      <Skeleton className="h-9 min-w-0 flex-1" />
+      <Skeleton className="h-9 w-36" />
     </div>
     <SkeletonCard>
       <Skeleton className="h-32 w-full" />

@@ -36,8 +36,8 @@ const CompanyDetailContent = () => {
     <div className="flex w-full flex-1 flex-col gap-4">
       <CompanyInfoSection company={company} />
 
-      <section className="flex min-h-0 flex-1 flex-col gap-2.5">
-        <h2 className="text-sm font-semibold">Open jobs</h2>
+      <section className="flex min-h-0 flex-1 flex-col gap-3">
+        <h2 className="font-heading text-base font-semibold">Open jobs</h2>
         {jobs.length === 0 ? (
           <Empty fullHeight>
             <EmptyHeader>
@@ -48,7 +48,7 @@ const CompanyDetailContent = () => {
             </EmptyHeader>
           </Empty>
         ) : (
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {jobs.map((job) => (
               <JobDiscoveryCard job={job} key={job.id} />
             ))}
@@ -65,7 +65,7 @@ const CompanyDetailSkeleton = () => (
       <Skeleton className="h-20 w-full" />
     </SkeletonCard>
     <Skeleton className="mt-4 mb-3 h-5 w-24" />
-    <div className="grid gap-2.5 sm:grid-cols-2">
+    <div className="grid gap-3 sm:grid-cols-2">
       {Array.from({ length: 4 }).map((_, index) => (
         <SkeletonCard key={index.toString()}>
           <Skeleton className="h-28 w-full" />

@@ -49,7 +49,7 @@ export const PresetRow = ({
         onSave={onRename}
       >
         <Button
-          className="text-muted-foreground flex-1 justify-between hover:no-underline"
+          className={`flex-1 justify-between hover:no-underline ${isActive ? "text-foreground font-medium" : "text-muted-foreground"}`}
           onClick={onLoad}
           size="sm"
           variant="link"

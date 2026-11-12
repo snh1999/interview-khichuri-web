@@ -1,14 +1,13 @@
 import { cn } from "cn";
 import { type IJobWithTrack, useFavoriteToggle } from "@/api/jobs";
 import { FavoriteButton } from "@/components/common/FavoriteButton.tsx";
-import { FitCircle } from "@/components/jobs/FitCircle.tsx";
 import {
   getDateInfo,
   JOB_STATUS_VARIANT,
   STATUS_LABEL,
 } from "@/components/jobs/jobs.helpers";
 import { useNavigateToJob } from "@/components/jobs/jobs.hooks";
-import { GutterCard } from "@/components/ui/custom/GutterCard.tsx";
+import { JobCard } from "@/components/jobs/view/JobCard.tsx";
 import { StatusBadge } from "@/components/ui/custom/StatusBadge.tsx";
 import { isUrgent } from "@/lib/utils";
 
@@ -28,40 +27,35 @@ export const JobCardGrid = ({ job, fit }: Readonly<IProps>) => {
   const handleToggleFavorite = useFavoriteToggle(job.id, !track.isFavorite);
 
   return (
-    <GutterCard className="pt-3" onClick={handleClick} variant={variant}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-foreground text-md truncate leading-tight font-semibold">
-            {job.title}
+    <JobCard
+      fit={fit}
+      footer={
+        <>
+          <p
+            className={cn(
+              "truncate text-xs",
+              urgent ? "text-destructive" : "text-muted-foreground"
+            )}
+          >
+            {getDateInfo(job)}
           </p>
-          <p className="text-muted-foreground mt-0.5 truncate text-sm">
-            {job.companyName}
-            {job.location ? ` · ${job.location}` : ""}
-          </p>
-        </div>
-        <div className="flex shrink-0 items-center gap-1.5">
+
           <StatusBadge
             label={STATUS_LABEL[track.status]}
             status={track.status}
           />
-          <FavoriteButton
-            isFavorite={track.isFavorite}
-            onToggle={handleToggleFavorite}
-          />
-        </div>
-      </div>
-
-      <div className="mt-2 flex items-end justify-between gap-3">
-        <p
-          className={cn(
-            "text-xs",
-            urgent ? "text-destructive" : "text-muted-foreground"
-          )}
-        >
-          {getDateInfo(job)}
-        </p>
-        <div className="hidden">{fit ? <FitCircle score={fit} /> : null}</div>
-      </div>
-    </GutterCard>
+        </>
+      }
+      header={
+        <FavoriteButton
+          isFavorite={track.isFavorite}
+          onToggle={handleToggleFavorite}
+          size="icon-sm"
+        />
+      }
+      job={job}
+      onClick={handleClick}
+      variant={variant}
+    />
   );
 };

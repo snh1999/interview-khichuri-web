@@ -71,7 +71,7 @@ export const FormInput = <T extends FieldValues>({
         {StartComponent ? (
           <InputGroupAddon
             align="inline-start"
-            className="text-muted-foreground/50 mx-1"
+            className="text-muted-foreground/75 mx-1"
           >
             {StartComponent}
           </InputGroupAddon>
@@ -80,7 +80,7 @@ export const FormInput = <T extends FieldValues>({
         {EndComponent ? (
           <InputGroupAddon
             align={textArea ? "block-end" : "inline-end"}
-            className="text-muted-foreground/50"
+            className="text-muted-foreground/75"
           >
             {EndComponent}
           </InputGroupAddon>

@@ -20,13 +20,13 @@ const useCompaniesResponse = () =>
 
 interface IHarnessProps {
   onChange: (companyId: number | null, companyName: string) => void;
+  initial?: { companyId: number | null; companyName: string };
 }
 
-const Harness = ({ onChange }: Readonly<IHarnessProps>) => {
-  const [company, setCompany] = useState<{
-    companyId: number | null;
-    companyName: string;
-  }>({ companyId: null, companyName: "" });
+const Harness = ({ onChange, initial }: Readonly<IHarnessProps>) => {
+  const [company, setCompany] = useState(
+    initial ?? { companyId: null, companyName: "" }
+  );
 
   const handleChange = useCallback(
     (companyId: number | null, companyName: string) => {
@@ -81,6 +81,24 @@ describe("CompaniesCombobox", () => {
 
     expect(onChange).toHaveBeenLastCalledWith(null, "Unknown Co");
     expect(input).toHaveValue("Unknown Co");
+  });
+
+  it("keeps a selected company that is missing from the lookup", async () => {
+    useCompaniesResponse();
+    const onChange = vi.fn();
+    const view = render(
+      <Harness
+        initial={{ companyId: 7, companyName: "Disabled Co" }}
+        onChange={onChange}
+      />
+    );
+    const input = await screen.findByRole("combobox");
+
+    expect(input).toHaveValue("Disabled Co");
+    await view.user.click(input);
+    await view.user.tab();
+
+    expect(onChange).toHaveBeenLastCalledWith(7, "Disabled Co");
   });
 
   it("renders a description, omits the label and tolerates unknown ids", async () => {

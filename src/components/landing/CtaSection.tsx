@@ -1,18 +1,13 @@
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 import { CTA } from "@/components/landing/landing.copy.ts";
+import { SectionHeader } from "@/components/landing/SectionHeader.tsx";
 import { Button } from "@/components/ui/button.tsx";
 
 export const CtaSection = () => (
-  <section className="py-24">
+  <section className="py-16 md:py-24">
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
-      <div className="flex flex-col items-center px-4 text-center sm:px-6">
-        <h2 className="font-heading max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">
-          {CTA.heading}
-        </h2>
-        <p className="text-muted-foreground mt-3 max-w-lg text-sm leading-relaxed">
-          {CTA.sub}
-        </p>
+      <SectionHeader sub={CTA.sub} title={CTA.heading}>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Button
             nativeButton={false}
@@ -31,7 +26,7 @@ export const CtaSection = () => (
             variant="outline"
           />
         </div>
-      </div>
+      </SectionHeader>
     </div>
   </section>
 );

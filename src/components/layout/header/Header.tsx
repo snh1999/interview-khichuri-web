@@ -13,7 +13,7 @@ export const Header = () => {
   const userName = session?.user.name ?? "User";
 
   return (
-    <header className="bg-card top-0 z-50 mx-auto flex h-12 w-full items-center justify-between gap-6 border-b px-4 py-2 sm:px-6">
+    <header className="bg-card top-0 z-50 mx-auto flex h-14 w-full items-center justify-between gap-6 border-b px-4 sm:px-6">
       <div className="flex items-center gap-4">
         <SidebarTrigger className="[&_svg]:size-5!" />
         <Separator

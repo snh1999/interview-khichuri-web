@@ -9,6 +9,7 @@ import {
 import { toast } from "sonner";
 import { z } from "zod";
 import type { $RefinementCtx } from "zod/v4/core";
+import { useAdminUpdateJob } from "@/api/admin/companies";
 import {
   type IJob,
   JOB_STATUS,
@@ -28,6 +29,7 @@ import { parseJobLinks } from "@/components/jobs/jobs.helpers.ts";
 import type { TFormHook } from "@/components/prep-session/session/session.helpers.ts";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue.ts";
 import { useResolveLookupField } from "@/hooks/useResolveLookupField.ts";
+import { useSession } from "@/lib/auth/auth-client.ts";
 import { isHttpUrl, normalizeHttpUrl, stringToDate } from "@/lib/utils.ts";
 
 export interface IJobLink {
@@ -223,20 +225,29 @@ export const useJobPostForm = ({
 }: IProps): TFormHook<TJobFormData> & {
   matchedJob: IJob | null;
   isSystemJob: boolean;
+  isAdminEdit: boolean;
 } => {
   const createJob = useCreateJob();
   const updateJob = useUpdateJob();
   const updateTrack = useUpdateTrackedJob();
+  const adminUpdateJob = useAdminUpdateJob();
+  const { data: session } = useSession();
   const { matchedJob, checkUrl, clearMatch } = useMatchJob({ open });
 
   const baseResolver = zodResolver(jobPostSchema) as Resolver<TJobFormData>;
   const isSystemJob = Boolean(job && !job.userId);
+  const isAdminEdit = isSystemJob && session?.user?.role === "admin";
 
   const form = useForm<TJobFormData>({
     defaultValues: buildDefaultValues(job, initialDescription, initialUrl),
     resolver: async (values, context, options) => {
       const result = await baseResolver(values, context, options);
-      if (!isSystemJob || Object.keys(result.errors).length === 0) {
+      // Admins edit the canonical fields, so they need every field error.
+      if (
+        !isSystemJob ||
+        isAdminEdit ||
+        Object.keys(result.errors).length === 0
+      ) {
         return result;
       }
       const errors = Object.fromEntries(
@@ -301,9 +312,15 @@ export const useJobPostForm = ({
   const onSubmit = form.handleSubmit(async (rawData: TJobFormData) => {
     const { links, topicNames, ...data } = rawData;
     const { status, notes, appliedAt, interviewDate, ...canonical } = data;
-    const topicIds = isSystemJob
-      ? undefined
-      : await resolveTopics("topicIds", "topicNames");
+    const topicIds =
+      isSystemJob && !isAdminEdit
+        ? undefined
+        : await resolveTopics("topicIds", "topicNames");
+    // A failed topic creation already toasted; saving now would drop the
+    // requested topics without saying so.
+    if (topicIds === null) {
+      return;
+    }
     const payload = {
       ...canonical,
       url: canonical.url || null,
@@ -314,6 +331,18 @@ export const useJobPostForm = ({
     const track = { status, notes, appliedAt, interviewDate };
 
     if (job) {
+      if (isAdminEdit) {
+        try {
+          await adminUpdateJob.mutateAsync({ id: job.id, ...payload });
+        } catch {
+          toast.error("Failed to update job");
+          return;
+        }
+        toast.success("Job updated");
+        onSuccess?.();
+        return;
+      }
+
       if (job.userId) {
         try {
           await updateJob.mutateAsync({ id: job.id, ...payload });
@@ -347,7 +376,11 @@ export const useJobPostForm = ({
     onSubmit,
     matchedJob,
     isSystemJob,
+    isAdminEdit,
     isLoading:
-      createJob.isPending || updateJob.isPending || updateTrack.isPending,
+      createJob.isPending ||
+      updateJob.isPending ||
+      updateTrack.isPending ||
+      adminUpdateJob.isPending,
   };
 };

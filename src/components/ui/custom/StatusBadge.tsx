@@ -11,7 +11,7 @@ const STATUS_BADGE_CLASS: Record<TJobStatus, string> = {
   rejected: "bg-signal-danger/10 text-signal-danger-foreground",
   // biome-ignore lint/style/useNamingConvention: value comes from the API
   not_selected: "bg-signal-danger/10 text-signal-danger-foreground",
-  withdrawn: "bg-muted text-muted-foreground",
+  withdrawn: "bg-secondary text-secondary-foreground",
 };
 
 interface IProps {

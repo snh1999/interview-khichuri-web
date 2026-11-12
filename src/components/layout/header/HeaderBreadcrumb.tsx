@@ -75,7 +75,7 @@ export const HeaderBreadcrumb = () => {
         {allCrumbs.map((crumb, index) => (
           <Fragment key={crumb.path}>
             {index > 0 && <BreadcrumbSeparator />}
-            <BreadcrumbItem className="text-sm">
+            <BreadcrumbItem className="text-md">
               {index === allCrumbs.length - 1 ? (
                 <BreadcrumbPage>{crumb.label}</BreadcrumbPage>
               ) : (

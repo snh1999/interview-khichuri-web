@@ -17,7 +17,7 @@ export const StampEditor: React.FC<StampEditorProps> = ({ activeElement }) => {
   const handleFocus = () => recordHistory();
   return (
     <div className="border-border space-y-2 border-t pt-2">
-      <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+      <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
         Component Content
       </span>
       <Input

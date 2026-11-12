@@ -44,7 +44,12 @@ export const BackupCodeForm = () => {
       className="space-y-4"
       onSubmit={form.handleSubmit(handleBackupCodeVerification)}
     >
-      <FormInput form={form} label="Backup Code" name="code" />
+      <FormInput
+        form={form}
+        label="Backup Code"
+        name="code"
+        placeholder="Enter your code"
+      />
 
       <Button className="w-full" disabled={isSubmitting} type="submit">
         <LoadingSwap isLoading={isSubmitting}>Verify</LoadingSwap>

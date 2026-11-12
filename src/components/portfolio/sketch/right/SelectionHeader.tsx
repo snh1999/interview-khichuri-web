@@ -28,7 +28,7 @@ export const SelectionHeader: React.FC<SelectionHeaderProps> = ({
   };
   return (
     <div className="border-border flex items-center justify-between border-b pb-3">
-      <div className="text-muted-foreground flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase">
+      <div className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase">
         <SlidersIcon className="text-primary" size={15} />
         <span>
           {isMulti

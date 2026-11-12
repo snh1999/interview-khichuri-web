@@ -245,7 +245,7 @@ const SkillAdditions = ({ names }: { names: IExtractedLookupEntries }) => {
 
   return (
     <div className="space-y-1 py-2">
-      <h2 className="text-sm font-bold">Skills (added on apply)</h2>
+      <h2 className="text-sm font-semibold">Skills (added on apply)</h2>
       <div className="bg-muted/50 space-y-1 overflow-hidden rounded-md border px-3 py-2 text-xs">
         {groups.map((group) => (
           <p key={group.label}>

@@ -84,7 +84,7 @@ export const AddFramePresets: React.FC = () => {
   return (
     <div className="border-primary/20 bg-primary/5 space-y-2 rounded-xl border p-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-primary text-xxs font-bold tracking-wider uppercase">
+        <span className="text-primary text-xxs font-semibold tracking-wider uppercase">
           + Add Artboard Frame
         </span>
         <span className="text-muted-foreground text-xxs">Presets</span>

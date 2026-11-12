@@ -70,7 +70,7 @@ export const TemplatesTab: React.FC<TemplatesTabProps> = ({
   return (
     <div className="flex-1 space-y-3 overflow-y-auto p-3 text-xs">
       <div className="flex items-center justify-between px-1">
-        <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+        <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
           Ready-to-Use Templates ({PORTFOLIO_PAGE_TEMPLATES.length})
         </span>
       </div>
@@ -87,7 +87,7 @@ export const TemplatesTab: React.FC<TemplatesTabProps> = ({
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <div className="text-foreground group-hover:text-primary font-bold transition-colors">
+                <div className="text-foreground group-hover:text-primary font-semibold transition-colors">
                   {tpl.title}
                 </div>
                 <div className="text-primary text-xxs font-medium">

@@ -10,6 +10,8 @@ import { render } from "@/test/render.tsx";
 
 const CREATED_AT = "2026-01-01T00:00:00.000Z";
 
+const CREATE_RUST_RE = /Create "Rust"/u;
+
 const LocationProbe = () => <p>{`path=${useLocation().pathname}`}</p>;
 
 const baseHandlers = () => [
@@ -174,5 +176,35 @@ describe("PrepSessionForm", () => {
     expect(
       await screen.findByText("Failed to create session")
     ).toBeInTheDocument();
+  });
+
+  it("does not create the session when a new topic cannot be created", async () => {
+    let posted = false;
+    server.use(
+      http.post("*/api/v1/lookups/topics/batch", () =>
+        HttpResponse.json(
+          { data: null, message: "boom", statusCode: 500 },
+          { status: 500 }
+        )
+      ),
+      http.post("*/api/v1/prep-session", () => {
+        posted = true;
+        return HttpResponse.json(
+          { data: { id: "sess-1" }, message: "Created", statusCode: 201 },
+          { status: 201 }
+        );
+      })
+    );
+    const { user } = renderForm();
+
+    await user.type(screen.getByLabelText("Title"), "React Hooks Deep Dive");
+    await user.type(await screen.findByLabelText("Topics / Skills"), "Rust");
+    await user.click(await screen.findByText(CREATE_RUST_RE));
+    await user.click(screen.getByRole("button", { name: "Create session" }));
+
+    expect(
+      await screen.findByText("Failed to add Rust. Please try editing later.")
+    ).toBeInTheDocument();
+    expect(posted).toBe(false);
   });
 });

@@ -71,7 +71,7 @@ const FormSelect = <T extends FieldValues>({
           <Button
             aria-label="Clear selection"
             onClick={clearValue}
-            size="icon"
+            size="icon-sm"
             variant="outline"
           >
             <XIcon />

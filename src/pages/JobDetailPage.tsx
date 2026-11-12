@@ -50,7 +50,7 @@ const JobDetailContent = () => {
       <JobDetailHeader job={job} />
 
       <Tabs onValueChange={handleTabValueChange} value={activeTab}>
-        <TabsList className="bg-card w-full" variant="line">
+        <TabsList className="w-full" variant="line">
           {tabs.map((tab) => (
             <TabsTrigger key={tab.key} value={tab.key}>
               {tab.label}

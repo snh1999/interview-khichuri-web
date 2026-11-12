@@ -20,13 +20,13 @@ export const FitCircle = ({ score }: { score: number }) => {
   return (
     <CircularProgress
       className={cn("shrink-0", SCORE_TEXT_CLASS[tone])}
-      labelClassName={cn("text-[10px] font-semibold", SCORE_TEXT_CLASS[tone])}
+      labelClassName={cn("text-xxs font-semibold", SCORE_TEXT_CLASS[tone])}
       progressBgClassName={TRACK_CLASS[tone]}
       progressClassName={SCORE_TEXT_CLASS[tone]}
       renderLabel={gradeFrom}
       showLabel
-      size={30}
-      strokeWidth={3}
+      size={35}
+      strokeWidth={3.5}
       title={`Profile fit ${grade} (${score})`}
       value={score}
     />

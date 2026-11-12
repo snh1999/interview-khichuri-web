@@ -361,7 +361,7 @@ export const Sidebar: React.FC = () => {
       {sidebarTab === "files" && (
         <div className="bg-card flex flex-1 flex-col overflow-hidden">
           <div className="border-border bg-muted/50 flex items-center justify-between border-b p-2.5">
-            <span className="text-muted-foreground text-xs font-bold tracking-wider uppercase">
+            <span className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
               Project Explorer
             </span>
 
@@ -449,7 +449,7 @@ export const Sidebar: React.FC = () => {
 
           <div className="flex-1 space-y-3 overflow-y-auto p-2">
             <div>
-              <div className="text-muted-foreground text-xxs flex items-center justify-between px-2 py-1 font-bold tracking-wider uppercase">
+              <div className="text-muted-foreground text-xxs flex items-center justify-between px-2 py-1 font-semibold tracking-wider uppercase">
                 <span>
                   Source Files (
                   {
@@ -609,7 +609,7 @@ export const Sidebar: React.FC = () => {
 
             <div className="border-border border-t pt-2">
               <button
-                className="text-muted-foreground text-xxs hover:bg-muted/60 hover:text-foreground flex w-full cursor-pointer items-center justify-between rounded px-2 py-1 font-bold tracking-wider uppercase transition"
+                className="text-muted-foreground text-xxs hover:bg-muted/60 hover:text-foreground flex w-full cursor-pointer items-center justify-between rounded px-2 py-1 font-semibold tracking-wider uppercase transition"
                 onClick={handleToggleConfigSection}
                 type="button"
               >
@@ -621,7 +621,7 @@ export const Sidebar: React.FC = () => {
                   )}
                   <span>Project Setup & Config</span>
                 </div>
-                <span className="border-border bg-muted text-muted-foreground rounded border px-1.5 py-0.5 text-[9px] font-normal lowercase">
+                <span className="border-border bg-muted text-muted-foreground text-xxs rounded border px-1.5 py-0.5 font-normal lowercase">
                   {showConfigSection ? "hide" : "view"}
                 </span>
               </button>
@@ -744,7 +744,7 @@ export const Sidebar: React.FC = () => {
                 </div>
 
                 <div
-                  className={`max-w-[90%] rounded-xl p-3.5 text-xs leading-relaxed sm:text-[13px] ${
+                  className={`max-w-[90%] rounded-xl p-3.5 text-xs leading-relaxed sm:text-sm ${
                     msg.sender === "user"
                       ? "bg-primary text-primary-foreground rounded-br-xs"
                       : "border-border bg-card text-foreground rounded-bl-xs border shadow-2xs"

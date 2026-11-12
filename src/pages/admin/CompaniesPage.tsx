@@ -13,12 +13,15 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 import {
+  crawlFailureHint,
   type IAdminCompany,
+  sourceProblem,
   useAdminCompanies,
   useCrawlCompany,
   useDeleteCompany,
 } from "@/api/admin/companies";
 import { JOBS_PAGE } from "@/app.constants.ts";
+import { AdminCompanySheet } from "@/components/admin/AdminCompanySheet.tsx";
 import { CompanyFormDialog } from "@/components/admin/CompanyFormDialog.tsx";
 import {
   AlertDialog,
@@ -59,24 +62,9 @@ import { createCompanySearch } from "@/lib/search.ts";
 import { isHttpUrl } from "@/lib/utils";
 
 const COLUMN_COUNT = 4;
-const ATS_BOARD_ID_PATTERN = /^[a-zA-Z0-9_-]+$/u;
 
 const timeAgo = (date: string | Date | undefined) =>
   date ? formatDistanceToNow(new Date(date), { addSuffix: true }) : "";
-
-const sourceProblem = (company: IAdminCompany): string | null => {
-  if (!company.provider) {
-    return "Set a provider before crawling";
-  }
-  if (company.provider === "scrape") {
-    return company.careerPageUrl?.trim()
-      ? null
-      : "Add a career page URL before crawling";
-  }
-  return ATS_BOARD_ID_PATTERN.test(company.atsBoardId ?? "")
-    ? null
-    : "Add a valid ATS board id before crawling";
-};
 
 export const CompaniesPage = () => {
   const [search, setSearch] = useState("");
@@ -84,8 +72,14 @@ export const CompaniesPage = () => {
   const [editCompany, setEditCompany] = useState<IAdminCompany | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<IAdminCompany | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [sheetCompanyId, setSheetCompanyId] = useState<number | null>(null);
   const { data: companies = [], isPending } = useAdminCompanies();
   const { mutate: deleteCompany, isPending: isDeleting } = useDeleteCompany();
+
+  // The list is the source of truth: a snapshot would keep showing the
+  // pre-crawl error and provider after a refetch.
+  const sheetCompany =
+    companies.find((company) => company.id === sheetCompanyId) ?? null;
 
   const searchIndex = useMemo(
     () => createCompanySearch(companies),
@@ -114,6 +108,17 @@ export const CompaniesPage = () => {
     if (!open) {
       setEditCompany(null);
     }
+  };
+
+  const editFromSheet = (company: IAdminCompany) => {
+    setSheetCompanyId(null);
+    openEdit(company);
+  };
+
+  const deleteFromSheet = (company: IAdminCompany) => {
+    setSheetCompanyId(null);
+    setDeleteError(null);
+    setDeleteTarget(company);
   };
 
   const confirmDelete = () => {
@@ -167,6 +172,7 @@ export const CompaniesPage = () => {
           setDeleteTarget(company);
         }}
         onEdit={() => openEdit(company)}
+        onOpen={() => setSheetCompanyId(company.id)}
       />
     ));
   };
@@ -174,8 +180,10 @@ export const CompaniesPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-xl font-semibold">Companies</h1>
-        <p className="text-muted-foreground text-sm">
+        <h1 className="font-heading text-2xl font-semibold tracking-tight">
+          Companies
+        </h1>
+        <p className="text-muted-foreground mt-1 text-sm">
           Manage companies, providers and crawl settings.
         </p>
       </div>
@@ -209,6 +217,18 @@ export const CompaniesPage = () => {
         company={editCompany}
         onOpenChange={handleFormOpenChange}
         open={formOpen}
+      />
+
+      <AdminCompanySheet
+        company={sheetCompany}
+        onDelete={deleteFromSheet}
+        onEdit={editFromSheet}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSheetCompanyId(null);
+          }
+        }}
+        open={sheetCompanyId !== null}
       />
 
       <AlertDialog
@@ -256,6 +276,27 @@ const CompanySource = ({ company }: Readonly<{ company: IAdminCompany }>) => {
   }
 
   const renderValue = () => {
+    if (company.provider === "json") {
+      if (!(company.apiUrl && isHttpUrl(company.apiUrl))) {
+        return (
+          <span className="text-muted-foreground text-xs">No API URL</span>
+        );
+      }
+      return (
+        <a
+          className="inline-flex max-w-64 items-center gap-1 text-xs underline"
+          href={company.apiUrl}
+          onClick={(event) => event.stopPropagation()}
+          rel="noopener noreferrer"
+          target="_blank"
+          title={company.apiUrl}
+        >
+          <span className="truncate">{company.apiUrl}</span>
+          <ArrowSquareOutIcon className="shrink-0" />
+        </a>
+      );
+    }
+
     if (company.provider !== "scrape") {
       return (
         <span className="font-mono text-xs">{company.atsBoardId ?? "—"}</span>
@@ -270,6 +311,7 @@ const CompanySource = ({ company }: Readonly<{ company: IAdminCompany }>) => {
       <a
         className="inline-flex max-w-64 items-center gap-1 text-xs underline"
         href={company.careerPageUrl}
+        onClick={(event) => event.stopPropagation()}
         rel="noopener noreferrer"
         target="_blank"
         title={company.careerPageUrl}
@@ -293,14 +335,17 @@ const CompanyRow = ({
   company,
   onDelete,
   onEdit,
+  onOpen,
 }: Readonly<{
   company: IAdminCompany;
   onDelete: () => void;
   onEdit: () => void;
+  onOpen: () => void;
 }>) => {
   const navigate = useNavigate();
   const { mutate: crawlCompany, isPending: isCrawling } = useCrawlCompany();
   const problem = sourceProblem(company);
+  const failureHint = crawlFailureHint(company.failureKind);
 
   const crawl = () => {
     const id = toast.loading(`Crawling ${company.name}…`);
@@ -312,7 +357,7 @@ const CompanyRow = ({
   };
 
   return (
-    <TableRow>
+    <TableRow className="cursor-pointer" onClick={onOpen}>
       <TableCell>
         <div className="flex items-center gap-2.5">
           <div className="relative shrink-0">
@@ -321,13 +366,26 @@ const CompanyRow = ({
               <Tooltip>
                 <TooltipTrigger
                   render={
-                    <div className="bg-destructive/15 text-destructive flex size-6 items-center justify-center rounded-md" />
+                    <button
+                      aria-label={`Crawl error: ${company.crawlError}`}
+                      className="bg-destructive/15 text-destructive flex size-6 items-center justify-center rounded-md"
+                      type="button"
+                    />
                   }
                 >
                   <WarningIcon weight="fill" />
                 </TooltipTrigger>
                 <TooltipContent className="max-w-sm break-words">
-                  {company.crawlError}
+                  <span className="block font-medium capitalize">
+                    {company.failureKind?.replaceAll("_", " ") ??
+                      "Crawl failed"}
+                  </span>
+                  <span className="block">{company.crawlError}</span>
+                  {failureHint ? (
+                    <span className="text-muted-foreground block">
+                      {failureHint}
+                    </span>
+                  ) : null}
                 </TooltipContent>
               </Tooltip>
             ) : (
@@ -342,7 +400,16 @@ const CompanyRow = ({
           </div>
 
           <div className="min-w-0">
-            <span className="text-md block">{company.name}</span>
+            <button
+              className="text-md block text-left"
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpen();
+              }}
+              type="button"
+            >
+              {company.name}
+            </button>
             {company.aliases?.length ? (
               <span className="text-muted-foreground block text-xs">
                 {company.aliases.join(", ")}
@@ -371,7 +438,7 @@ const CompanyRow = ({
         </span>
       </TableCell>
 
-      <TableCell>
+      <TableCell onClick={(event) => event.stopPropagation()}>
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
@@ -385,14 +452,19 @@ const CompanyRow = ({
             }
           />
           <DropdownMenuContent align="end">
+            <DropdownMenuItem onClick={onOpen}>View details</DropdownMenuItem>
             <DropdownMenuItem onClick={onEdit}>
               <PencilLineIcon />
               Edit
             </DropdownMenuItem>
             {problem ? (
-              <DropdownMenuItem onClick={onEdit}>
+              // A JSON source lives in the sheet's API source dialog, not the
+              // company form.
+              <DropdownMenuItem
+                onClick={company.provider === "json" ? onOpen : onEdit}
+              >
                 <WarningIcon />
-                Fix source
+                {company.provider === "json" ? "Fix API source" : "Fix source"}
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem

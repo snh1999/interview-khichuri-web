@@ -36,13 +36,14 @@ export const JobListRow = ({
 
   return (
     <Item
-      className="bg-muted/60 rounded-sm"
+      className="bg-card hover:scale-101"
       render={
         <Button className="h-auto" onClick={handleClick} variant="ghost" />
       }
+      variant="outline"
     >
       <ItemContent className="min-w-0 gap-0.5 space-y-1.5">
-        <ItemTitle className="min-w-0 flex-1 truncate text-sm">
+        <ItemTitle className="text-md min-w-0 flex-1 truncate">
           {job.title}
         </ItemTitle>
 
@@ -62,7 +63,7 @@ export const JobListRow = ({
         </span>
       </ItemContent>
       <ItemActions>
-        <span className="hidden">{fit ? <FitCircle score={fit} /> : null}</span>
+        {fit ? <FitCircle score={fit} /> : null}
         {hideFavorite ? null : (
           <FavoriteButton
             icon="pin"

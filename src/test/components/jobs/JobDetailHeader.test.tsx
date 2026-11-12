@@ -1,10 +1,18 @@
 import { screen, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw/http";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { IJobWithTopics } from "@/api/jobs";
 import { JobDetailHeader } from "@/components/jobs/details/JobDetailHeader.tsx";
 import { server } from "@/test/msw/server.ts";
 import { render } from "@/test/render.tsx";
+
+const authState = vi.hoisted(() => ({ role: null as string | null }));
+
+vi.mock("@/lib/auth/auth-client.ts", () => ({
+  useSession: () => ({
+    data: authState.role ? { user: { role: authState.role } } : null,
+  }),
+}));
 
 const CREATED_AT = "2026-01-01T00:00:00.000Z";
 
@@ -38,11 +46,26 @@ const baseHandlers = () => [
 
 describe("JobDetailHeader", () => {
   beforeEach(() => {
+    authState.role = null;
     server.use(...baseHandlers());
   });
 
   afterEach(() => {
     server.resetHandlers();
+  });
+
+  it("shows Track to users and hides it for admins on system jobs", async () => {
+    const systemJob = { ...JOB, track: null, userId: null };
+    const { unmount } = render(<JobDetailHeader job={systemJob} />);
+    expect(
+      await screen.findByRole("button", { name: "Track" })
+    ).toBeInTheDocument();
+    unmount();
+
+    authState.role = "admin";
+    render(<JobDetailHeader job={systemJob} />);
+    expect(await screen.findByText("Senior Frontend")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Track" })).toBeNull();
   });
 
   it("asks again and forces the delete when the job still has prep sessions", async () => {

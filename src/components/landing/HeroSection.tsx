@@ -1,24 +1,17 @@
-import { ArrowRightIcon, CheckCircleIcon } from "@phosphor-icons/react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 import { HERO } from "@/components/landing/landing.copy.ts";
 import { ScreenshotFrame } from "@/components/landing/ScreenshotFrame.tsx";
-import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 
 export const HeroSection = () => (
-  <section className="relative overflow-hidden pt-16 pb-20 md:pt-24">
+  <section className="relative overflow-hidden pt-14 pb-16 md:pt-20 md:pb-20">
     <div className="relative mx-auto flex max-w-7xl flex-col items-center px-4 text-center sm:px-6">
-      <Badge className="mb-6" variant="outline">
-        {HERO.badge}
-      </Badge>
-
-      <h1 className="font-heading max-w-4xl text-4xl leading-[1.05] font-bold tracking-tight sm:text-5xl md:text-6xl">
-        {HERO.headline[0]}
-        <br />
-        <span className="text-muted-foreground">{HERO.headline[1]}</span>
+      <h1 className="font-heading max-w-4xl text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl md:text-6xl">
+        {HERO.headline.join(" ")}
       </h1>
 
-      <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-sm leading-relaxed sm:text-base">
+      <p className="text-muted-foreground mx-auto mt-6 max-w-xl text-sm leading-relaxed text-pretty sm:text-base">
         {HERO.sub}
       </p>
 
@@ -43,23 +36,16 @@ export const HeroSection = () => (
         />
       </div>
 
-      <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <ul className="text-muted-foreground mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
         {HERO.trust.map((item) => (
-          <li
-            className="text-muted-foreground flex items-center gap-1.5 text-xs"
-            key={item}
-          >
-            <CheckCircleIcon
-              className="text-signal-success-foreground h-3.5 w-3.5 shrink-0"
-              weight="fill"
-            />
+          <li className="border-border/70 border-l pl-3" key={item}>
             {item}
           </li>
         ))}
       </ul>
     </div>
 
-    <div className="relative mx-auto mt-16 w-full max-w-6xl px-4 sm:px-6">
+    <div className="relative mx-auto mt-14 w-full max-w-6xl px-4 sm:px-6">
       <ScreenshotFrame priority screenshot={HERO.image} />
     </div>
   </section>

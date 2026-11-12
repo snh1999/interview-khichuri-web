@@ -207,14 +207,14 @@ export const SketchNavbar: React.FC = () => {
   };
 
   return (
-    <header className="border-border bg-card/80 relative z-40 flex h-14 items-center justify-between gap-1.5 border-b px-2.5 backdrop-blur-md select-none sm:gap-3 sm:px-4">
+    <header className="border-border bg-card relative z-40 flex h-14 items-center justify-between gap-1.5 border-b px-2.5 select-none sm:gap-3 sm:px-4">
       <div className="flex max-w-[40%] min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5 md:max-w-[40%]">
         <Tooltip>
           <TooltipTrigger
             render={
               <Link className="shrink-0" to={HOMEPAGE}>
                 <Button
-                  className="text-muted-foreground hover:text-foreground shrink-0 rounded-xl sm:h-9"
+                  className="text-muted-foreground hover:text-foreground shrink-0 rounded-lg sm:h-9"
                   size="lg"
                   variant="ghost"
                 >
@@ -234,7 +234,7 @@ export const SketchNavbar: React.FC = () => {
             render={
               <Button
                 aria-label={sidebarOpen ? "Hide sidebar" : "Show sidebar"}
-                className="text-muted-foreground hover:text-foreground shrink-0 rounded-xl sm:size-9"
+                className="text-muted-foreground hover:text-foreground shrink-0 rounded-lg sm:size-9"
                 onClick={toggleSidebar}
                 size="icon-lg"
                 variant="ghost"
@@ -253,7 +253,7 @@ export const SketchNavbar: React.FC = () => {
 
         {/* Project name + badge — same across all tabs */}
         <div className="flex min-w-0 items-center gap-2">
-          <div className="bg-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded text-xs font-bold shadow-sm">
+          <div className="bg-primary text-primary-foreground flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-xs font-semibold shadow-xs">
             {portfolioInitials}
           </div>
           {isEditingTitle ? (
@@ -307,7 +307,7 @@ export const SketchNavbar: React.FC = () => {
           onValueChange={handleViewModeChange}
           value={viewMode}
         >
-          <TabsList className="border-border/80 bg-muted/70 h-8 gap-0.5 rounded-xl border p-0.5 sm:h-9 sm:gap-1 sm:p-1">
+          <TabsList className="border-border/80 bg-muted/70 h-8 gap-0.5 rounded-lg border p-0.5 sm:h-9 sm:gap-1 sm:p-1">
             <TabsTrigger className="text-md!" value="canvas">
               <LayoutIcon
                 size={14}
@@ -406,7 +406,7 @@ export const SketchNavbar: React.FC = () => {
 
         {viewMode === "canvas" && (
           <Button
-            className="rounded-xl sm:h-9"
+            className="rounded-lg sm:h-9"
             onClick={handleExportJson}
             size="lg"
             variant="outline"
@@ -467,7 +467,7 @@ export const SketchNavbar: React.FC = () => {
 
         {/* Generation triggers: constant across all tabs, rightmost */}
         <Button
-          className="shrink-0 rounded-xl shadow-sm hover:opacity-90 sm:h-9"
+          className="shrink-0 rounded-lg shadow-xs hover:opacity-90 sm:h-9"
           onClick={handleAddPage}
           size="lg"
           title="Append the selected artboard(s) as new page(s)"
@@ -477,7 +477,7 @@ export const SketchNavbar: React.FC = () => {
           <span className="hidden sm:inline">Add Page</span>
         </Button>
         <Button
-          className="shrink-0 rounded-xl shadow-sm hover:opacity-90 sm:h-9"
+          className="shrink-0 rounded-lg shadow-xs hover:opacity-90 sm:h-9"
           onClick={handleGeneratePortfolio}
           size="lg"
         >

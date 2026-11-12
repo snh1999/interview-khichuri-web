@@ -116,16 +116,16 @@ export const JobPageContent = ({ currentSort, onCreate }: Readonly<IProps>) => {
   return (
     <>
       {currentView === "grid" ? (
-        <div className="grid gap-2.5 sm:grid-cols-2" ref={gridParent}>
+        <div
+          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
+          ref={gridParent}
+        >
           {jobs.map((job) => (
             <JobCardGrid fit={scoreFor(job)} job={job} key={job.id} />
           ))}
         </div>
       ) : (
-        <ItemGroup
-          className="bg-card overflow-hidden rounded-md"
-          ref={listParent}
-        >
+        <ItemGroup className="gap-2" ref={listParent}>
           {jobs.map((job) => (
             <JobListRow fit={scoreFor(job)} job={job} key={job.id} />
           ))}

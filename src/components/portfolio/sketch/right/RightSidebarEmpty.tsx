@@ -19,7 +19,7 @@ export const RightSidebarEmpty: React.FC<RightSidebarEmptyProps> = ({
     <aside className="border-border bg-card text-muted-foreground z-20 flex h-full w-64 flex-col justify-between overflow-y-auto border-l p-4 text-xs select-none sm:w-72">
       <div className="space-y-6">
         <div>
-          <div className="text-foreground mb-2 text-xs font-bold tracking-wider uppercase">
+          <div className="text-foreground mb-2 text-xs font-semibold tracking-wider uppercase">
             Inspector & Styles
           </div>
           <p className="text-muted-foreground leading-relaxed">
@@ -28,9 +28,9 @@ export const RightSidebarEmpty: React.FC<RightSidebarEmptyProps> = ({
           </p>
         </div>
 
-        <div className="border-border bg-muted/20 space-y-3 rounded-2xl border p-3.5">
+        <div className="border-border bg-muted/20 space-y-3 rounded-xl border p-3.5">
           <div className="flex items-center justify-between">
-            <span className="text-foreground text-xs font-bold">
+            <span className="text-foreground text-xs font-semibold">
               Active Palette
             </span>
             <span className="text-muted-foreground text-xxs font-mono">

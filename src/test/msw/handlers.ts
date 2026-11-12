@@ -27,6 +27,14 @@ export const handlers = [
     })
   ),
 
+  http.get(`${API}/lookups/topics`, () => envelope([])),
+
+  http.get(`${API}/lookups/roles`, () => envelope([])),
+
+  http.get(`${API}/lookups/industries`, () => envelope([])),
+
+  http.get(`${API}/lookups/categories`, () => envelope([])),
+
   http.get(`${API}/ai/api-keys`, () => envelope([mockApiKey])),
 
   http.post(`${API}/ai/api-keys`, async ({ request }) => {

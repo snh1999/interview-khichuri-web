@@ -22,7 +22,7 @@ export const useResolveLookupField = <T extends FieldValues>(
       const names: string[] = form.getValues(namesName) ?? [];
 
       if (names.length === 0) {
-        return existingIds;
+        return existingIds ?? undefined;
       }
 
       try {
@@ -36,7 +36,9 @@ export const useResolveLookupField = <T extends FieldValues>(
         toast.error(
           `Failed to add ${names.join(", ")}. Please try editing later.`
         );
-        return existingIds;
+        // null tells the caller the names were not created; saving now would
+        // drop them without saying so.
+        return null;
       }
     },
     [form, batchCreateLookup]

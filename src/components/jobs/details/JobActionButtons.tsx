@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { apiClient, queryKeys } from "@/api";
 import { type IJob, useDeleteJob, useTrackJob } from "@/api/jobs";
 import { JOBS_PAGE } from "@/app.constants.ts";
+import { JobLetterActions } from "@/components/jobs/details/JobLetterActions.tsx";
 import { JobPostForm } from "@/components/jobs/JobPostForm.tsx";
 import {
   AlertDialog,
@@ -20,12 +21,16 @@ import { MutationButton } from "@/components/ui/button/MutationButton.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Separator } from "@/components/ui/separator.tsx";
 import { ApiError } from "@/lib/api-client";
+import { useSession } from "@/lib/auth/auth-client.ts";
 
 export const JobActionButtons = ({ job }: { job: IJob }) => {
   const navigate = useNavigate();
   const isSystemJob = Boolean(!(job.userId || job.track));
   const deleteJob = useDeleteJob();
   const trackJob = useTrackJob();
+
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.role === "admin";
 
   const [forceDeleteOpen, setForceDeleteOpen] = useState(false);
   const [isForceDeleting, setIsForceDeleting] = useState(false);
@@ -69,22 +74,42 @@ export const JobActionButtons = ({ job }: { job: IJob }) => {
   const openDialog = () => setDialogOpen(true);
   const closeDialog = () => setDialogOpen(false);
 
-  if (isSystemJob) {
-    return (
-      <Button disabled={trackJob.isPending} onClick={onTrackJob}>
-        <PlusIcon className="size-3" weight="bold" />
-        Track
-      </Button>
-    );
-  }
-
-  return (
+  const isActionable = !job.state || job.state === "ok";
+  const generateButton = isActionable ? <JobLetterActions job={job} /> : null;
+  const editButton = (
     <>
       <Button onClick={openDialog} size="sm" variant="outline">
         <PencilLineIcon className="size-3" />
         Edit
       </Button>
+      <JobPostForm
+        job={job}
+        onOpenChange={setDialogOpen}
+        onSuccess={closeDialog}
+        open={dialogOpen}
+      />
+    </>
+  );
 
+  if (isSystemJob) {
+    if (isAdmin) {
+      return editButton;
+    }
+    return (
+      <>
+        {generateButton}
+        <Button disabled={trackJob.isPending} onClick={onTrackJob}>
+          <PlusIcon className="size-3" weight="bold" />
+          Track
+        </Button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {generateButton}
+      {editButton}
       <Separator orientation="vertical" />
 
       <MutationButton
@@ -97,13 +122,6 @@ export const JobActionButtons = ({ job }: { job: IJob }) => {
       >
         <TrashIcon />
       </MutationButton>
-
-      <JobPostForm
-        job={job}
-        onOpenChange={setDialogOpen}
-        onSuccess={closeDialog}
-        open={dialogOpen}
-      />
 
       <AlertDialog onOpenChange={setForceDeleteOpen} open={forceDeleteOpen}>
         <AlertDialogContent>

@@ -291,7 +291,7 @@ export const Toolbar: React.FC = () => {
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: toolbar wrapper; the handler only stops clicks reaching the canvas beneath
     // biome-ignore lint/a11y/noStaticElementInteractions: toolbar wrapper; the handler only stops clicks reaching the canvas beneath
     <div
-      className="border-border bg-card/90 text-foreground absolute top-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-2xl border p-1 shadow-xl backdrop-blur-md"
+      className="border-border bg-card/90 text-foreground absolute top-4 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-xl border p-1 shadow-md backdrop-blur-md"
       onMouseDown={handleToolbarMouseDown}
     >
       {tools.map((t) => {
@@ -363,7 +363,7 @@ export const Toolbar: React.FC = () => {
             <DropdownMenuItem
               className={`${
                 currentTool === "stamp" && selectedStamp === stamp.type
-                  ? "bg-primary font-bold"
+                  ? "bg-primary font-semibold"
                   : ""
               }`}
               key={stamp.type}

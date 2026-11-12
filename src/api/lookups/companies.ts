@@ -5,6 +5,7 @@ import { api } from "@/lib/api-client";
 export interface ICompany {
   id: number;
   name: string;
+  enabled?: boolean;
   aliases?: string[] | null;
   links?: { type: string; url: string }[] | null;
   careerPageUrl?: string | null;
@@ -21,9 +22,12 @@ export const useCompany = (id: number) =>
     staleTime: 1000 * 60 * 30,
   });
 
-export const useCompanies = () =>
+export const useCompanies = (includeDisabled = false) =>
   useSuspenseQuery({
-    queryFn: async () => await api.get<ICompany[]>("/company?sort=name:asc"),
-    queryKey: queryKeys.lookups.companies,
+    queryFn: async () =>
+      await api.get<ICompany[]>(
+        `/company?sort=name:asc${includeDisabled ? "" : "&enabled=true"}`
+      ),
+    queryKey: [...queryKeys.lookups.companies, { includeDisabled }],
     staleTime: 1000 * 60 * 30,
   });

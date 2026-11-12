@@ -1,7 +1,6 @@
 import {
   AppWindowIcon,
   BriefcaseIcon,
-  GithubLogoIcon,
   KeyIcon,
   LightbulbFilamentIcon,
   MagnifyingGlassIcon,
@@ -22,15 +21,15 @@ export const NAV_ITEMS = [
   { href: "#features", label: "Features" },
   { href: "#dives", label: "Product tour" },
   { href: "#roadmap", label: "Roadmap" },
+  { href: "#setup", label: "Setup" },
   { href: "#decisions", label: "Decisions" },
 ] as const;
 
 export const HERO = {
-  badge: "Open source, BYOK, no free-tier AI pool",
   ctaPrimary: { href: REGISTER_PAGE, label: "Start prepping" },
   ctaSecondary: { href: "#dives", label: "Take the tour" },
-  headline: ["Your whole job search", "in one workspace"],
-  sub: "A resume builder and reviewer, a board of every role you have applied to, a calendar of the dates you are working to — and a mock interview that listens to how you actually answer.",
+  headline: ["Your whole job search,", "in one workspace"],
+  sub: "Every role you have applied to on one board, the dates you are working to on one calendar, and a resume builder, a reviewer, and a mock interview beside them.",
   trust: ["No shared AI pool", "Keys encrypted at rest", "Open source"],
   image: {
     alt: "Interview Khichuri dashboard with job stats, a month calendar, and recent sessions",
@@ -42,7 +41,7 @@ export const HERO = {
 
 export const FEATURES = {
   heading: "Why open this tab",
-  sub: "Three commitments behind every feature in the application.",
+  sub: "Three things this application is built around.",
   items: [
     {
       description:
@@ -70,8 +69,6 @@ export const FEATURES = {
 // drill the weak spots, then build the resume and the portfolio.
 export const DEEP_DIVES = [
   {
-    description:
-      "Paste a job description or URL and the role, company, and requirements come back structured. Browse Discover for roles from public sources and track one in a click, then move it through eight statuses from saved to offer or withdrawn — with salary, remote policy, and deadline attached to the role rather than in a spreadsheet.",
     features: [
       "Role and requirements pulled out of a pasted description or URL",
       "Discover public jobs and track one without retyping it",
@@ -84,17 +81,15 @@ export const DEEP_DIVES = [
       src: "/screenshots/6-jobs-grid.png",
       width: 1865,
     },
-    number: "01",
     subtitle: "Job tracker",
     title: "Every application, on one board",
   },
   {
-    description:
-      "Every company you are targeting in one directory, with its open jobs attached. Search the full list, open a company to see what it is hiring for, and request a new one when something is missing.",
     features: [
       "Search every company in one directory",
       "Open a company to see its open jobs",
       "Request a new company when one is missing",
+      "The company stays attached to every role you track",
     ],
     image: {
       alt: "Companies directory with search and a list of companies",
@@ -102,13 +97,10 @@ export const DEEP_DIVES = [
       src: "/screenshots/11-company-page.png",
       width: 1875,
     },
-    number: "02",
     subtitle: "Company directory",
     title: "Know who you are applying to",
   },
   {
-    description:
-      "Paste a job description and get a review of how well your resume answers it. Keyword coverage and missing skills are reported plainly, with the specific gaps you should close before applying.",
     features: [
       "Keyword coverage against the pasted JD",
       "Missing skills called out explicitly",
@@ -121,13 +113,10 @@ export const DEEP_DIVES = [
       src: "/screenshots/4-ats-review.png",
       width: 1571,
     },
-    number: "03",
     subtitle: "ATS resume review",
     title: "Check the resume against the job",
   },
   {
-    description:
-      "A live mock with camera preview, a lip-synced avatar, and speech-to-text running over streaming connections. The interviewer stays quiet until you stop talking, then generates the next question from the transcript so far.",
     features: [
       "Camera and microphone preview before you begin",
       "Avatar speaks questions aloud; TTS is streamed",
@@ -140,13 +129,10 @@ export const DEEP_DIVES = [
       src: "/screenshots/2-interview.png",
       width: 1865,
     },
-    number: "04",
     subtitle: "Live mock interview",
     title: "It waits for you to finish",
   },
   {
-    description:
-      "When the session ends you get a written debrief: overall score, a breakdown by dimension, what you did well, what to fix next, and a summary you can export as PDF or share as a link.",
     features: [
       "Overall score with per-dimension breakdown",
       "Strengths and concrete improvements",
@@ -159,17 +145,15 @@ export const DEEP_DIVES = [
       src: "/screenshots/3-interview-report.png",
       width: 1579,
     },
-    number: "05",
     subtitle: "Scored debrief",
     title: "You leave with a report, not a score",
   },
   {
-    description:
-      "A question bank organised by category, sitting next to your notes. Search the whole bank, save a question as a note, write your answer, and favorite the ones you want to revisit before the next interview.",
     features: [
       "Search the full bank or filter by category",
       "Turn any question into a note and draft your answer there",
       "Favorite the notes you want to revisit",
+      "Write your own note from scratch, or start from a question",
     ],
     image: {
       alt: "Question bank with search, category filters, and a note action for each question",
@@ -177,17 +161,13 @@ export const DEEP_DIVES = [
       src: "/screenshots/7-question-bank.png",
       width: 1592,
     },
-    number: "06",
     subtitle: "Notes and question bank",
     title: "Drill the weak spots",
   },
   {
-    description:
-      "A block-based editor with live section preview. Build a resume, export a PDF, and publish it to a shareable link when you want someone to open exactly what you see.",
     features: [
       "Block editor with live preview",
       "Reusable templates",
-      "Rearrange Sections",
       "One-click PDF export",
       "Public share link per resume",
     ],
@@ -197,25 +177,22 @@ export const DEEP_DIVES = [
       src: "/screenshots/5-resume-editor.png",
       width: 1853,
     },
-    number: "07",
     subtitle: "Resume builder",
     title: "Write it once, publish it anywhere",
   },
   {
-    description:
-      "A canvas for sketching the portfolio before you build it. Wireframe desktop, tablet, and mobile frames, collect inspiration in a moodboard, then generate a portfolio from the sketch. Still experimental, so expect rough edges.",
     features: [
       "Canvas with desktop, tablet, and mobile frames",
       "Layers, templates, and a component library",
       "Generate a portfolio from the sketch",
+      "Collect the inspiration in a moodboard",
     ],
     image: {
       alt: "Portfolio builder canvas with artboard frames, layers, and a mobile preview",
       height: 968,
-      src: "/screenshots/9-portfolio-bulider-canvas.png",
+      src: "/screenshots/9-portfolio-builder-canvas.png",
       width: 1875,
     },
-    number: "08",
     subtitle: "Portfolio builder",
     title: "Sketch it before you build it",
   },
@@ -253,8 +230,8 @@ export const CAPABILITY_BAND = {
 } as const;
 
 export const ROADMAP = {
-  heading: "Roadmap",
-  sub: "Statuses are honest: beta means deployed but still rough around the edges, alpha means usable but incomplete.",
+  heading: "What ships next",
+  sub: "Beta is deployed but still rough around the edges. Alpha is usable but incomplete. Next is built and queued behind it. Planned is scoped but not started.",
   // TODO(snh1999): move items up into FEATURES/DEEP_DIVES as each one ships.
   items: [
     {
@@ -303,7 +280,7 @@ export const ROADMAP = {
 } as const;
 
 export const DECISIONS = {
-  heading: "Decisions worth arguing about",
+  heading: "Decisions that may be interesting",
   sub: "The choices that shaped this, each with the cost that comes attached. If you disagree with one, that is useful to know.",
   items: [
     {
@@ -365,6 +342,28 @@ export const DECISIONS = {
   ],
 } as const;
 
+export const GETTING_STARTED = {
+  heading: "What it takes to start",
+  sub: "No card, no waitlist, no shared inference budget. The only thing you bring is a key you already control.",
+  steps: [
+    {
+      description:
+        "Name, email, and a password — that is the whole form. Verify the email from the link we send and the account is yours.",
+      title: "Create an account",
+    },
+    {
+      description:
+        "Open Settings, add a key from OpenAI, Google, or any OpenAI-compatible endpoint, and pick the model it should use. It is encrypted at rest and only ever used when you ask.",
+      title: "Add a key and choose a model",
+    },
+    {
+      description:
+        "Paste a job description to build the board, then run a live mock against that same tracked role. The notes, the questions, and the score all hang off it.",
+      title: "Track a role, then run a mock",
+    },
+  ],
+} as const;
+
 export const CTA = {
   heading: "Bring your own key and see how it feels",
   sub: "No card, no shared inference budget, no sales call. Sign up, paste a key from OpenAI, Google, or any OpenAI-compatible provider, and everything above opens against your own account — start wherever the search is stuck.",
@@ -372,7 +371,21 @@ export const CTA = {
   secondary: { href: LOGIN_PAGE, label: "I already have one" },
 } as const;
 
-export const FOOTER = {
+interface IFooterLink {
+  readonly external?: boolean;
+  readonly href: string;
+  readonly label: string;
+}
+
+interface IFooterColumn {
+  readonly heading: string;
+  readonly links: readonly IFooterLink[];
+}
+
+export const FOOTER: {
+  columns: IFooterColumn[];
+  tagline: string;
+} = {
   columns: [
     {
       heading: "Product",
@@ -380,6 +393,7 @@ export const FOOTER = {
         { href: "#features", label: "Features" },
         { href: "#dives", label: "Product tour" },
         { href: "#roadmap", label: "Roadmap" },
+        { href: "#setup", label: "Setup" },
         { href: "#decisions", label: "Decisions" },
       ],
     },
@@ -387,12 +401,16 @@ export const FOOTER = {
       heading: "Source",
       links: [
         {
-          href: REPO_WEB,
           external: true,
-          icon: GithubLogoIcon,
+          href: REPO_WEB,
           label: "Web app",
         },
-        { href: REPO_API, external: true, icon: GithubLogoIcon, label: "API" },
+        { external: true, href: REPO_API, label: "API" },
+        {
+          external: true,
+          href: `${REPO_WEB}#getting-started`,
+          label: "Setup guide",
+        },
       ],
     },
     // TODO(snh1999): re-enable once there is a pricing page, a terms page, a
@@ -407,12 +425,7 @@ export const FOOTER = {
     //     { href: "mailto:hello@interviewkhichuri.dev", label: "Contact" },
     //   ],
     // },
-  ],
+  ] satisfies IFooterColumn[],
   tagline:
     "One workspace for the resume, the applications, the prep, and the score.",
-} as const;
-
-export const SOCIAL_LINKS = [
-  { href: REPO_WEB, icon: GithubLogoIcon, label: "Web app source" },
-  { href: REPO_API, icon: GithubLogoIcon, label: "API source" },
-] as const;
+};

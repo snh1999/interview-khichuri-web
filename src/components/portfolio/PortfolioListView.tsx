@@ -61,7 +61,7 @@ export const PortfolioListView = () => {
   };
 
   return (
-    <Card className="px-1">
+    <Card>
       <CardHeader>
         <div className="flex items-start justify-between gap-3">
           <div>

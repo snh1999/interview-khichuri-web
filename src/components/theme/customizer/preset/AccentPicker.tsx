@@ -65,7 +65,7 @@ const AccentCard = ({
     title={presetName}
     variant="ghost"
   >
-    <span className="font-mono text-[13px] leading-none">{presetName}</span>
+    <span className="font-mono text-sm leading-none">{presetName}</span>
 
     <div
       className={`h-3.5 w-3.5 shrink-0 rounded-xs ${

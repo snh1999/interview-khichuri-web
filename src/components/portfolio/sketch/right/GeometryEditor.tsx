@@ -83,11 +83,11 @@ export const GeometryEditor: React.FC<GeometryEditorProps> = ({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
-        <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+        <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
           Geometry (px)
         </span>
         {!!isMulti && (
-          <span className="text-[9px] font-medium text-amber-500">
+          <span className="text-xxs font-medium text-amber-500">
             Batch editing {selectedElements.length} items
           </span>
         )}

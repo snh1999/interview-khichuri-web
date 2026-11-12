@@ -241,7 +241,7 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
         // biome-ignore lint/a11y/noNoninteractiveElementInteractions: raw pointer surface or wrapper containing nested controls; no semantic HTML equivalent
         // biome-ignore lint/a11y/useKeyWithClickEvents: raw pointer surface or wrapper containing nested controls; no semantic HTML equivalent
         <form
-          className="border-primary/80 bg-card text-foreground w-95 space-y-3 rounded-2xl border p-4 shadow-2xl backdrop-blur-xl sm:w-105"
+          className="border-primary/80 bg-card text-foreground w-95 space-y-3 rounded-xl border p-4 shadow-md backdrop-blur-md sm:w-105"
           onClick={handleStopPropagation}
           onSubmit={onSubmit}
         >
@@ -254,11 +254,11 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
                   <FileTextIcon size={16} />
                 )}
               </span>
-              <span className="text-primary text-xs font-bold tracking-wider uppercase">
+              <span className="text-primary text-xs font-semibold tracking-wider uppercase">
                 Page Artboard Setup
               </span>
               {frame.isHome ? (
-                <span className="border-primary/20 bg-primary/10 text-primary rounded border px-1.5 py-0.5 text-[9px] font-bold">
+                <span className="border-primary/20 bg-primary/10 text-primary text-xxs rounded border px-1.5 py-0.5 font-semibold">
                   Home (/)
                 </span>
               ) : null}
@@ -277,7 +277,7 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="space-y-1">
               <Label
-                className="text-muted-foreground text-xxs font-bold tracking-wider uppercase"
+                className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase"
                 htmlFor={`frame-title-${frame.id}`}
               >
                 Page Title
@@ -292,7 +292,7 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
             </div>
             <div className="space-y-1">
               <Label
-                className="text-muted-foreground text-xxs font-bold tracking-wider uppercase"
+                className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase"
                 htmlFor={`frame-route-${frame.id}`}
               >
                 Route Path
@@ -310,7 +310,7 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
           <div className="grid grid-cols-1 items-end gap-2 sm:grid-cols-3">
             <div className="space-y-1 sm:col-span-2">
               <Label
-                className="text-muted-foreground text-xxs font-bold tracking-wider uppercase"
+                className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase"
                 htmlFor={`frame-goal-${frame.id}`}
               >
                 Page Goal / Vibe Hint
@@ -325,7 +325,7 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
             </div>
             <div className="space-y-1">
               <Label
-                className="text-muted-foreground text-xxs font-bold tracking-wider uppercase"
+                className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase"
                 htmlFor={`frame-parent-${frame.id}`}
               >
                 Parent Page
@@ -415,7 +415,7 @@ export const CanvasPageBanner: React.FC<CanvasPageBannerProps> = ({
                 <FileTextIcon size={14} />
               )}
             </span>
-            <span className="text-foreground max-w-35 truncate rounded px-1.5 py-0.5 text-xs font-bold sm:max-w-50">
+            <span className="text-foreground max-w-35 truncate rounded px-1.5 py-0.5 text-xs font-semibold sm:max-w-50">
               {frame.title || "Untitled Page"}
             </span>
             <span className="bg-muted text-muted-foreground text-xxs rounded px-1.5 py-0.5 font-mono">

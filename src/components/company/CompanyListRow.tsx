@@ -22,19 +22,20 @@ export const CompanyListRow = ({ company }: Readonly<IProps>) => {
 
   return (
     <Item
-      className="bg-muted/60 rounded-sm"
+      className="bg-card hover:bg-muted/40"
       render={
         <Link
           aria-label={`View ${company.name}`}
           to={getCompanyPath(company.id)}
         />
       }
+      variant="outline"
     >
       <ItemMedia variant="icon">
         <BuildingsIcon />
       </ItemMedia>
       <ItemContent className="min-w-0 gap-0.5">
-        <h2 className="min-w-0 flex-1 truncate text-sm" title={company.name}>
+        <h2 className="text-md min-w-0 flex-1 truncate" title={company.name}>
           {company.name}
         </h2>
         {aliasLine ? (

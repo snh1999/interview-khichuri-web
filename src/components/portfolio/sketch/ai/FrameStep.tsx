@@ -44,7 +44,7 @@ export const FrameStep: React.FC<FrameStepProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <div className="text-md text-muted-foreground font-bold">
+        <div className="text-md text-muted-foreground font-semibold">
           Select Artboards to Transform
         </div>
         <div className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export const FrameStep: React.FC<FrameStepProps> = ({
 
               return (
                 <button
-                  className={`flex cursor-pointer flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+                  className={`flex cursor-pointer flex-col justify-between rounded-lg border p-4 text-left transition-all ${
                     isSelected
                       ? "border-primary bg-primary/5 shadow-md"
                       : "border-border bg-card hover:border-primary/50"
@@ -108,7 +108,7 @@ export const FrameStep: React.FC<FrameStepProps> = ({
                       ) : (
                         <DesktopIcon className="text-primary" size={18} />
                       )}
-                      <span className="text-foreground text-sm font-bold">
+                      <span className="text-foreground text-sm font-semibold">
                         {frame.title || "Untitled Frame"}
                       </span>
                     </div>
@@ -136,7 +136,7 @@ export const FrameStep: React.FC<FrameStepProps> = ({
       ))}
 
       {activeFrames.length > 0 && (
-        <div className="border-border/80 bg-muted/40 mt-4 space-y-2 rounded-2xl border p-4">
+        <div className="border-border/80 bg-muted/40 mt-4 space-y-2 rounded-lg border p-4">
           <div className="text-foreground flex items-center gap-2 text-xs font-semibold">
             <StackIcon className="text-primary" size={14} />
             <span>

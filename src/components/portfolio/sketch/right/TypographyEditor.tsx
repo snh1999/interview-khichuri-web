@@ -43,7 +43,7 @@ export const TypographyEditor: React.FC<TypographyEditorProps> = ({
   };
   return (
     <div className="border-border space-y-3 border-t pt-2">
-      <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+      <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
         Typography & Text
       </span>
       <Textarea
@@ -100,7 +100,7 @@ export const TypographyEditor: React.FC<TypographyEditorProps> = ({
             <Button
               className={`font-mono ${
                 (activeElement as TextElement).fontSize === sz
-                  ? "bg-primary text-primary-foreground font-bold"
+                  ? "bg-primary text-primary-foreground font-semibold"
                   : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
               key={sz}

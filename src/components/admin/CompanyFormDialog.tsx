@@ -30,6 +30,7 @@ interface ICompanyFormData {
   name: string;
   aliases: string;
   careerPageUrl: string;
+  allowedHost: string;
   provider: string;
   enabled: boolean;
   atsBoardId: string;
@@ -45,12 +46,13 @@ interface IProps {
 
 const toFormValues = (company?: IAdminCompany | null): ICompanyFormData => ({
   aliases: company?.aliases?.join(", ") ?? "",
+  allowedHost: company?.allowedHost ?? "",
   atsBoardId: company?.atsBoardId ?? "",
   careerPageUrl: company?.careerPageUrl ?? "",
   enabled: company?.enabled ?? false,
   links: company?.links ?? [],
   name: company?.name ?? "",
-  provider: company?.provider ?? NO_PROVIDER,
+  provider: company ? (company.provider ?? NO_PROVIDER) : "scrape",
   researchDossier: company?.researchDossier
     ? JSON.stringify(company.researchDossier, null, 2)
     : "",
@@ -65,6 +67,7 @@ const toPayload = (data: ICompanyFormData): ICompanyInput => {
       .split(",")
       .map((alias) => alias.trim())
       .filter(Boolean),
+    allowedHost: data.allowedHost.trim() || null,
     atsBoardId: data.atsBoardId.trim() || null,
     careerPageUrl: data.careerPageUrl.trim() || null,
     enabled: data.enabled,
@@ -161,6 +164,13 @@ const CompanyForm = ({
         <FormInput form={form} label="Career page URL" name="careerPageUrl" />
         <FormInput form={form} label="Board ID" name="atsBoardId" />
       </div>
+
+      <FormInput
+        description="Required for job links hosted elsewhere"
+        form={form}
+        label="Allowed external host"
+        name="allowedHost"
+      />
 
       <div className="grid gap-3 sm:grid-cols-2">
         <FormSelect

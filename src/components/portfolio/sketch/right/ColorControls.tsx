@@ -71,11 +71,11 @@ export const ColorControls: React.FC<ColorControlsProps> = ({
   return (
     <div className="border-border space-y-3 border-t pt-2">
       <div className="flex items-center justify-between">
-        <span className="text-muted-foreground text-xxs font-bold tracking-wider uppercase">
+        <span className="text-muted-foreground text-xxs font-semibold tracking-wider uppercase">
           Stroke & Fill Colors
         </span>
         {strokeColorState.isMixed || fillColorState.isMixed ? (
-          <span className="font-mono text-[9px] text-amber-500">
+          <span className="text-xxs font-mono text-amber-500">
             Mixed Colors
           </span>
         ) : null}
@@ -88,7 +88,7 @@ export const ColorControls: React.FC<ColorControlsProps> = ({
             <Button
               className={`text-xxs rounded border ${
                 activeElement.strokeColor === "transparent"
-                  ? "border-destructive/30 bg-destructive/20 text-destructive font-bold"
+                  ? "border-destructive/30 bg-destructive/20 text-destructive font-semibold"
                   : "border-border bg-background text-muted-foreground hover:text-foreground"
               }`}
               onClick={handleToggleStroke}
@@ -124,7 +124,7 @@ export const ColorControls: React.FC<ColorControlsProps> = ({
             <Button
               className={`text-xxs rounded border ${
                 activeElement.fillColor === "transparent"
-                  ? "border-destructive/30 bg-destructive/20 text-destructive font-bold"
+                  ? "border-destructive/30 bg-destructive/20 text-destructive font-semibold"
                   : "border-border bg-background text-muted-foreground hover:text-foreground"
               }`}
               onClick={handleToggleFill}

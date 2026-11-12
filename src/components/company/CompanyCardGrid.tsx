@@ -17,7 +17,7 @@ export const CompanyCardGrid = ({ company }: Readonly<IProps>) => {
 
   return (
     <GutterCard
-      className="relative flex flex-col justify-between gap-3 pt-3"
+      className="relative flex flex-col justify-between gap-3"
       variant="default"
     >
       <Link

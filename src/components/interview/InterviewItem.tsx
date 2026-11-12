@@ -95,7 +95,7 @@ export const InterviewItem = ({ interview, onDelete }: IProps) => {
         {isCompleted && (
           <p
             className={cn(
-              "shrink-0 text-[18px] font-semibold",
+              "shrink-0 text-lg font-semibold",
               SCORE_TIER_TEXT[SCORE_TIER(score)]
             )}
           >

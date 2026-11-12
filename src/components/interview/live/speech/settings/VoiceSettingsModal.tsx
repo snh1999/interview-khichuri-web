@@ -90,7 +90,7 @@ const LogConsole = ({ logs, onClear }: Readonly<ILogConsoleProps>) => {
             } else if (log.type === "warn") {
               colorClass = "text-signal-warning";
             } else if (log.type === "error") {
-              colorClass = "font-bold text-signal-danger";
+              colorClass = "font-semibold text-signal-danger";
             }
             return (
               <span
@@ -238,14 +238,14 @@ export const VoiceSettingsModal = ({
   let testBadge: ReactNode = null;
   if (testResult?.success) {
     testBadge = (
-      <span className="bg-signal-success/10 text-signal-success-foreground inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.65rem] font-semibold">
+      <span className="bg-signal-success/10 text-signal-success-foreground text-xxs inline-flex items-center gap-1 rounded px-2 py-0.5 font-semibold">
         <CheckCircleIcon className="size-3" />
         {formatLatency(testResult.latencyMs)}
       </span>
     );
   } else if (testResult) {
     testBadge = (
-      <span className="bg-destructive/10 text-destructive inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.65rem] font-semibold">
+      <span className="bg-destructive/10 text-destructive text-xxs inline-flex items-center gap-1 rounded px-2 py-0.5 font-semibold">
         <WarningCircleIcon className="size-3" />
         {`Failed: ${testResult.error ?? "unknown"}`}
       </span>
@@ -318,7 +318,7 @@ export const VoiceSettingsModal = ({
         </DrawLogBody>
 
         <DrawLogFooter className="bg-muted/30 px-5 py-3.5 sm:justify-between">
-          <span className="text-muted-foreground text-[0.7rem]">
+          <span className="text-muted-foreground text-xxs">
             Active:{" "}
             <span className="text-foreground font-semibold">
               {summary.activeVoiceName}

@@ -7,12 +7,21 @@ import { Toaster } from "@/components/ui/sonner.tsx";
 import { server } from "@/test/msw/server.ts";
 import { render } from "@/test/render.tsx";
 
+const authState = vi.hoisted(() => ({ role: null as string | null }));
+
+vi.mock("@/lib/auth/auth-client.ts", () => ({
+  useSession: () => ({
+    data: authState.role ? { user: { role: authState.role } } : null,
+  }),
+}));
+
 const CREATED_AT = "2026-01-01T00:00:00.000Z";
 
 const DESCRIPTION = "Senior frontend engineer at a fintech scaleup.";
 
 const DUPLICATE_BANNER = /already exists in Discover/iu;
 const DUPLICATE_JOB_TEXT = /Duplicate Role at Globex/u;
+const CREATE_RUST_RE = /Create "Rust"/u;
 
 const editJob: IJob = {
   companyId: 11,
@@ -76,6 +85,7 @@ const pickCompany = async (user: ReturnType<typeof render>["user"]) => {
 
 describe("JobPostForm", () => {
   beforeEach(() => {
+    authState.role = "user";
     server.use(...baseHandlers());
   });
 
@@ -327,6 +337,144 @@ describe("JobPostForm", () => {
       id: "job-1",
       status: "saved",
     });
+  });
+
+  it("lets an admin edit a system job through the admin endpoint", async () => {
+    authState.role = "admin";
+    let patched: Record<string, unknown> | null = null;
+    server.use(
+      http.patch("*/api/v1/jobs/admin/:id", async ({ request, params }) => {
+        const body = (await request.json()) as Record<string, unknown>;
+        patched = { ...body, id: params.id };
+        return HttpResponse.json({
+          data: editJob,
+          message: "OK",
+          statusCode: 200,
+        });
+      })
+    );
+    const { user } = renderForm({
+      ...editJob,
+      roleId: 3,
+      track: null,
+      userId: null,
+    });
+
+    expect(screen.getByText("System job — admin edit")).toBeInTheDocument();
+    expect(screen.getByLabelText("Title")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Notes")).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Status" })).toBeNull();
+
+    await user.clear(screen.getByLabelText("Title"));
+    await user.type(screen.getByLabelText("Title"), "Staff Frontend");
+    await user.click(screen.getByRole("button", { name: "Update" }));
+
+    expect(await screen.findByText("Job updated")).toBeInTheDocument();
+    expect(patched).toMatchObject({
+      id: "job-1",
+      roleId: 3,
+      title: "Staff Frontend",
+    });
+    expect(patched).not.toHaveProperty("status");
+  });
+
+  it("shows field errors when an admin submits an invalid system job edit", async () => {
+    authState.role = "admin";
+    let patched = false;
+    server.use(
+      http.patch("*/api/v1/jobs/admin/:id", () => {
+        patched = true;
+        return HttpResponse.json({
+          data: editJob,
+          message: "OK",
+          statusCode: 200,
+        });
+      })
+    );
+    const { user } = renderForm({
+      ...editJob,
+      roleId: 3,
+      track: null,
+      userId: null,
+    });
+
+    await user.clear(screen.getByLabelText("Title"));
+    await user.click(screen.getByRole("button", { name: "Update" }));
+
+    expect(await screen.findByText("Title too short")).toBeInTheDocument();
+    expect(patched).toBe(false);
+  });
+
+  it("shows an error when the admin update fails", async () => {
+    authState.role = "admin";
+    server.use(
+      http.patch("*/api/v1/jobs/admin/:id", () =>
+        HttpResponse.json(
+          { data: null, message: "boom", statusCode: 500 },
+          { status: 500 }
+        )
+      )
+    );
+    const { user } = renderForm({
+      ...editJob,
+      roleId: 3,
+      track: null,
+      userId: null,
+    });
+
+    await user.clear(screen.getByLabelText("Title"));
+    await user.type(screen.getByLabelText("Title"), "Staff Frontend");
+    await user.click(screen.getByRole("button", { name: "Update" }));
+
+    expect(await screen.findByText("Failed to update job")).toBeInTheDocument();
+    expect(screen.queryByText("Job updated")).toBeNull();
+  });
+
+  it("does not save the job when a new topic cannot be created", async () => {
+    authState.role = "admin";
+    let patched = false;
+    server.use(
+      http.post("*/api/v1/lookups/topics/batch", () =>
+        HttpResponse.json(
+          { data: null, message: "boom", statusCode: 500 },
+          { status: 500 }
+        )
+      ),
+      http.patch("*/api/v1/jobs/admin/:id", () => {
+        patched = true;
+        return HttpResponse.json({
+          data: editJob,
+          message: "OK",
+          statusCode: 200,
+        });
+      })
+    );
+    const { user } = renderForm({
+      ...editJob,
+      roleId: 3,
+      track: null,
+      userId: null,
+    });
+
+    await user.type(await screen.findByLabelText("Topics / Skills"), "Rust");
+    await user.click(await screen.findByText(CREATE_RUST_RE));
+    await user.click(screen.getByRole("button", { name: "Update" }));
+
+    expect(
+      await screen.findByText("Failed to add Rust. Please try editing later.")
+    ).toBeInTheDocument();
+    expect(patched).toBe(false);
+    expect(screen.queryByText("Job updated")).toBeNull();
+  });
+
+  it("keeps system jobs read-only for normal users", () => {
+    renderForm({ ...editJob, track: null, userId: null });
+
+    expect(screen.queryByText("System job — admin edit")).toBeNull();
+    expect(screen.queryByLabelText("Title")).toBeNull();
+    expect(
+      screen.getByRole("combobox", { name: "Status" })
+    ).toBeInTheDocument();
   });
 
   it("shows a placeholder for work type", () => {
