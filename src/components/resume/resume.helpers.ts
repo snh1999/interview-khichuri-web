@@ -12,9 +12,9 @@ export const getScoreTone = (score: number): TScoreTone => {
 };
 
 export const SCORE_TEXT_CLASS: Record<TScoreTone, string> = {
-  emerald: "text-signal-success",
-  amber: "text-signal-warning",
-  rose: "text-signal-danger",
+  emerald: "text-signal-success-foreground",
+  amber: "text-signal-warning-foreground",
+  rose: "text-signal-danger-foreground",
 };
 
 export const SCORE_FILL_CLASS: Record<TScoreTone, string> = {

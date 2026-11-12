@@ -31,10 +31,8 @@ export const AuthLayout = ({
 }: Readonly<IProps>) => (
   <Background>
     <div className="mb-8 text-center">
-      <div className="bg-primary/10 ring-primary/20 mb-4 inline-flex h-14 w-14 items-center justify-center rounded-xl ring-1">
-        <BowlFoodIcon className="text-primary h-7 w-7" weight="fill" />
-      </div>
-      <h1 className="font-mono text-2xl font-semibold tracking-tight">
+      <BowlFoodIcon className="text-primary mx-auto h-7 w-7" weight="fill" />
+      <h1 className="font-heading mt-4 text-2xl font-semibold tracking-tight">
         Interview Khichuri
       </h1>
       <p className="text-muted-foreground mt-1 text-sm">

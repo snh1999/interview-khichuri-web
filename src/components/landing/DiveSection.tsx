@@ -1,13 +1,9 @@
-import { CheckCircleIcon } from "@phosphor-icons/react";
 import type { IScreenshot } from "@/components/landing/ScreenshotFrame.tsx";
 import { ScreenshotFrame } from "@/components/landing/ScreenshotFrame.tsx";
-import { Badge } from "@/components/ui/badge.tsx";
 
 interface IDive {
-  readonly description: string;
   readonly features: readonly string[];
   readonly image: IScreenshot;
-  readonly number: string;
   readonly subtitle: string;
   readonly title: string;
 }
@@ -22,51 +18,35 @@ export const DiveSection = ({
   dive,
   index,
   last = false,
-}: Readonly<IDiveSectionProps>) => {
-  const isReversed = index % 2 === 1;
-
-  return (
-    <section
-      className={`border-border/50 py-20 ${last ? "" : "border-b"}`}
-      id={index === 0 ? "dives" : undefined}
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div
-          className={`flex flex-col items-center gap-10 lg:flex-row lg:gap-16 ${
-            isReversed ? "lg:flex-row-reverse" : ""
-          }`}
-        >
-          <div className="flex-1">
-            <div className="mb-3 flex items-center gap-2.5">
-              <Badge variant="outline">{dive.number}</Badge>
-              <p className="text-muted-foreground text-xs font-medium tracking-widest uppercase">
-                {dive.subtitle}
-              </p>
-            </div>
-            <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-              {dive.title}
-            </h2>
-            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
-              {dive.description}
-            </p>
-            <ul className="mt-6 space-y-2.5">
-              {dive.features.map((feature) => (
-                <li className="flex items-start gap-2.5" key={feature}>
-                  <CheckCircleIcon
-                    className="text-signal-success-foreground mt-0.5 h-4 w-4 shrink-0"
-                    weight="fill"
-                  />
-                  <span className="text-xs leading-relaxed">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="w-full flex-1">
-            <ScreenshotFrame screenshot={dive.image} />
-          </div>
-        </div>
+}: Readonly<IDiveSectionProps>) => (
+  <section
+    className={`border-border/50 scroll-mt-14 py-16 md:py-20 ${last ? "" : "border-b"}`}
+    id={index === 0 ? "dives" : undefined}
+  >
+    <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="font-heading text-lg font-semibold tracking-tight text-balance sm:text-2xl lg:text-3xl">
+          {dive.title}
+        </h2>
+        <p className="text-primary mt-2 text-center font-bold">
+          {dive.subtitle}
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <ul className="mx-auto mt-8 grid max-w-3xl gap-x-8 gap-y-4 sm:grid-cols-2">
+        {dive.features.map((feature) => (
+          <li
+            className="border-border/70 border-t pt-2 text-left text-sm leading-relaxed text-pretty"
+            key={feature}
+          >
+            {feature}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mx-auto mt-10 max-w-5xl">
+        <ScreenshotFrame screenshot={dive.image} />
+      </div>
+    </div>
+  </section>
+);

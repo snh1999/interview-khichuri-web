@@ -54,17 +54,6 @@ export interface IAdminFeedbackQuery {
   sort?: string;
 }
 
-export interface IRefTokenResult {
-  token: string;
-  suffix: string;
-  url: string;
-}
-
-export interface IGenerateRefTokenInput {
-  text: string;
-  baseUrl?: string;
-}
-
 const feedbackPath = (query: IAdminFeedbackQuery) => {
   const params = new URLSearchParams();
   if (query.type) {
