@@ -38,4 +38,20 @@ describe("useCompanies", () => {
       expect(seen).toEqual(["?sort=name:asc&enabled=true"]);
     });
   });
+
+  it("asks for every company when disabled ones are included", async () => {
+    const seen: string[] = [];
+    server.use(
+      http.get("*/api/v1/company", ({ request }) => {
+        seen.push(new URL(request.url).search);
+        return HttpResponse.json({ data: [], message: "OK", statusCode: 200 });
+      })
+    );
+
+    renderHook(() => useCompanies(true), { wrapper });
+
+    await waitFor(() => {
+      expect(seen).toEqual(["?sort=name:asc"]);
+    });
+  });
 });

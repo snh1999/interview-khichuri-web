@@ -176,6 +176,7 @@ export const JobPostForm = ({
                   companyId={form.watch("companyId") ?? null}
                   companyName={form.watch("companyName") ?? ""}
                   error={form.formState.errors.companyName?.message}
+                  includeDisabled
                   onChange={handleCompanyChange}
                   placeholder="e.g. Acme Corp"
                 />

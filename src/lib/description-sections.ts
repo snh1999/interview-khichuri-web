@@ -35,6 +35,7 @@ const MARKDOWN_HEADING = /^#{1,6}\s+(?<title>.+?)\s*#*$/u;
 const LINE_BREAK = /\r?\n/u;
 const HEADING_DECORATION = /\*+/gu;
 const TRAILING_COLON = /:$/u;
+const LEADING_SPACES = /^ {0,3}/u;
 const LINK_DEFINITION = /^ {0,3}\[(?!\^)[^\]]+\]:/u;
 const FENCE = /^ {0,3}(?:`{3,}|~{3,})/u;
 
@@ -121,8 +122,15 @@ export const parseDescriptionSections = (
     current = "";
   };
 
+  // Fenced code keeps its heading-like lines: they are examples, not sections.
+  let inFence = false;
   for (const line of body.split(LINE_BREAK)) {
-    const heading = headingOf(line.trim());
+    if (FENCE.test(line.trim())) {
+      inFence = !inFence;
+    }
+    const heading = inFence
+      ? null
+      : headingOf(line.replace(LEADING_SPACES, ""));
     if (heading) {
       flush();
       currentTitle = heading;

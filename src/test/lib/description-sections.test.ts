@@ -110,6 +110,25 @@ Done.`);
     expect(sections[1]?.content).toBe("Done.");
   });
 
+  it("keeps heading-like lines inside code fences in one section", () => {
+    const sections = parseDescriptionSections(`## Setup
+\`\`\`shell
+# Install dependencies
+npm install
+\`\`\`
+
+## Notes
+Done.`);
+
+    expect(sections).toEqual([
+      {
+        title: "Setup",
+        content: "```shell\n# Install dependencies\nnpm install\n```",
+      },
+      { title: "Notes", content: "Done." },
+    ]);
+  });
+
   it("falls back to one raw Description section when unsure", () => {
     const description = `We are a remote team.
 

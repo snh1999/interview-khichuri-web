@@ -222,6 +222,7 @@ const ApiSourceForm = ({
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="api-url">API URL</Label>
         <Input
+          disabled={isPreviewing}
           id="api-url"
           onChange={(event) => setApiUrl(event.target.value)}
           placeholder="https://acme.test/api/jobs"
@@ -238,6 +239,7 @@ const ApiSourceForm = ({
           <div className="flex flex-col gap-1" key={key}>
             <Label htmlFor={`mapping-${key}`}>{label}</Label>
             <Input
+              disabled={isPreviewing}
               id={`mapping-${key}`}
               onChange={(event) => setField(key, event.target.value)}
               placeholder={placeholder}

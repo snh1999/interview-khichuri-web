@@ -98,8 +98,8 @@ export const JobCard = ({
               ) : (
                 companyName
               )}
-              {(workType ? ` - ${capitalizeFirst(workType)}` : "") ||
-                (location ? ` - ${location}` : "")}
+              {workType ? ` - ${capitalizeFirst(workType)}` : ""}
+              {location ? ` - ${location}` : ""}
             </p>
             {salaryInfo ? (
               <p className="text-primary text-xxs truncate">{salaryInfo}</p>

@@ -6,6 +6,7 @@ import { render } from "@/test/render.tsx";
 
 const ACME_PATTERN = /Acme/u;
 const BERLIN_PATTERN = /Berlin/u;
+const ONSITE_PATTERN = /Onsite/u;
 
 const jobOf = (overrides: Partial<IJob> = {}) =>
   ({
@@ -24,6 +25,7 @@ describe("JobCard", () => {
           salaryLower: 100_000,
           salaryUpper: 120_000,
           title: "Senior Engineer",
+          workType: "onsite",
         })}
         to="/jobs/job-1"
       />
@@ -35,6 +37,7 @@ describe("JobCard", () => {
     ).toHaveAttribute("href", "/jobs/job-1");
     expect(screen.getByText(ACME_PATTERN)).toBeInTheDocument();
     expect(screen.getByText(BERLIN_PATTERN)).toBeInTheDocument();
+    expect(screen.getByText(ONSITE_PATTERN)).toBeInTheDocument();
     expect(screen.getByText("USD 100000 – 120000")).toBeInTheDocument();
   });
 

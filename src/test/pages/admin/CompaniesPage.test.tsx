@@ -583,6 +583,44 @@ describe("CompaniesPage company sheet", () => {
     });
   });
 
+  it("locks the mapping while a preview is in flight", async () => {
+    serveCompanies();
+    let releasePreview!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      releasePreview = resolve;
+    });
+    server.use(
+      http.post(`${API}/company/:id/api-preview`, async () => {
+        await gate;
+        return envelope({
+          mapping: { listPath: "data.jobs", titleField: "role" },
+          problems: [],
+          sampleJobs: [],
+        });
+      })
+    );
+
+    const { user } = render(<CompaniesPage />, { route: "/admin/companies" });
+    await user.click(await screen.findByText("Acme"));
+    const sheet = await screen.findByRole("dialog");
+    await user.click(within(sheet).getByRole("button", { name: "API source" }));
+
+    await user.type(
+      await screen.findByLabelText("API URL"),
+      "https://acme.test/api/jobs"
+    );
+    await user.click(screen.getByRole("button", { name: "Preview" }));
+
+    const listPath = screen.getByLabelText("List path");
+    expect(listPath).toBeDisabled();
+    releasePreview();
+
+    await waitFor(() => {
+      expect(listPath).toBeEnabled();
+    });
+    expect(listPath).toHaveValue("data.jobs");
+  });
+
   it("previews with the saved mapping instead of asking AI again", async () => {
     const previews: unknown[] = [];
     server.use(

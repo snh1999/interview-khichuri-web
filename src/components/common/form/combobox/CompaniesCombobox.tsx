@@ -15,6 +15,7 @@ interface ICompaniesComboboxProps {
   placeholder?: string;
   description?: string;
   disabled?: boolean;
+  includeDisabled?: boolean;
   error?: string;
 }
 
@@ -36,9 +37,10 @@ const CompaniesComboboxInner = ({
   placeholder = "Type or select a company...",
   description,
   disabled = false,
+  includeDisabled = false,
   error,
 }: Readonly<ICompaniesComboboxProps>) => {
-  const { data: companies } = useCompanies();
+  const { data: companies } = useCompanies(includeDisabled);
   const typedRef = useRef(companyName);
 
   useEffect(() => {
@@ -54,17 +56,27 @@ const CompaniesComboboxInner = ({
     [companies]
   );
 
+  // A disabled company is missing from the lookup, so keep the current one
+  // selectable or editing the job would clear its company.
+  const selectableOptions = useMemo(() => {
+    const known = realOptions.some((option) => option.value === companyId);
+    if (companyId === null || known || !companyName.trim()) {
+      return realOptions;
+    }
+    return [...realOptions, { label: companyName.trim(), value: companyId }];
+  }, [realOptions, companyId, companyName]);
+
   const options = useMemo(() => {
     const typed = companyName.trim();
     if (companyId !== null || !typed) {
-      return realOptions;
+      return selectableOptions;
     }
-    return [...realOptions, { label: typed, value: typed }];
-  }, [realOptions, companyId, companyName]);
+    return [...selectableOptions, { label: typed, value: typed }];
+  }, [selectableOptions, companyId, companyName]);
 
   const handleChange = (next: string | number | null) => {
     if (typeof next === "number") {
-      const company = realOptions.find((option) => option.value === next);
+      const company = selectableOptions.find((option) => option.value === next);
       onChange(next, company?.label ?? "");
       return;
     }
@@ -77,7 +89,7 @@ const CompaniesComboboxInner = ({
 
   const handleBlur = () => {
     const typed = typedRef.current.trim();
-    const matched = realOptions.find(
+    const matched = selectableOptions.find(
       (option) => option.label.toLowerCase() === typed.toLowerCase()
     );
     if (matched) {
@@ -95,7 +107,7 @@ const CompaniesComboboxInner = ({
     if (!typed) {
       return;
     }
-    const matches = realOptions.some((option) =>
+    const matches = selectableOptions.some((option) =>
       option.label.toLowerCase().includes(typed.toLowerCase())
     );
     if (matches) {

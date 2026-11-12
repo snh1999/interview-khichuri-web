@@ -22,10 +22,12 @@ export const useCompany = (id: number) =>
     staleTime: 1000 * 60 * 30,
   });
 
-export const useCompanies = () =>
+export const useCompanies = (includeDisabled = false) =>
   useSuspenseQuery({
     queryFn: async () =>
-      await api.get<ICompany[]>("/company?sort=name:asc&enabled=true"),
-    queryKey: queryKeys.lookups.companies,
+      await api.get<ICompany[]>(
+        `/company?sort=name:asc${includeDisabled ? "" : "&enabled=true"}`
+      ),
+    queryKey: [...queryKeys.lookups.companies, { includeDisabled }],
     staleTime: 1000 * 60 * 30,
   });

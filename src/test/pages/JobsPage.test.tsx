@@ -143,6 +143,18 @@ describe("JobsPage", () => {
     });
   });
 
+  it("browses discovered jobs when the profile fails", async () => {
+    serve();
+    server.use(
+      http.get(`${API}/profile`, () =>
+        HttpResponse.json({ message: "nope" }, { status: 500 })
+      )
+    );
+    render(<JobsPage />, { route: "/jobs?tab=discover" });
+
+    expect(await screen.findByText("Discovered Engineer")).toBeInTheDocument();
+  });
+
   it("limits Discover sort options to keys that do not need a track", async () => {
     serve();
     const { user } = render(<JobsPage />, { route: "/jobs" });

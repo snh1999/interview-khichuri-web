@@ -5,7 +5,7 @@ import {
   useCompanyJobs,
   useDiscoverJobs,
 } from "@/api/jobs";
-import { useProfile } from "@/api/profile/profiles";
+import { useProfileQuery } from "@/api/profile/profiles";
 import { JobDiscoveryCard } from "@/components/jobs/view/JobDiscoveryCard.tsx";
 import {
   Empty,
@@ -34,7 +34,7 @@ export const DiscoverTab = ({
   );
 
 const DiscoveryResults = ({ jobs }: Readonly<{ jobs: IJob[] }>) => {
-  const { data: profile } = useProfile();
+  const { data: profile } = useProfileQuery();
   const profileFactSet = useMemo(() => profileFacts(profile), [profile]);
   const fitFor = (job: IJob) => {
     const score = scoreJob(profileFactSet, job);
