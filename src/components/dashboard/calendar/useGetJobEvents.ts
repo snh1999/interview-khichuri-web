@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { TEventSource } from "@/api/calendar";
-import { type IJobWithTrack, useGetJobs } from "@/api/jobs";
+import type { IJobWithTrack } from "@/api/jobs";
+import { useGetJobs } from "@/api/jobs";
 import { isDeadlineVisible } from "./calendar.helpers.ts";
 import type { TEventVisibility, TJobEvent } from "./calendar.types.ts";
 

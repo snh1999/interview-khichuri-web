@@ -1,17 +1,19 @@
-import { type FC, useMemo } from "react";
+import type { FC } from "react";
+import { useMemo } from "react";
 import type { TResumeFormData } from "@/components/resume/job-profile/resume.helpers.ts";
-import {
-  resolveSkillGroups,
-  toSkillList,
-} from "@/components/resume/template.helpers.ts";
 import type { ResumeTemplateConfig } from "@/components/resume/template-registry.ts";
-import { dateRange, stripProtocol } from "@/components/resume/utils.ts";
+import {
+  dateRange,
+  resolveSkillGroups,
+  stripProtocol,
+  toSkillList,
+} from "@/components/resume/utils.ts";
 import type { ISectionConfig } from "@/store/resumeStore.ts";
+import type { PdfSettings } from "../PDFAdapter.tsx";
 import {
   Document,
   Link,
   Page,
-  type PdfSettings,
   StyleSheet,
   Text,
   usePdfSettings,

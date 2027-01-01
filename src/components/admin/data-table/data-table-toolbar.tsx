@@ -1,11 +1,6 @@
 import { XIcon } from "@phosphor-icons/react";
-import {
-  type ChangeEvent,
-  type ReactNode,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { ChangeEvent, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { IDataTableSearch } from "@/components/admin/data-table/data-table.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";

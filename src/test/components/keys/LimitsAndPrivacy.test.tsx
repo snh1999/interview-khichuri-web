@@ -1,10 +1,8 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { LimitsAndPrivacy } from "@/components/keys/info/LimitsAndPrivacy.tsx";
-import {
-  type IProviderInfo,
-  PROVIDER_INFO,
-} from "@/components/keys/info/provider.data.ts";
+import type { IProviderInfo } from "@/components/keys/info/provider.data.ts";
+import { PROVIDER_INFO } from "@/components/keys/info/provider.data.ts";
 import { render } from "@/test/render.tsx";
 
 const info = (overrides: Partial<IProviderInfo> = {}): IProviderInfo => ({

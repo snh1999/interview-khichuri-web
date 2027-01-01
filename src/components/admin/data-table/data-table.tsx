@@ -1,16 +1,18 @@
+import type {
+  ColumnDef,
+  ColumnFiltersState,
+  ColumnVisibilityState,
+  OnChangeFn,
+  PaginationState,
+  ReactTable,
+  RowData,
+  SortingState,
+} from "@tanstack/react-table";
 import {
-  type ColumnDef,
-  type ColumnFiltersState,
-  type ColumnVisibilityState,
   columnFilteringFeature,
   columnVisibilityFeature,
-  type OnChangeFn,
-  type PaginationState,
-  type ReactTable,
-  type RowData,
   rowPaginationFeature,
   rowSortingFeature,
-  type SortingState,
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";

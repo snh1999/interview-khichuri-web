@@ -2,8 +2,8 @@ import { PenIcon, ReadCvLogoIcon } from "@phosphor-icons/react";
 import { formatDistanceToNow } from "date-fns";
 import { useEffect, useMemo } from "react";
 import { generatePath, useNavigate } from "react-router";
+import type { TStandaloneCategoryKey } from "@/api/resumes";
 import {
-  type TStandaloneCategoryKey,
   useCachedStandaloneReview,
   useGetResumeById,
   useReviewResumeStandalone,

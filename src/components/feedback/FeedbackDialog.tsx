@@ -5,16 +5,14 @@ import {
   BuildingsIcon,
   ChatCircleDotsIcon,
 } from "@phosphor-icons/react";
-import { type ReactElement, type ReactNode, useState } from "react";
+import type { ReactElement, ReactNode } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
-import {
-  FEEDBACK_REPORT_TYPES,
-  type TFeedbackReportType,
-  useCreateFeedback,
-} from "@/api/feedback.ts";
+import type { TFeedbackReportType } from "@/api/feedback.ts";
+import { FEEDBACK_REPORT_TYPES, useCreateFeedback } from "@/api/feedback.ts";
 import { FormInput } from "@/components/common/form/FormInput.tsx";
 import FormSelect from "@/components/common/form/FormSelect.tsx";
 import { AsyncButton } from "@/components/ui/button/AsyncButton.tsx";

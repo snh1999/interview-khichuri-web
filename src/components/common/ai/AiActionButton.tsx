@@ -1,7 +1,8 @@
 import { CheckIcon, CopySimpleIcon } from "@phosphor-icons/react";
 import type { ComponentProps, ReactNode } from "react";
 import { useState } from "react";
-import { type To, useLocation, useNavigate } from "react-router";
+import type { To } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { SETTINGS_PAGE } from "@/app.constants.ts";
 import { AiDialog } from "@/components/common/ai/AiDialog.tsx";

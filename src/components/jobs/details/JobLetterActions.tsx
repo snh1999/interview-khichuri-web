@@ -4,8 +4,8 @@ import {
   LinkedinLogoIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
+import type { IJob } from "@/api/jobs";
 import {
-  type IJob,
   useGenerateCoverLetter,
   useGenerateLinkedInDm,
   useGenerateOutreachEmail,

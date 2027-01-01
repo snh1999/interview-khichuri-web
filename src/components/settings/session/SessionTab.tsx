@@ -1,4 +1,5 @@
-import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
+import type { FallbackProps } from "react-error-boundary";
+import { ErrorBoundary } from "react-error-boundary";
 import { useNavigate } from "react-router";
 import { useListSessions, useRevokeOtherSessions } from "@/api/auth";
 import { LOGIN_PAGE } from "@/app.constants.ts";

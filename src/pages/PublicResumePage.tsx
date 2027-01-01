@@ -3,10 +3,8 @@ import { usePublicResume } from "@/api/resumes";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense.tsx";
 import { mergeIntoFormData } from "@/components/resume/job-profile/resume.helpers.ts";
 import { RenderProvider } from "@/components/resume/PDFAdapter.tsx";
-import {
-  resolveTemplateEntry,
-  type TTemplateKey,
-} from "@/components/resume/template-registry.ts";
+import type { TTemplateKey } from "@/components/resume/template-registry.ts";
+import { resolveTemplateEntry } from "@/components/resume/template-registry.ts";
 import { EmptyPage } from "@/pages/EmptyPage.tsx";
 import { DEFAULT_SECTION_CONFIGS } from "@/store/resumeStore.ts";
 import "@/fonts.css";

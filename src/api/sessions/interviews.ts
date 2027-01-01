@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { apiClient, queryKeys } from "@/api";
 import { api } from "@/lib/api-client.ts";
+import type { ILocalInterviewState } from "@/lib/storage/interviewStorage.ts";
 import {
   archiveLocalInterviewState,
   clearInterviewArchive,
   clearLocalInterviewState,
   getInterviewArchive,
   getLocalInterviewState,
-  type ILocalInterviewState,
   setLocalInterviewState,
 } from "@/lib/storage/interviewStorage.ts";
 

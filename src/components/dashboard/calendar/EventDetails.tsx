@@ -22,11 +22,8 @@ import {
   DrawLogTitle,
 } from "@/components/ui/custom/DrawLog.tsx";
 import { getEventColors } from "./calendar.helpers.ts";
-import {
-  EVENT_LABELS,
-  type TCustomEvent,
-  type TJobEvent,
-} from "./calendar.types.ts";
+import type { TCustomEvent, TJobEvent } from "./calendar.types.ts";
+import { EVENT_LABELS } from "./calendar.types.ts";
 
 interface Props {
   event: TJobEvent | TCustomEvent;

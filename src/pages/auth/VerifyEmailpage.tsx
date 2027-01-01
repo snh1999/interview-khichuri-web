@@ -1,5 +1,6 @@
 import { CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { HOMEPAGE, LOGIN_PAGE, REGISTER_PAGE } from "@/app.constants.ts";
 import { AuthLayout } from "@/components/auth/AuthLayout.tsx";

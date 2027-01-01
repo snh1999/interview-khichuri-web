@@ -1,5 +1,6 @@
 import { PlusIcon, SpinnerGapIcon } from "@phosphor-icons/react";
-import { type KeyboardEvent, useEffect, useMemo, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Chip } from "@/components/ui/Chip.tsx";
 import {
   Combobox,

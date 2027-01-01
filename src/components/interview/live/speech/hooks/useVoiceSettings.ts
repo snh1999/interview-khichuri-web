@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  type IDiagnosticLog,
-  type IDiagnosticSummary,
-  type ISpeechSettings,
-  type IVoiceOption,
-  speechService,
+import type {
+  IDiagnosticLog,
+  IDiagnosticSummary,
+  ISpeechSettings,
+  IVoiceOption,
 } from "@/components/interview/live/speech/speech.ts";
+import { speechService } from "@/components/interview/live/speech/speech.ts";
 
 export interface IUseVoiceSettingsResult {
   settings: ISpeechSettings;

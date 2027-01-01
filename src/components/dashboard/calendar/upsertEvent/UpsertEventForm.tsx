@@ -14,11 +14,8 @@ import {
   DrawLogTitle,
 } from "@/components/ui/custom/DrawLog.tsx";
 import { useCalendarStore } from "@/store/calendarStore.ts";
-import {
-  EVENT_COLOR_KEYS,
-  EVENT_COLOR_OPTIONS,
-  type TEventColor,
-} from "../calendar.types.ts";
+import type { TEventColor } from "../calendar.types.ts";
+import { EVENT_COLOR_KEYS, EVENT_COLOR_OPTIONS } from "../calendar.types.ts";
 import { useUpsertEventForm } from "./UpsertEventForm.helpers.ts";
 
 const DURATION_PRESETS = [

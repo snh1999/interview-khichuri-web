@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import type { PersistStorage } from "zustand/middleware";
 import { apiClient } from "@/api";
 import { setActiveUserId } from "@/lib/storage/portfolioDb";
+import type { TArchivedValues } from "@/lib/storage/storageArchive.ts";
 import {
   getArchivedValues,
   putArchivedValues,
-  type TArchivedValues,
 } from "@/lib/storage/storageArchive.ts";
 import { useAppStore } from "@/store/appStore";
 import { useCalendarStore } from "@/store/calendarStore.ts";
@@ -286,7 +286,6 @@ export const useLocalDataOnLogin = (
       }
     };
 
-    // biome-ignore lint/complexity/noVoid: the swap is fire-and-forget; `isSwapping` gates the tree until it settles
     void run();
     return () => {
       cancelled = true;

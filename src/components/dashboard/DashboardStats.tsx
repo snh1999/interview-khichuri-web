@@ -1,9 +1,9 @@
 import { cn } from "cn";
-import {
-  type IDashboardStats,
-  type ScoreTier,
-  scoreTier,
+import type {
+  IDashboardStats,
+  ScoreTier,
 } from "@/components/dashboard/dashboard.helpers";
+import { scoreTier } from "@/components/dashboard/dashboard.helpers";
 import { Card } from "@/components/ui/card";
 
 interface StatCardProps {

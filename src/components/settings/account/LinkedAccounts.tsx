@@ -16,10 +16,8 @@ import {
 } from "@/components/ui/empty.tsx";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
-import {
-  SUPPORTED_OAUTH_PROVIDERS,
-  type TOauthProviders,
-} from "@/lib/auth/auth.helpers.tsx";
+import type { TOauthProviders } from "@/lib/auth/auth.helpers.tsx";
+import { SUPPORTED_OAUTH_PROVIDERS } from "@/lib/auth/auth.helpers.tsx";
 
 export const AccountsTab = () => (
   <AppErrorSuspense fallback={AccountSkeleton}>

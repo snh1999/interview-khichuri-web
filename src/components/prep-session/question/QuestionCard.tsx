@@ -7,11 +7,8 @@ import {
 } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
-import {
-  type IQuestion,
-  useDeleteQuestion,
-  useUpdateQuestion,
-} from "@/api/sessions";
+import type { IQuestion } from "@/api/sessions";
+import { useDeleteQuestion, useUpdateQuestion } from "@/api/sessions";
 import { FavoriteButton } from "@/components/common/FavoriteButton.tsx";
 import { MarkdownContent } from "@/components/common/MarkdownContent.tsx";
 import { QuestionForm } from "@/components/prep-session/question/QuestionForm.tsx";

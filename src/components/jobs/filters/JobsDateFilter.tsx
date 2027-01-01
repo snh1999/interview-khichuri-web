@@ -17,14 +17,16 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group.tsx";
 import { stringToDate } from "@/lib/utils.ts";
 import { useJobsStore } from "@/store/useJobsStore.ts";
+import type {
+  TJobDatePresetKey,
+  TJobDateTypeSelection,
+} from "./jobDatePresets";
 import {
   DATE_TYPE_SELECTIONS,
   getDatePreset,
   JOB_DATE_PRESETS,
   JOB_DATE_TYPE_LABELS,
   resolveDateFilters,
-  type TJobDatePresetKey,
-  type TJobDateTypeSelection,
 } from "./jobDatePresets";
 
 const getLabel = (

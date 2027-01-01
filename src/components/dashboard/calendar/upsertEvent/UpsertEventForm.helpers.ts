@@ -1,24 +1,19 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { addMinutes, endOfDay, format, isSameDay, startOfDay } from "date-fns";
 import { useEffect, useRef, useState } from "react";
-import { type DefaultValues, useForm } from "react-hook-form";
+import type { DefaultValues } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import {
-  type ICalendarEvent,
-  useCreateCalendarEvent,
-  useUpdateCalendarEvent,
-} from "@/api/calendar";
+import type { ICalendarEvent } from "@/api/calendar";
+import { useCreateCalendarEvent, useUpdateCalendarEvent } from "@/api/calendar";
 import type { IFormHook } from "@/components/common/form/form.types.ts";
 import {
   DEFAULT_CLICK_DURATION_MINUTES,
   isAllDayEvent,
 } from "../calendar.helpers.ts";
-import {
-  EVENT_COLOR_KEYS,
-  type TCustomEvent,
-  type TDrawerPrefill,
-} from "../calendar.types.ts";
+import type { TCustomEvent, TDrawerPrefill } from "../calendar.types.ts";
+import { EVENT_COLOR_KEYS } from "../calendar.types.ts";
 
 export const upsertEventSchema = z
   .object({

@@ -25,12 +25,7 @@ export const JOB_STATES = ["none", "ok", "failed"] as const;
 export type TJobState = (typeof JOB_STATES)[number];
 
 export type TJobSortKey =
-  | "default"
-  | "newest"
-  | "oldest"
-  | "deadline"
-  | "interview"
-  | "applied";
+  "default" | "newest" | "oldest" | "deadline" | "interview" | "applied";
 
 const JOB_SORT_QUERY: Record<TJobSortKey, string | undefined> = {
   default: undefined,

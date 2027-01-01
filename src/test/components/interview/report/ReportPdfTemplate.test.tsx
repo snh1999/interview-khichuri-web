@@ -1,10 +1,8 @@
 /** biome-ignore-all lint/style/useNamingConvention: <comes from library> */
 import { describe, expect, it, vi } from "vitest";
 import type { IInterview } from "@/api/sessions/interviews.ts";
-import {
-  ReportPdfTemplate,
-  type TSectionKey,
-} from "@/components/interview/report/ReportPdfTemplate.tsx";
+import type { TSectionKey } from "@/components/interview/report/ReportPdfTemplate.tsx";
+import { ReportPdfTemplate } from "@/components/interview/report/ReportPdfTemplate.tsx";
 import { render } from "@/test/render.tsx";
 
 vi.mock("@react-pdf/renderer", () => ({

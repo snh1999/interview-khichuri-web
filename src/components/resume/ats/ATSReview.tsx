@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { type IJob, useGetJobs } from "@/api/jobs";
-import type { IResume } from "@/api/resumes";
+import type { IJob } from "@/api/jobs";
+import { useGetJobs } from "@/api/jobs";
+import type { IResume, TAtsScore } from "@/api/resumes";
 import {
-  type TAtsScore,
   useAtsScoreEntries,
   useGetResumes,
   useScoreResume,

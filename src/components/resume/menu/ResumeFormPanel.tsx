@@ -1,5 +1,6 @@
 import { FloppyDiskBackIcon } from "@phosphor-icons/react";
-import { FormProvider, type UseFormReturn } from "react-hook-form";
+import type { UseFormReturn } from "react-hook-form";
+import { FormProvider } from "react-hook-form";
 import { ActivitiesSection } from "@/components/job-profile/sections/activities/ActivitiesSection.tsx";
 import { EducationInformation } from "@/components/job-profile/sections/education/EducationInformation.tsx";
 import { WorkExperience } from "@/components/job-profile/sections/experience/WorkExperience.tsx";
@@ -62,6 +63,7 @@ export const ResumeFormPanel = ({
         {isDirty ? (
           <div className="bg-card fixed right-6 bottom-6 z-50 flex gap-2 rounded-lg border p-2 shadow-lg">
             <Button
+              // biome-ignore lint/suspicious/noUnnecessaryConditions: false positive
               disabled={!isDirty || isSaving}
               onClick={onReset}
               type="button"

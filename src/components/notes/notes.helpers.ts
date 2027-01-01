@@ -2,12 +2,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import {
-  type ICreateNoteDto,
-  type INote,
-  useCreateNote,
-  useUpdateNote,
-} from "@/api/notes";
+import type { ICreateNoteDto, INote } from "@/api/notes";
+import { useCreateNote, useUpdateNote } from "@/api/notes";
 import type { TFormHook } from "@/components/prep-session/session/session.helpers.ts";
 import type { IQuestionBankItem } from "@/lib/questions/question-bank.ts";
 import { markdownToPlain } from "@/lib/utils.ts";

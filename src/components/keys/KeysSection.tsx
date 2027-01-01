@@ -1,10 +1,6 @@
 import { ShieldCheckIcon } from "@phosphor-icons/react";
-import {
-  type IApiKey,
-  PROVIDER_LABELS,
-  type TApiKeyProvider,
-  useApiKeys,
-} from "@/api/keys";
+import type { IApiKey, TApiKeyProvider } from "@/api/keys";
+import { PROVIDER_LABELS, useApiKeys } from "@/api/keys";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense.tsx";
 import { ApiKeyCard } from "@/components/keys/ApiKeyCard.tsx";
 import { KeysFormDialog } from "@/components/keys/KeysFormDialog.tsx";

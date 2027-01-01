@@ -1,5 +1,7 @@
-import { type ChangeEvent, useCallback } from "react";
-import { type FieldValues, useController } from "react-hook-form";
+import type { ChangeEvent } from "react";
+import { useCallback } from "react";
+import type { FieldValues } from "react-hook-form";
+import { useController } from "react-hook-form";
 import type { IFormInputProps } from "@/components/common/form/form.types.ts";
 import {
   Field,

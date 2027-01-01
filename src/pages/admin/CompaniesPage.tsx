@@ -12,9 +12,9 @@ import { formatDistanceToNow } from "date-fns";
 import { useDeferredValue, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
+import type { IAdminCompany } from "@/api/admin/companies";
 import {
   crawlFailureHint,
-  type IAdminCompany,
   sourceProblem,
   useAdminCompanies,
   useCrawlCompany,

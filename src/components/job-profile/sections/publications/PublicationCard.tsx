@@ -1,6 +1,8 @@
 import { TrashIcon } from "@phosphor-icons/react";
-import { type ChangeEvent, useEffect, useRef, useState } from "react";
-import { type UseFormReturn, useFormContext, useWatch } from "react-hook-form";
+import type { ChangeEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { UseFormReturn } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { FormInput } from "@/components/common/form/FormInput.tsx";
 import type { TProfileFormData } from "@/components/job-profile/profile.helpers.ts";
 import { Button } from "@/components/ui/button.tsx";

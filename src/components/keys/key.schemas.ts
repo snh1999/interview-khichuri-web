@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { TApiKeyProvider } from "@/api/keys";
 import { MAX_URL_LENGTH } from "@/app.constants.ts";
 
-export const MODEL_PLACEHOLDER = "e.g. gemini-2.0-flash";
+export const MODEL_PLACEHOLDER = "Leave blank for provider default";
 
 const BASE_URL_PLACEHOLDERS: Partial<Record<TApiKeyProvider, string>> = {
   cloudflare:

@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { IJob } from "@/api/jobs";
 import type { TProfilePopulated } from "@/api/profile";
-import {
-  profileFacts,
-  scoreJob,
-  type TFacts,
-} from "@/lib/deterministic-score.ts";
+import type { TFacts } from "@/lib/deterministic-score.ts";
+import { profileFacts, scoreJob } from "@/lib/deterministic-score.ts";
 
 const job: IJob = {
   companyId: 1,

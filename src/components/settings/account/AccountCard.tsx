@@ -9,11 +9,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card.tsx";
-import {
-  type IProvider,
-  oauthProviders,
-  type TOauthProviders,
-} from "@/lib/auth/auth.helpers.tsx";
+import type { IProvider, TOauthProviders } from "@/lib/auth/auth.helpers.tsx";
+import { oauthProviders } from "@/lib/auth/auth.helpers.tsx";
 import { formatDate } from "@/lib/date";
 
 interface IProps {

@@ -91,9 +91,7 @@
     "fix": "ultracite fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "e2e": "npm --prefix ../interview-khichuri-api run db:test:up && npm --prefix ../interview-khichuri-api run db:test:push && npm --prefix ../interview-khichuri-api run build && playwright test --config test/web-e2e/playwright.config.ts",
-    "e2e:install": "playwright install chromium"
+    "test:coverage": "vitest run --coverage"
   },
   "type": "module",
   "version": "0.0.1",

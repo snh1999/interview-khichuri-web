@@ -2,11 +2,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import {
-  type IQuestion,
-  useAddQuestion,
-  useUpdateQuestion,
-} from "@/api/sessions";
+import type { IQuestion } from "@/api/sessions";
+import { useAddQuestion, useUpdateQuestion } from "@/api/sessions";
 import { DEFAULT_MAX_STRING_LENGTH } from "@/app.constants.ts";
 import { FormInput } from "@/components/common/form/FormInput.tsx";
 import { AsyncButton } from "@/components/ui/button/AsyncButton.tsx";

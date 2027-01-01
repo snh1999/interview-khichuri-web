@@ -5,14 +5,15 @@ import {
   XCircleIcon,
 } from "@phosphor-icons/react";
 import { cn } from "cn";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
+import { useState } from "react";
+import type { TScoreItemTone } from "@/components/resume/resume.helpers.ts";
 import {
   getScoreTone,
   ITEM_TONE_CLASS,
   SCORE_FILL_CLASS,
   SCORE_SUMMARY_CLASS,
   SCORE_TEXT_CLASS,
-  type TScoreItemTone,
 } from "@/components/resume/resume.helpers.ts";
 import {
   Accordion,

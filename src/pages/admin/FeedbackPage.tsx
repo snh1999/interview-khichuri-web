@@ -2,20 +2,22 @@ import { TrashIcon } from "@phosphor-icons/react";
 import type { ColumnDef, ColumnVisibilityState } from "@tanstack/react-table";
 import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
+import type {
+  IAdminFeedback,
+  IAdminFeedbackQuery,
+  TFeedbackType,
+} from "@/api/admin/feedback";
 import {
   FEEDBACK_STATUS_OPTIONS,
   FEEDBACK_STATUSES,
   FEEDBACK_TYPE_LABELS,
   FEEDBACK_TYPES,
-  type IAdminFeedback,
-  type IAdminFeedbackQuery,
-  type TFeedbackType,
   useAdminDeleteFeedback,
   useAdminFeedback,
   useAdminUpdateFeedbackStatus,
 } from "@/api/admin/feedback";
+import type { adminTableFeatures } from "@/components/admin/data-table/data-table.tsx";
 import {
-  type adminTableFeatures,
   DataTable,
   DataTableSkeleton,
 } from "@/components/admin/data-table/data-table.tsx";

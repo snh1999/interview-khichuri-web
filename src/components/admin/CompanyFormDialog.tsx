@@ -3,11 +3,13 @@ import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import type {
+  IAdminCompany,
+  ICompanyInput,
+  TCompanyProvider,
+} from "@/api/admin/companies";
 import {
   COMPANY_PROVIDER_OPTIONS,
-  type IAdminCompany,
-  type ICompanyInput,
-  type TCompanyProvider,
   useCreateCompany,
   useUpdateCompany,
 } from "@/api/admin/companies";

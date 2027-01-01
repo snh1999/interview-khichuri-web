@@ -1,4 +1,5 @@
-import { type DBSchema, type IDBPDatabase, openDB } from "idb";
+import type { DBSchema, IDBPDatabase } from "idb";
+import { openDB } from "idb";
 import type { TAtsCategory, TStandaloneCategory } from "@/api/resumes";
 import type { ILocalInterviewState } from "@/lib/storage/interviewStorage.ts";
 

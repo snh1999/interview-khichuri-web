@@ -1,10 +1,8 @@
 import { TrashIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { generatePath, Link } from "react-router";
-import {
-  type IInterview,
-  useLocalInterviewState,
-} from "@/api/sessions/interviews.ts";
+import type { IInterview } from "@/api/sessions/interviews.ts";
+import { useLocalInterviewState } from "@/api/sessions/interviews.ts";
 import { INTERVIEW_PAGE } from "@/app.constants.ts";
 import { MutationButton } from "@/components/ui/button/MutationButton.tsx";
 import { GutterCard } from "@/components/ui/custom/GutterCard.tsx";

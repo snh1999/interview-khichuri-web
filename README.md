@@ -22,22 +22,22 @@ The beta is live at https://khichuri.notoldbutbald.com. The backend is a separat
 
 ## Stack
 
-| Concern           | Choice                                                    |
-|-------------------|-----------------------------------------------------------|
-| Framework         | React 19                                                  |
-| Build             | Vite 8                                                    |
-| Language          | TypeScript, `strict`                                      |
-| Routing           | react-router 8, declarative mode (`<BrowserRouter>`)      |
-| Server state      | TanStack Query 5 (`useSuspenseQuery` first)               |
-| Client state      | Zustand 5 with `persist`                                  |
-| Forms             | react-hook-form + Zod 4                                   |
-| UI                | shadcn/ui on **Base UI**, no Radix                        |
-| Styling           | Tailwind CSS 4, CSS-first config                          |
-| Icons             | Phosphor                                                  |
-| Auth              | better-auth client + passkey plugin                       |
-| PDF               | `@react-pdf/renderer`                                     |
-| Local data        | `idb`, `minisearch`, `date-fns`                           |
-| Lint / format     | Biome 2 via `ultracite`                                   |
+| Concern       | Choice                                               |
+| ------------- | ---------------------------------------------------- |
+| Framework     | React 19                                             |
+| Build         | Vite 8                                               |
+| Language      | TypeScript, `strict`                                 |
+| Routing       | react-router 8, declarative mode (`<BrowserRouter>`) |
+| Server state  | TanStack Query 5 (`useSuspenseQuery` first)          |
+| Client state  | Zustand 5 with `persist`                             |
+| Forms         | react-hook-form + Zod 4                              |
+| UI            | shadcn/ui on **Base UI**, no Radix                   |
+| Styling       | Tailwind CSS 4, CSS-first config                     |
+| Icons         | Phosphor                                             |
+| Auth          | better-auth client + passkey plugin                  |
+| PDF           | `@react-pdf/renderer`                                |
+| Local data    | `idb`, `minisearch`, `date-fns`                      |
+| Lint / format | Biome 2 via `ultracite`                              |
 
 ## Getting started
 

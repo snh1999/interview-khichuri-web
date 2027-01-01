@@ -1,10 +1,6 @@
 import { useMemo } from "react";
-import {
-  type ILookupEntry,
-  useIndustries,
-  useRoles,
-  useTopics,
-} from "@/api/lookups";
+import type { ILookupEntry } from "@/api/lookups";
+import { useIndustries, useRoles, useTopics } from "@/api/lookups";
 import { capitalizeFirst } from "@/lib/utils.ts";
 
 const lookupCache = new WeakMap<ILookupEntry[], Map<number, ILookupEntry>>();

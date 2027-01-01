@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import type { TApiKeyProvider } from "@/api/keys";
 import {
   ALL_PROVIDERS,
   PROVIDER_LABELS,
   providerNeedsBaseUrl,
-  type TApiKeyProvider,
   useCreateApiKey,
 } from "@/api/keys";
 import { MAX_NAME_LENGTH, MAX_SHORT_LENGTH } from "@/app.constants.ts";
@@ -25,7 +25,8 @@ import {
 } from "@/components/keys/key.schemas.ts";
 import type { TFormHook } from "@/components/prep-session/session/session.helpers.ts";
 import { AsyncButton } from "@/components/ui/button/AsyncButton.tsx";
-import { Button, type buttonVariants } from "@/components/ui/button.tsx";
+import type { buttonVariants } from "@/components/ui/button.tsx";
+import { Button } from "@/components/ui/button.tsx";
 import {
   DrawLogClose,
   DrawLogContent,

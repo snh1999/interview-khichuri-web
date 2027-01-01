@@ -5,8 +5,8 @@ import { useForm } from "react-hook-form";
 import { generatePath, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
+import type { IInterviewQuestion } from "@/api/sessions/interviews.ts";
 import {
-  type IInterviewQuestion,
   useCreateInterview,
   useSetLocalInterviewState,
 } from "@/api/sessions/interviews.ts";

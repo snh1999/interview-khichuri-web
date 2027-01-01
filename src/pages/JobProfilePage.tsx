@@ -2,10 +2,8 @@ import { WarningCircleIcon } from "@phosphor-icons/react";
 import { useMemo } from "react";
 import { FormProvider } from "react-hook-form";
 import { ProfileCompletionBanner } from "@/components/job-profile/ProfileCompletionBanner.tsx";
-import {
-  REQUIRED_FIELDS,
-  type TTabKey,
-} from "@/components/job-profile/profile.data.ts";
+import type { TTabKey } from "@/components/job-profile/profile.data.ts";
+import { REQUIRED_FIELDS } from "@/components/job-profile/profile.data.ts";
 import type { TProfileFormData } from "@/components/job-profile/profile.helpers.ts";
 import { getUseJobProfileForm } from "@/components/job-profile/profile.hooks.ts";
 import { SaveBar } from "@/components/job-profile/SaveBar.tsx";

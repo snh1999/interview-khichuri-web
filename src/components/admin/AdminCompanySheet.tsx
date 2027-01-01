@@ -3,12 +3,13 @@ import {
   PencilLineIcon,
   TrashIcon,
 } from "@phosphor-icons/react";
-import { type ReactNode, useCallback, useState } from "react";
+import type { ReactNode } from "react";
+import { useCallback, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
+import type { IAdminCompany } from "@/api/admin/companies";
 import {
   crawlFailureHint,
-  type IAdminCompany,
   sourceProblem,
   useCrawlCompany,
 } from "@/api/admin/companies";

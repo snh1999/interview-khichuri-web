@@ -1,7 +1,8 @@
 import { ArrowSquareOutIcon, CheckIcon } from "@phosphor-icons/react";
 import { generatePath } from "react-router";
 import { toast } from "sonner";
-import { type IJob, useTrackedJobIds, useTrackJob } from "@/api/jobs";
+import type { IJob } from "@/api/jobs";
+import { useTrackedJobIds, useTrackJob } from "@/api/jobs";
 import { COMPANY_DETAIL_PAGE, JOB_DETAIL_PAGE } from "@/app.constants.ts";
 import { JobCard } from "@/components/jobs/view/JobCard.tsx";
 import { Button } from "@/components/ui/button.tsx";

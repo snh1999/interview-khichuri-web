@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  type ISpeakOptions,
-  type ISpeechStatus,
-  speechService,
+import type {
+  ISpeakOptions,
+  ISpeechStatus,
 } from "@/components/interview/live/speech/speech.ts";
+import { speechService } from "@/components/interview/live/speech/speech.ts";
 
 export const useSpeech = (): ISpeechStatus & {
   speak: (text: string, options?: ISpeakOptions) => Promise<void>;

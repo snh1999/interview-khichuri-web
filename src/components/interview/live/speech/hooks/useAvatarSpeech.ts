@@ -2,12 +2,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { queryKeys } from "@/api";
 import type { IApiKey } from "@/api/keys";
+import type { TSpeechEngine } from "@/components/interview/live/speech/speech.ts";
 import {
   hasEnglishVoice,
   hydrateVoices,
   isSpeechSynthesisSupported,
   speechService,
-  type TSpeechEngine,
 } from "@/components/interview/live/speech/speech.ts";
 import { api } from "@/lib/api-client.ts";
 

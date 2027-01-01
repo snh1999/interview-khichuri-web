@@ -1,5 +1,6 @@
 import { useCallback } from "react";
-import { type IAdminJob, useDeleteAdminJob } from "@/api/admin/companies";
+import type { IAdminJob } from "@/api/admin/companies";
+import { useDeleteAdminJob } from "@/api/admin/companies";
 import { MutationButton } from "@/components/ui/button/MutationButton.tsx";
 
 export const DeleteJobButton = ({

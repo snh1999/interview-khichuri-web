@@ -1,4 +1,5 @@
-import { type FieldValues, useController } from "react-hook-form";
+import type { FieldValues } from "react-hook-form";
+import { useController } from "react-hook-form";
 import type { TBasicFormInputProps } from "@/components/common/form/form.types.ts";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import {

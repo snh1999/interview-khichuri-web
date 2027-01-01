@@ -1,13 +1,12 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: mapping fields need their row key */
 import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
-import {
-  type IAdminCompany,
-  type IApiMapping,
-  type IApiPreview,
-  usePreviewApiSource,
-  useSaveApiSource,
+import type {
+  IAdminCompany,
+  IApiMapping,
+  IApiPreview,
 } from "@/api/admin/companies";
+import { usePreviewApiSource, useSaveApiSource } from "@/api/admin/companies";
 import { Badge } from "@/components/ui/badge.tsx";
 import { AsyncButton } from "@/components/ui/button/AsyncButton.tsx";
 import { Button } from "@/components/ui/button.tsx";
@@ -32,6 +31,11 @@ const MAPPING_FIELDS: { key: string; label: string; placeholder?: string }[] = [
   { key: "idField", label: "Id field", placeholder: "id" },
   { key: "locationField", label: "Location field" },
   { key: "descriptionField", label: "Description field" },
+  {
+    key: "descriptionTemplate",
+    label: "Description template",
+    placeholder: "Apply at {url}",
+  },
   { key: "skipFirst", label: "Skip first rows" },
   { key: "pageParam", label: "Page parameter" },
   { key: "maxPages", label: "Max pages" },

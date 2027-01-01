@@ -6,20 +6,17 @@ import {
   View as PdfView,
 } from "@react-pdf/renderer";
 import type { Style } from "@react-pdf/types";
+import type { CSSProperties, ReactNode } from "react";
 import {
-  type CSSProperties,
   createContext,
-  type ReactNode,
   useContext,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
-import {
-  registerPdfFonts,
-  type TFontFamily,
-} from "@/components/resume/font.ts";
+import type { TFontFamily } from "@/components/resume/font.ts";
+import { registerPdfFonts } from "@/components/resume/font.ts";
 
 registerPdfFonts();
 

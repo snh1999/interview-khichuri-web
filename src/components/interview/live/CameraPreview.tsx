@@ -74,7 +74,6 @@ export const CameraPreview = memo(
     }, [isOn, stopStream, startStream]);
 
     const handleRetryCamera = useCallback(() => {
-      // biome-ignore lint/complexity/noVoid: fire-and-forget
       void startStream();
     }, [startStream]);
 

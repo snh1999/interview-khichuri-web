@@ -3,13 +3,7 @@ import type { TResumeContent } from "@/components/resume/job-profile/resume.help
 import { formatToString } from "@/components/resume/utils.ts";
 
 export type TValue =
-  | string
-  | number
-  | boolean
-  | Date
-  | Array<string | number>
-  | null
-  | undefined;
+  string | number | boolean | Date | Array<string | number> | null | undefined;
 
 export type TPick = "before" | "after";
 

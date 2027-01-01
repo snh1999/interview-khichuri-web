@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
+import type { GestureStyle } from "@/components/portfolio/sketch/canvas/gestures.ts";
 import {
   applyWheelGesture,
   buildDragChildrenMap,
   createToolElement,
   finalizeDrawing,
-  type GestureStyle,
   getDragUpdates,
   getFrameAdoptionUpdates,
   getMarqueeSelection,

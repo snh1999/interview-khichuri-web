@@ -1,14 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw/http";
-import { type ReactNode, Suspense, useMemo } from "react";
+import type { ReactNode } from "react";
+import { Suspense, useMemo } from "react";
 import { afterEach, describe, expect, it, it as test } from "vitest";
-import {
-  type TJobSortKey,
-  useCompanyJobs,
-  useDiscoverJobs,
-  useGetJobs,
-} from "@/api/jobs";
+import type { TJobSortKey } from "@/api/jobs";
+import { useCompanyJobs, useDiscoverJobs, useGetJobs } from "@/api/jobs";
 import { server } from "@/test/msw/server.ts";
 
 const wrapper = ({ children }: { children: ReactNode }) => {

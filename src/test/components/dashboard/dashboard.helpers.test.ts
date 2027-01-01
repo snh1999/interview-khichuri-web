@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
+import type { IScorePoint } from "@/components/dashboard/dashboard.helpers.ts";
 import {
   avgScore,
   buildScoreHistory,
-  type IScorePoint,
   scoreTier,
   takeLatest,
   urgencyFor,

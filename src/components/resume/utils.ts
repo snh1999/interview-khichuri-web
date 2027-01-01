@@ -1,5 +1,9 @@
 import { format } from "date-fns";
-import type { TResumeContent } from "@/components/resume/job-profile/resume.helpers.ts";
+import type {
+  TResumeContent,
+  TResumeFormData,
+  TSkillGroupDto,
+} from "@/components/resume/job-profile/resume.helpers.ts";
 import { objectToString } from "@/lib/ai/objectToString.ts";
 import { formatDate } from "@/lib/date.ts";
 
@@ -65,6 +69,41 @@ const PROTOCOL_REGEX = /^https?:\/\//u;
 export function stripProtocol(url: string) {
   return url.replace(PROTOCOL_REGEX, "");
 }
+
+// biome-ignore lint/style/useNamedCaptureGroup: wrapper group only enforces the alternation; a name would be misleading
+const OTHER_LABEL = /^(other|others)$/iu;
+
+export const toSkillList = (value?: string | null): string[] =>
+  (value ?? "")
+    .split(",")
+    .map((skill) => skill.trim())
+    .filter(Boolean);
+
+export const resolveSkillGroups = (data: TResumeFormData): TSkillGroupDto[] => {
+  const { skillGroups } = data;
+  if (!skillGroups) {
+    return [];
+  }
+
+  const filled = skillGroups.filter(
+    (group) => group.keywords.trim().length > 0
+  );
+  const isOther = (group: TSkillGroupDto) =>
+    OTHER_LABEL.test(group.label.trim());
+  const [only] = filled;
+  if (filled.length === 0) {
+    return [];
+  }
+  if (filled.length === 1) {
+    return [{ ...only, label: isOther(only) ? "" : only.label.trim() }];
+  }
+  return [...filled.filter((g) => !isOther(g)), ...filled.filter(isOther)].map(
+    (group) => ({
+      ...group,
+      label: group.label.trim(),
+    })
+  );
+};
 
 export const resumeToText = (content?: TResumeContent | null): string => {
   if (!content) {

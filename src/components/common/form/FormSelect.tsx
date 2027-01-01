@@ -1,7 +1,8 @@
 /* eslint-disable react/jsx-handler-names */
 
 import { XIcon } from "@phosphor-icons/react";
-import { type FieldValues, useController } from "react-hook-form";
+import type { FieldValues } from "react-hook-form";
+import { useController } from "react-hook-form";
 import type { TBasicFormInputProps } from "@/components/common/form/form.types.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { ButtonGroup } from "@/components/ui/button-group.tsx";

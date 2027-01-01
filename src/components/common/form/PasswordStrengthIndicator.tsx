@@ -1,4 +1,5 @@
-import { type Score, ZxcvbnFactory } from "@zxcvbn-ts/core";
+import type { Score } from "@zxcvbn-ts/core";
+import { ZxcvbnFactory } from "@zxcvbn-ts/core";
 import { adjacencyGraphs, dictionary } from "@zxcvbn-ts/language-common";
 
 import { useMemo } from "react";

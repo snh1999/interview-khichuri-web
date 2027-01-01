@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw/http";
-import { type ReactNode, Suspense, useMemo } from "react";
+import type { ReactNode } from "react";
+import { Suspense, useMemo } from "react";
 import { describe, expect, it } from "vitest";
 import { getUseJobProfileForm } from "@/components/job-profile/profile.hooks.ts";
 import { server } from "@/test/msw/server.ts";

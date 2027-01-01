@@ -6,15 +6,13 @@ import {
   EyeSlashIcon,
   PlusIcon,
 } from "@phosphor-icons/react";
-import { type ChangeEvent, useCallback, useMemo, useState } from "react";
+import type { ChangeEvent } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 import { z } from "zod";
 import { useJobQuery } from "@/api/jobs";
-import {
-  type IPrepSession,
-  useGenerateQuestions,
-  useQuestions,
-} from "@/api/sessions";
+import type { IPrepSession } from "@/api/sessions";
+import { useGenerateQuestions, useQuestions } from "@/api/sessions";
 import { AiActionButton } from "@/components/common/ai/AiActionButton.tsx";
 import { QuestionCard } from "@/components/prep-session/question/QuestionCard.tsx";
 import { QuestionForm } from "@/components/prep-session/question/QuestionForm.tsx";

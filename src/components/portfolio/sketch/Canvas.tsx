@@ -10,11 +10,11 @@ import { CanvasPageBanner } from "./CanvasPageBanner";
 import { CanvasEmptyState } from "./canvas/CanvasEmptyState";
 import { DrawingPreview } from "./canvas/DrawingPreview";
 import { ElementShape } from "./canvas/ElementShape";
+import type { ElementUpdate } from "./canvas/gestures";
 import {
   applyWheelGesture,
   buildDragChildrenMap,
   createToolElement,
-  type ElementUpdate,
   finalizeDrawing,
   getDragUpdates,
   getFrameAdoptionUpdates,

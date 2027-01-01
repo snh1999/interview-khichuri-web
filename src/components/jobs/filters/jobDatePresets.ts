@@ -28,10 +28,7 @@ export const JOB_DATE_TYPE_LABELS: Record<TJobDateTypeSelection, string> = {
 };
 
 export type TJobDatePresetKey =
-  | "this-week"
-  | "this-month"
-  | "last-month"
-  | "this-year";
+  "this-week" | "this-month" | "last-month" | "this-year";
 
 export type TDateFilterChange =
   | { kind: "preset"; type: TJobDateTypeSelection; key: TJobDatePresetKey }

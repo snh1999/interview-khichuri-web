@@ -1,9 +1,7 @@
 import { FilePdfIcon } from "@phosphor-icons/react";
 import { useState } from "react";
-import {
-  type IInterview,
-  useInterviewArchive,
-} from "@/api/sessions/interviews.ts";
+import type { IInterview } from "@/api/sessions/interviews.ts";
+import { useInterviewArchive } from "@/api/sessions/interviews.ts";
 import { MarkdownContent } from "@/components/common/MarkdownContent.tsx";
 import { ScoreSection } from "@/components/interview/report/ScoreSection.tsx";
 import { Badge } from "@/components/ui/badge.tsx";

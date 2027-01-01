@@ -1,9 +1,6 @@
 import { SparkleIcon } from "@phosphor-icons/react";
-import {
-  type IJob,
-  type IJobExtractionResult,
-  useExtractJob,
-} from "@/api/jobs";
+import type { IJob, IJobExtractionResult } from "@/api/jobs";
+import { useExtractJob } from "@/api/jobs";
 import { AiActionButton } from "@/components/common/ai/AiActionButton";
 import { CompaniesCombobox } from "@/components/common/form/combobox/CompaniesCombobox";
 import { RolesCombobox } from "@/components/common/form/combobox/RolesCombobox";

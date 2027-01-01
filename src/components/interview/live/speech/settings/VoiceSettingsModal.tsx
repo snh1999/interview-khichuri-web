@@ -5,23 +5,18 @@ import {
   WarningCircleIcon,
 } from "@phosphor-icons/react";
 import { cn } from "cn";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useVoiceSettings } from "@/components/interview/live/speech/hooks/useVoiceSettings.ts";
 import { AudioTestSection } from "@/components/interview/live/speech/settings/AudioTestSection.tsx";
 import { SpokenEngineSection } from "@/components/interview/live/speech/settings/SpokenEngineSection.tsx";
 import { VoiceSection } from "@/components/interview/live/speech/settings/VoiceSection.tsx";
-import {
-  type IDiagnosticLog,
-  type IDiagnosticTestResult,
-  speechService,
-  type TSpeechEnginePref,
+import type {
+  IDiagnosticLog,
+  IDiagnosticTestResult,
+  TSpeechEnginePref,
 } from "@/components/interview/live/speech/speech.ts";
+import { speechService } from "@/components/interview/live/speech/speech.ts";
 import { Button } from "@/components/ui/button.tsx";
 import {
   Card,

@@ -1,5 +1,6 @@
 import { XIcon } from "@phosphor-icons/react";
-import { type ICompany, useCompanies } from "@/api/lookups";
+import type { ICompany } from "@/api/lookups";
+import { useCompanies } from "@/api/lookups";
 import { AppCombobox } from "@/components/common/form/combobox/AppCombobox.tsx";
 import { Button } from "@/components/ui/button.tsx";
 

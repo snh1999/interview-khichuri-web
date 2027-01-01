@@ -1,6 +1,7 @@
 import { PlusCircleIcon } from "@phosphor-icons/react";
 import { useCallback, useDeferredValue, useMemo } from "react";
-import { type IPrepSession, useSessions } from "@/api/sessions";
+import type { IPrepSession } from "@/api/sessions";
+import { useSessions } from "@/api/sessions";
 import { useViewToggle } from "@/components/common/ViewToggle.tsx";
 import { useJobFilter } from "@/components/prep-session/JobFilter.tsx";
 import { SessionCardGrid } from "@/components/prep-session/SessionCardGrid.tsx";
