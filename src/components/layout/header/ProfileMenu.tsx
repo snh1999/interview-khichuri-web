@@ -45,7 +45,7 @@ const ProfileDropdown = ({
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
       <DropdownMenuTrigger render={trigger} />
-      <DropdownMenuContent align={align || "end"} className="w-80">
+      <DropdownMenuContent align={align} className="w-80">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex items-center gap-4 px-4 py-2.5 font-normal">
             <ProfileCard isCompact />

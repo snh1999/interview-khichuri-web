@@ -1,6 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import type { User } from "better-auth";
-import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { UpdateProfileForm } from "@/components/settings/update/UpdateProfileForm.tsx";
 import { Toaster } from "@/components/ui/sonner.tsx";
 import { changeEmail, updateUser } from "@/lib/auth/auth-client.ts";

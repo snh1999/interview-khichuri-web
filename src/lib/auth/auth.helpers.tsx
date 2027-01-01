@@ -1,9 +1,8 @@
+import type { Icon, IconWeight } from "@phosphor-icons/react";
 import {
   GithubLogoIcon,
   GitlabLogoSimpleIcon,
   GoogleLogoIcon,
-  type Icon,
-  type IconWeight,
 } from "@phosphor-icons/react";
 
 export type TOauthProviders = "google" | "github" | "gitlab";

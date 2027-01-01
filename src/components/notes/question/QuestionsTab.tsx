@@ -1,5 +1,6 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
-import { type ChangeEvent, useDeferredValue, useMemo, useState } from "react";
+import type { ChangeEvent } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { AppCombobox } from "@/components/common/form/combobox/AppCombobox.tsx";
 import { QuestionBankCard } from "@/components/notes/question/QuestionBankCard.tsx";
 import {
@@ -13,11 +14,11 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group.tsx";
+import type { TQuestionBankCategory } from "@/lib/questions/question-bank.ts";
 import {
   QUESTION_BANK,
   QUESTION_BANK_CATEGORIES,
   QUESTION_BANK_CATEGORY_LABELS,
-  type TQuestionBankCategory,
 } from "@/lib/questions/question-bank.ts";
 import { createQuestionBankSearch } from "@/lib/search.ts";
 

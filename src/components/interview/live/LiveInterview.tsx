@@ -2,10 +2,12 @@ import { ArrowLeftIcon, QuestionIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { generatePath, Link } from "react-router";
 import { toast } from "sonner";
+import type {
+  IFollowUpStreamChunk,
+  IInterview,
+  IInterviewQuestion,
+} from "@/api/sessions/interviews.ts";
 import {
-  type IFollowUpStreamChunk,
-  type IInterview,
-  type IInterviewQuestion,
   useArchiveLocalInterviewState,
   useClearLocalInterviewState,
   useCompleteInterview,
@@ -208,7 +210,6 @@ export const LiveInterview = ({ interview }: { interview: IInterview }) => {
     }
 
     if (interview.mode === "interview_flow") {
-      // biome-ignore lint/complexity/noVoid: follow-up generation is intentionally fire-and-forget
       void fetchFollowUpsAndAppend(item);
     }
   };

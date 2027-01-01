@@ -24,13 +24,13 @@ import {
   DrawLogTitle,
 } from "@/components/ui/custom/DrawLog.tsx";
 import { ScrollArea } from "@/components/ui/scroll-area.tsx";
+import type { TPick } from "./preview.helpers.ts";
 import {
   allAfterSelections,
   buildMergedData,
   buildRowGroups,
   defaultSelections,
   flattenRowGroups,
-  type TPick,
 } from "./preview.helpers.ts";
 
 interface IProps {

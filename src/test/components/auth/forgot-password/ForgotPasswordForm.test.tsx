@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import { useLocation } from "react-router";
-import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password/ForgotPasswordForm.tsx";
 import { Toaster } from "@/components/ui/sonner.tsx";
 import { requestPasswordReset } from "@/lib/auth/auth-client.ts";

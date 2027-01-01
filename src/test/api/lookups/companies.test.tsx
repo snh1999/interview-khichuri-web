@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import { HttpResponse, http } from "msw/http";
-import { type ReactNode, Suspense, useMemo } from "react";
+import type { ReactNode } from "react";
+import { Suspense, useMemo } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { useCompanies } from "@/api/lookups";
 import { server } from "@/test/msw/server.ts";

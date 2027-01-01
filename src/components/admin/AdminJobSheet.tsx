@@ -1,5 +1,6 @@
 import { ArrowSquareOutIcon, PencilLineIcon } from "@phosphor-icons/react";
-import { type ReactNode, useCallback, useState } from "react";
+import type { ReactNode } from "react";
+import { useCallback, useState } from "react";
 import type { IJobWithTopics } from "@/api/jobs";
 import { useJobQuery } from "@/api/jobs";
 import { DeleteJobButton } from "@/components/admin/DeleteJobButton.tsx";

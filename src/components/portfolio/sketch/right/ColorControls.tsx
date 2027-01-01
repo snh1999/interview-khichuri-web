@@ -2,7 +2,8 @@ import type React from "react";
 import { Button } from "@/components/ui/button.tsx";
 import { useSketchBuilderStore } from "@/store/sketchBuilderStore";
 import type { CanvasElement, ElementChanges, ThemeConfig } from "../types";
-import { type MixedState, toValidHex6 } from "./constants";
+import type { MixedState } from "./constants";
+import { toValidHex6 } from "./constants";
 
 interface ColorControlsProps {
   activeElement: CanvasElement;

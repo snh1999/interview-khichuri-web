@@ -6,8 +6,8 @@ import { FormInput } from "@/components/common/form/FormInput.tsx";
 import { FormMarkdownInput } from "@/components/common/form/FormMarkdownInput.tsx";
 import FormSelect from "@/components/common/form/FormSelect.tsx";
 import { buildQuestionBankTemplate } from "@/components/notes/notes.helpers";
+import type { INotePreset } from "@/components/notes/notes.helpers.ts";
 import {
-  type INotePreset,
   NOTE_LINK_TYPE_OPTIONS,
   noteFormDefaults,
   useNoteForm,
@@ -24,9 +24,9 @@ import {
   DrawLogTrigger,
 } from "@/components/ui/custom/DrawLog.tsx";
 import { FormDrawLogAlert } from "@/components/ui/custom/FormDrawLogAlert.tsx";
+import type { IQuestionBankItem } from "@/lib/questions/question-bank.ts";
 import {
   getQuestionBankItem,
-  type IQuestionBankItem,
   QUESTION_BANK,
 } from "@/lib/questions/question-bank.ts";
 

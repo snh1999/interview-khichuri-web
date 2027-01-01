@@ -9,9 +9,9 @@ import { RolesCombobox } from "@/components/common/form/combobox/RolesCombobox.t
 import { TopicsCombobox } from "@/components/common/form/combobox/TopicsCombobox.tsx";
 import { FormInput } from "@/components/common/form/FormInput.tsx";
 import FormSelect from "@/components/common/form/FormSelect.tsx";
+import type { TCreateSessionFormData } from "@/components/prep-session/session/session.helpers.ts";
 import {
   EXPERIENCE_OPTIONS,
-  type TCreateSessionFormData,
   useCreateSessionForm,
 } from "@/components/prep-session/session/session.helpers.ts";
 import { AsyncButton } from "@/components/ui/button/AsyncButton.tsx";

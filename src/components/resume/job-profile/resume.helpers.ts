@@ -4,6 +4,7 @@ import {
   MAX_SHORT_LENGTH,
   MAX_TINY_LENGTH,
 } from "@/app.constants.ts";
+import type { TProfileFormData } from "@/components/job-profile/profile.helpers.ts";
 import {
   activitySchema,
   educationSchema,
@@ -15,7 +16,6 @@ import {
   projectSchema,
   publicationSchema,
   referenceSchema,
-  type TProfileFormData,
   workExperienceSchema,
 } from "@/components/job-profile/profile.helpers.ts";
 import { normalizeLookupName, stringToDate } from "@/lib/utils.ts";

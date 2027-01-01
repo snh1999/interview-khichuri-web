@@ -1,6 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { type ReactNode, Suspense } from "react";
-import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
+import type { ReactNode } from "react";
+import { Suspense } from "react";
+import type { FallbackProps } from "react-error-boundary";
+import { ErrorBoundary } from "react-error-boundary";
 import { useNavigate } from "react-router";
 import { Button } from "@/components/ui/button.tsx";
 import {

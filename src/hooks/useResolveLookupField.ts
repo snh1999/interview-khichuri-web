@@ -1,7 +1,8 @@
 import { useCallback } from "react";
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { toast } from "sonner";
-import { type TLookupSchema, useBatchCreateLookups } from "@/api/lookups";
+import type { TLookupSchema } from "@/api/lookups";
+import { useBatchCreateLookups } from "@/api/lookups";
 
 export const useResolveLookupField = <T extends FieldValues>(
   form: UseFormReturn<T>,

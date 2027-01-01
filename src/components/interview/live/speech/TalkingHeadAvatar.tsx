@@ -1,9 +1,10 @@
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
+import type { IPersonaAppearance } from "@/components/interview/live/speech/AvatarFace.tsx";
 import {
   AvatarFace,
-  type IPersonaAppearance,
   PERSONA_STYLES,
 } from "@/components/interview/live/speech/AvatarFace.tsx";
 import type { TViseme } from "@/components/interview/live/speech/speech.ts";

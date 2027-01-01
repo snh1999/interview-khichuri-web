@@ -2,11 +2,11 @@ import { PlusCircleIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { Link } from "react-router";
 import { SESSIONS_PAGE } from "@/app.constants";
-import type { IScorePoint } from "@/components/dashboard/dashboard.helpers";
-import {
-  type ScoreTier,
-  scoreTier,
+import type {
+  IScorePoint,
+  ScoreTier,
 } from "@/components/dashboard/dashboard.helpers";
+import { scoreTier } from "@/components/dashboard/dashboard.helpers";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +16,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { type IElementSize, useElementSize } from "@/hooks/useElementSize";
+import type { IElementSize } from "@/hooks/useElementSize";
+import { useElementSize } from "@/hooks/useElementSize";
 
 const SPARKLINE_PADDING_X = 6;
 const SPARKLINE_PADDING_Y = 8;

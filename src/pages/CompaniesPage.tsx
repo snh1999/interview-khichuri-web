@@ -1,11 +1,6 @@
 import { BuildingsIcon } from "@phosphor-icons/react";
-import {
-  type ChangeEvent,
-  useCallback,
-  useDeferredValue,
-  useMemo,
-  useState,
-} from "react";
+import type { ChangeEvent } from "react";
+import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useCompanies } from "@/api/lookups";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";
 import { SkeletonCard } from "@/components/common/boundary/SkeletonCard";

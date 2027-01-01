@@ -23,6 +23,7 @@ export const PresetSwatch = ({
         <div
           className="flex-1"
           key={value[0]}
+          // biome-ignore lint/suspicious/noUnnecessaryConditions: just in case
           style={{ backgroundColor: oklchStringToHex(value ?? "oklch(0 0 0)") }}
         />
       ))}

@@ -1,11 +1,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { apiClient, queryKeys } from "@/api";
+import type { IBuildNewPortfolioInput } from "@/components/portfolio/portfolio.helpers";
 import {
   buildDuplicatedPortfolio,
   buildNewPortfolio,
   extractAllValidAssetIds,
-  type IBuildNewPortfolioInput,
   normalizeImportedPortfolio,
 } from "@/components/portfolio/portfolio.helpers";
 import type { Portfolio } from "@/components/portfolio/sketch/types";

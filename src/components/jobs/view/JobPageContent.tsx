@@ -1,12 +1,12 @@
 import { PlusCircleIcon } from "@phosphor-icons/react";
 import { useDeferredValue, useMemo } from "react";
-import {
-  type IDateFilter,
-  type IJobWithTrack,
-  type TJobSortKey,
-  type TJobStatus,
-  useGetJobs,
+import type {
+  IDateFilter,
+  IJobWithTrack,
+  TJobSortKey,
+  TJobStatus,
 } from "@/api/jobs";
+import { useGetJobs } from "@/api/jobs";
 import { useProfile } from "@/api/profile/profiles";
 import { useViewToggle } from "@/components/common/ViewToggle.tsx";
 import {

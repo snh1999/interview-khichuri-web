@@ -1,7 +1,9 @@
 import { ArrowSquareOutIcon, CopySimpleIcon } from "@phosphor-icons/react";
-import { type ReactNode, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { PROVIDER_LABELS, type TApiKeyProvider } from "@/api/keys";
+import type { TApiKeyProvider } from "@/api/keys";
+import { PROVIDER_LABELS } from "@/api/keys";
 import { SETTINGS_PAGE } from "@/app.constants.ts";
 import { useAIProvider } from "@/components/common/ai/ai.hook.ts";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";

@@ -1,7 +1,5 @@
-import {
-  TEMPLATES,
-  type TTemplateKey,
-} from "@/components/resume/template-registry.ts";
+import type { TTemplateKey } from "@/components/resume/template-registry.ts";
+import { TEMPLATES } from "@/components/resume/template-registry.ts";
 import {
   Select,
   SelectContent,

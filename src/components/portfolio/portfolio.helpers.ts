@@ -8,12 +8,12 @@ import type {
   Portfolio,
   ThemeConfig,
 } from "./sketch/types";
+import type { TProfileTokens } from "./sketch/utils/defaultPortfolios";
 import {
   applyProfileTokens,
   createInitialPortfolio,
   DEFAULT_THEMES,
   remapElementIds,
-  type TProfileTokens,
 } from "./sketch/utils/defaultPortfolios";
 
 /**

@@ -1,8 +1,6 @@
 import type { TAtsCategoryKey, TAtsScore } from "@/api/resumes";
-import {
-  type IScoreSection,
-  ScoreCard,
-} from "@/components/common/score/ScoreCard.tsx";
+import type { IScoreSection } from "@/components/common/score/ScoreCard.tsx";
+import { ScoreCard } from "@/components/common/score/ScoreCard.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 

@@ -61,7 +61,6 @@ export const AvatarView = ({
     if (effectiveEngine !== "google" || nextQuestionText === "") {
       return;
     }
-    // biome-ignore lint/complexity/noVoid: TTS pre-warming is intentionally fire-and-forget
     void prefetch(nextQuestionText, {
       engine: "google",
       voice: speechSettings.geminiVoice,
@@ -83,7 +82,6 @@ export const AvatarView = ({
     if (effectiveEngine === "google") {
       speakOptions.voice = speechSettings.geminiVoice;
     }
-    // biome-ignore lint/complexity/noVoid: playback is fire-and-forget; interrupts are handled by the service
     void speak(questionText, speakOptions);
   };
 

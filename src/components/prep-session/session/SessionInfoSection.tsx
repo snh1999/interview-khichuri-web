@@ -8,11 +8,8 @@ import {
 import { useState } from "react";
 import { generatePath, useNavigate } from "react-router";
 import { useJobQuery } from "@/api/jobs";
-import {
-  type IPrepSession,
-  useDeleteSession,
-  useQuestions,
-} from "@/api/sessions";
+import type { IPrepSession } from "@/api/sessions";
+import { useDeleteSession, useQuestions } from "@/api/sessions";
 import { JOB_DETAIL_PAGE, SESSIONS_PAGE } from "@/app.constants.ts";
 import { PrepSessionForm } from "@/components/prep-session/session/PrepSessionForm.tsx";
 import { getSessionTopicIds } from "@/components/prep-session/session.helpers.ts";

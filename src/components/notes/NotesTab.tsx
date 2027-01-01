@@ -1,13 +1,14 @@
 import { MagnifyingGlassIcon, SortAscendingIcon } from "@phosphor-icons/react";
-import { type ChangeEvent, useState } from "react";
+import type { ChangeEvent } from "react";
+import { useState } from "react";
 import type { INote } from "@/api/notes";
 import { useNotes } from "@/api/notes";
 import { NotesList } from "@/components/notes/NotesList.tsx";
+import type { TNoteSortKey } from "@/components/notes/notes.helpers.ts";
 import {
   filterNotes,
   NOTE_SORT_OPTIONS,
   sortNotes,
-  type TNoteSortKey,
 } from "@/components/notes/notes.helpers.ts";
 import { Button } from "@/components/ui/button.tsx";
 import {

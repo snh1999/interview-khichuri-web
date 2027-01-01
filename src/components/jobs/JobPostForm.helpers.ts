@@ -1,17 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  type DefaultValues,
-  type FieldErrors,
-  type Resolver,
-  useForm,
-} from "react-hook-form";
+import type { DefaultValues, FieldErrors, Resolver } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import type { $RefinementCtx } from "zod/v4/core";
 import { useAdminUpdateJob } from "@/api/admin/companies";
+import type { IJob } from "@/api/jobs";
 import {
-  type IJob,
   JOB_STATUS,
   useCreateJob,
   useMatchJobByUrl,

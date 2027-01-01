@@ -1,6 +1,7 @@
 import type { AutoAnimateOptions } from "@formkit/auto-animate";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
-import { type RefCallback, useCallback, useRef } from "react";
+import type { RefCallback } from "react";
+import { useCallback, useRef } from "react";
 
 export const useStrictSafeAutoAnimate = (
   options?: Partial<AutoAnimateOptions>

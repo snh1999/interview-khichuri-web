@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { TProfileFormData } from "@/components/job-profile/profile.helpers.ts";
+import type { TResumeContent } from "@/components/resume/job-profile/resume.helpers.ts";
 import {
   applyExtractedLookupIds,
   collectExtractedLookupNames,
   EMPTY_FORM,
   profileApplySchema,
-  type TResumeContent,
 } from "@/components/resume/job-profile/resume.helpers.ts";
 
 const identity = {

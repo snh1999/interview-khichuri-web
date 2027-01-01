@@ -1,8 +1,8 @@
 import { cn } from "cn";
+import type { TScoreTone } from "@/components/resume/resume.helpers.ts";
 import {
   getScoreTone,
   SCORE_TEXT_CLASS,
-  type TScoreTone,
 } from "@/components/resume/resume.helpers.ts";
 import { CircularProgress } from "@/components/ui/custom/CircularProgress.tsx";
 import { gradeFrom } from "@/lib/deterministic-score.ts";

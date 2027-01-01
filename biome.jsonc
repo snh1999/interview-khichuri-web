@@ -56,6 +56,11 @@
           }
         }
       },
+      "performance": {
+        "noJsxPropsBind": "error",
+        "noBarrelFile": "error",
+        "noNamespaceImport": "error"
+      },
       "suspicious": {
         "useBaseline": {
           "level": "error",

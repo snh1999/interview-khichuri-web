@@ -1,19 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { BaseSyntheticEvent } from "react";
 import { useEffect } from "react";
-import {
-  type DefaultValues,
-  type UseFormReturn,
-  useForm,
-} from "react-hook-form";
+import type { DefaultValues, UseFormReturn } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { generatePath, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { z } from "zod";
-import {
-  type IPrepSession,
-  useCreateSession,
-  useUpdateSession,
-} from "@/api/sessions";
+import type { IPrepSession } from "@/api/sessions";
+import { useCreateSession, useUpdateSession } from "@/api/sessions";
 import {
   DEFAULT_MAX_STRING_LENGTH,
   MAX_SHORT_LENGTH,

@@ -24,7 +24,8 @@ import {
   ItemContent,
   ItemMedia,
 } from "@/components/ui/item.tsx";
-import { type ISectionConfig, useResumeStore } from "@/store/resumeStore.ts";
+import type { ISectionConfig } from "@/store/resumeStore.ts";
+import { useResumeStore } from "@/store/resumeStore.ts";
 
 interface SectionManagerProps {
   sectionId: string;

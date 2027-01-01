@@ -1,16 +1,13 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: <> */
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
-import {
-  type ILookupEntry,
-  type TLookupSchema,
-  useLookups,
-} from "@/api/lookups";
+import type { ILookupEntry, TLookupSchema } from "@/api/lookups";
+import { useLookups } from "@/api/lookups";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";
-import {
-  FormCombobox,
-  type IComboboxOption,
-  type TComboboxProps,
+import type {
+  IComboboxOption,
+  TComboboxProps,
 } from "@/components/common/form/combobox/FormCombobox.tsx";
+import { FormCombobox } from "@/components/common/form/combobox/FormCombobox.tsx";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface IProps<T extends FieldValues> extends Partial<TComboboxProps<T>> {

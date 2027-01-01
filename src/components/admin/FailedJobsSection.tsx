@@ -1,8 +1,8 @@
 /** biome-ignore-all lint/performance/noJsxPropsBind: handlers need row data */
 import { useState } from "react";
 import { toast } from "sonner";
+import type { IAdminJob } from "@/api/admin/companies";
 import {
-  type IAdminJob,
   useAdminAiStatus,
   useFailedJobs,
   useRetryFailedJob,

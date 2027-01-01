@@ -1,10 +1,8 @@
 import MiniSearch from "minisearch";
 import type { IJob } from "@/api/jobs";
 import type { IPrepSession } from "@/api/sessions";
-import {
-  type IQuestionBankItem,
-  QUESTION_BANK,
-} from "@/lib/questions/question-bank.ts";
+import type { IQuestionBankItem } from "@/lib/questions/question-bank.ts";
+import { QUESTION_BANK } from "@/lib/questions/question-bank.ts";
 
 export interface TSearchResult<T> {
   id: string;

@@ -1,5 +1,6 @@
 import { DotsThreeIcon } from "@phosphor-icons/react";
-import { type ChangeEvent, type FormEvent, useMemo, useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
+import { useMemo, useState } from "react";
 import type { IAdminUser } from "@/api/admin";
 import {
   useBanUser,

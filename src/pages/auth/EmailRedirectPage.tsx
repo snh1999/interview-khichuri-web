@@ -1,9 +1,6 @@
 import { useLocation } from "react-router";
-import {
-  type FORGOT_PASSWORD_EMAIL_CONTEXT,
-  LOGIN_PAGE,
-  VERIFY_EMAIL_CONTEXT,
-} from "@/app.constants.ts";
+import type { FORGOT_PASSWORD_EMAIL_CONTEXT } from "@/app.constants.ts";
+import { LOGIN_PAGE, VERIFY_EMAIL_CONTEXT } from "@/app.constants.ts";
 import { AuthActionButton } from "@/components/auth/AuthActionButton.tsx";
 import { AuthLayout } from "@/components/auth/AuthLayout.tsx";
 import { LinkButton } from "@/components/ui/button/LinkButton.tsx";
@@ -12,8 +9,7 @@ import { sendVerificationEmail } from "@/lib/auth/auth-client.ts";
 import { EmptyPage } from "@/pages/EmptyPage.tsx";
 
 type TPageContext =
-  | typeof VERIFY_EMAIL_CONTEXT
-  | typeof FORGOT_PASSWORD_EMAIL_CONTEXT;
+  typeof VERIFY_EMAIL_CONTEXT | typeof FORGOT_PASSWORD_EMAIL_CONTEXT;
 
 interface IPageData {
   cardTitle: string;

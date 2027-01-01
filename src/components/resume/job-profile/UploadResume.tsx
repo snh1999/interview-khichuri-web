@@ -6,14 +6,8 @@ import {
   WarningIcon,
 } from "@phosphor-icons/react";
 import type React from "react";
-import {
-  type ChangeEvent,
-  type DragEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { ChangeEvent, DragEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { MAX_RESUMES } from "@/app.constants.ts";
 import { AsyncButton } from "@/components/ui/button/AsyncButton.tsx";

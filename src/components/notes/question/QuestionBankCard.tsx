@@ -19,10 +19,8 @@ import {
   Collapsible,
   CollapsibleContent,
 } from "@/components/ui/collapsible.tsx";
-import {
-  type IQuestionBankItem,
-  QUESTION_BANK_CATEGORY_LABELS,
-} from "@/lib/questions/question-bank.ts";
+import type { IQuestionBankItem } from "@/lib/questions/question-bank.ts";
+import { QUESTION_BANK_CATEGORY_LABELS } from "@/lib/questions/question-bank.ts";
 
 export const QuestionBankCard = ({
   item,

@@ -10,16 +10,26 @@ import { CanvasPageBanner } from "./CanvasPageBanner";
 import { CanvasEmptyState } from "./canvas/CanvasEmptyState";
 import { DrawingPreview } from "./canvas/DrawingPreview";
 import { ElementShape } from "./canvas/ElementShape";
+import type { ElementUpdate } from "./canvas/gestures";
+import {
+  applyWheelGesture,
+  buildDragChildrenMap,
+  createToolElement,
+  finalizeDrawing,
+  getDragUpdates,
+  getFrameAdoptionUpdates,
+  getMarqueeSelection,
+  getResizeChanges,
+  offsetElementChanges,
+  updateDrawingElement,
+} from "./canvas/gestures";
 import { InlineTextEditor } from "./canvas/InlineTextEditor";
 import { SelectionHandles } from "./canvas/SelectionHandles";
 import { SelectionMarquee } from "./canvas/SelectionMarquee";
 import { Toolbar } from "./Toolbar";
 import type {
   CanvasElement,
-  ElementChanges,
   FrameElement,
-  LineElement,
-  PenElement,
   Point,
   StampElement,
   TextElement,
@@ -29,17 +39,13 @@ import {
   getLockedElementIds,
   isElementContainedInFrame,
 } from "./utils/containment";
-import { getStampDefaults } from "./utils/stampConstants";
-import { getNextZIndex } from "./utils/zIndex";
 
 export const Canvas: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const isHandlingMouseUpRef = useRef(false);
   const dragRafRef = useRef<number | null>(null);
-  const pendingUpdatesRef = useRef<
-    { id: string; changes: ElementChanges }[] | null
-  >(null);
+  const pendingUpdatesRef = useRef<ElementUpdate[] | null>(null);
 
   // Granular store selectors to prevent re-renders when other slices change
   const currentTool = useSketchBuilderStore((s) => s.currentTool);
@@ -193,24 +199,7 @@ export const Canvas: React.FC = () => {
         .filter((el) => idsToMove.has(el.id) && !lockedIds.has(el.id))
         .map((el) => ({
           id: el.id,
-          changes: {
-            x: el.x + dx,
-            y: el.y + dy,
-            ...(el.type === "line" || el.type === "arrow"
-              ? {
-                  endX: (el.endX ?? el.x) + dx,
-                  endY: (el.endY ?? el.y) + dy,
-                }
-              : {}),
-            ...(el.type === "pen" && Array.isArray((el as PenElement).points)
-              ? {
-                  points: (el as PenElement).points.map((pt) => ({
-                    x: pt.x + dx,
-                    y: pt.y + dy,
-                  })),
-                }
-              : {}),
-          },
+          changes: offsetElementChanges(el, dx, dy),
         }));
 
       if (updates.length === 0) {
@@ -339,7 +328,6 @@ export const Canvas: React.FC = () => {
     { enableOnFormTags: false }
   );
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: verbatim source function; complexity acceptable at this boundary
   const handleMouseDown = (e: React.MouseEvent) => {
     if (editingTextId) {
       return;
@@ -355,140 +343,30 @@ export const Canvas: React.FC = () => {
       return;
     }
 
-    if (
-      [
-        "pen",
-        "rectangle",
-        "ellipse",
-        "line",
-        "arrow",
-        "text",
-        "frame",
-        "stamp",
-      ].includes(currentTool)
-    ) {
-      setIsDrawing(true);
-      const newId = generateSafeId("el");
-
-      if (currentTool === "pen") {
-        const penEl: PenElement = {
-          id: newId,
-          type: "pen",
-          name: "Freehand Stroke",
-          points: [{ x: worldPoint.x, y: worldPoint.y }],
-          strokeColor,
-          strokeWidth,
-          opacity,
-          x: worldPoint.x,
-          y: worldPoint.y,
-          width: 1,
-          height: 1,
-          zIndex: getNextZIndex(elements),
-        };
-        setCurrentDrawingElement(penEl);
-      } else if (currentTool === "text") {
-        const textEl: TextElement = {
-          id: newId,
-          type: "text",
-          name: "Text Label",
-          text: "",
-          fontSize: fontSize || 16,
-          fontWeight: "normal",
-          x: worldPoint.x,
-          y: worldPoint.y,
-          width: 180,
-          height: 32,
-          strokeColor,
-          fillColor: "transparent",
-          strokeWidth: 1,
-          opacity,
-          zIndex: getNextZIndex(elements),
-        };
-        addElement(textEl);
-        selectElements([newId]);
+    const placement = createToolElement(
+      currentTool,
+      generateSafeId("el"),
+      worldPoint,
+      {
+        strokeColor,
+        fillColor,
+        strokeWidth,
+        opacity,
+        fontSize,
+        cornerRadius,
+        roughness,
+        selectedStamp,
+      },
+      elements
+    );
+    if (placement) {
+      if (placement.mode === "place") {
+        addElement(placement.element);
+        selectElements([placement.element.id]);
         setCurrentTool("select");
-        setIsDrawing(false);
-      } else if (currentTool === "stamp" && selectedStamp) {
-        const defaults = getStampDefaults(selectedStamp);
-        const stampEl: StampElement = {
-          id: newId,
-          type: "stamp",
-          stampType: selectedStamp,
-          name: defaults.label,
-          label: defaults.label,
-          sublabel: defaults.sublabel,
-          x: worldPoint.x,
-          y: worldPoint.y,
-          width: defaults.width,
-          height: defaults.height,
-          strokeColor: strokeColor || defaults.strokeColor,
-          fillColor: fillColor || defaults.fillColor,
-          strokeWidth,
-          opacity,
-          cornerRadius,
-          zIndex: getNextZIndex(elements),
-        };
-        addElement(stampEl);
-        selectElements([newId]);
-        setCurrentTool("select");
-        setIsDrawing(false);
-      } else if (currentTool === "frame") {
-        const frameEl: FrameElement = {
-          id: newId,
-          type: "frame",
-          name: "Page Frame",
-          title: "New Page",
-          route: "/page",
-          preset: "desktop",
-          x: worldPoint.x,
-          y: worldPoint.y,
-          width: 20,
-          height: 20,
-          strokeColor: "#94a3b8",
-          fillColor: "#ffffff",
-          strokeWidth: 2,
-          opacity: 1,
-          zIndex: 1,
-          background: "#ffffff",
-        };
-        setCurrentDrawingElement(frameEl);
-      } else if (currentTool === "rectangle" || currentTool === "ellipse") {
-        const shapeEl: CanvasElement = {
-          id: newId,
-          type: currentTool,
-          name: `${currentTool} shape`,
-          x: worldPoint.x,
-          y: worldPoint.y,
-          width: 0,
-          height: 0,
-          strokeColor,
-          fillColor,
-          strokeWidth,
-          opacity,
-          cornerRadius: currentTool === "rectangle" ? cornerRadius : 0,
-          roughness,
-          zIndex: getNextZIndex(elements),
-        };
-        setCurrentDrawingElement(shapeEl);
-      } else if (currentTool === "line" || currentTool === "arrow") {
-        const lineEl: LineElement = {
-          id: newId,
-          type: currentTool,
-          name: `${currentTool} shape`,
-          x: worldPoint.x,
-          y: worldPoint.y,
-          width: 0,
-          height: 0,
-          endX: worldPoint.x,
-          endY: worldPoint.y,
-          strokeColor,
-          fillColor,
-          strokeWidth,
-          opacity,
-          roughness,
-          zIndex: getNextZIndex(elements),
-        };
-        setCurrentDrawingElement(lineEl);
+      } else {
+        setIsDrawing(true);
+        setCurrentDrawingElement(placement.element);
       }
       return;
     }
@@ -507,7 +385,7 @@ export const Canvas: React.FC = () => {
     }
   };
 
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: verbatim source function; complexity acceptable at this boundary
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: pointer-mode dispatch; each branch delegates its rules to gestures.ts
   const handleMouseMove = (e: React.MouseEvent) => {
     // Pan viewport at 60fps locally without store serialization bottleneck
     if (isPanning) {
@@ -523,55 +401,13 @@ export const Canvas: React.FC = () => {
     const worldPoint = screenToWorld(e.clientX, e.clientY);
 
     if (isDrawing && currentDrawingElement) {
-      if (currentDrawingElement.type === "pen") {
-        const penEl = currentDrawingElement as PenElement;
-        const newPt = { x: worldPoint.x, y: worldPoint.y };
-        const lastPt = penEl.points.at(-1);
-
-        // Skip jitter if mouse hasn't moved significantly
-        if (lastPt && Math.hypot(newPt.x - lastPt.x, newPt.y - lastPt.y) < 2) {
-          return;
-        }
-
-        const newPoints = [...penEl.points, newPt];
-        const minX = Math.min(penEl.x, newPt.x);
-        const minY = Math.min(penEl.y, newPt.y);
-        const maxX = Math.max(penEl.x + penEl.width, newPt.x);
-        const maxY = Math.max(penEl.y + penEl.height, newPt.y);
-
-        setCurrentDrawingElement({
-          ...penEl,
-          points: newPoints,
-          x: minX,
-          y: minY,
-          width: Math.max(1, maxX - minX),
-          height: Math.max(1, maxY - minY),
-        });
-      } else if (
-        currentDrawingElement.type === "line" ||
-        currentDrawingElement.type === "arrow"
-      ) {
-        const lineEl = currentDrawingElement as LineElement;
-        setCurrentDrawingElement({
-          ...lineEl,
-          endX: worldPoint.x,
-          endY: worldPoint.y,
-          width: Math.abs(worldPoint.x - lineEl.x),
-          height: Math.abs(worldPoint.y - lineEl.y),
-        });
-      } else {
-        const x = Math.min(dragStartPoint.x, worldPoint.x);
-        const y = Math.min(dragStartPoint.y, worldPoint.y);
-        const width = Math.abs(worldPoint.x - dragStartPoint.x);
-        const height = Math.abs(worldPoint.y - dragStartPoint.y);
-
-        setCurrentDrawingElement({
-          ...currentDrawingElement,
-          x,
-          y,
-          width: Math.max(5, width),
-          height: Math.max(5, height),
-        });
+      const next = updateDrawingElement(
+        currentDrawingElement,
+        dragStartPoint,
+        worldPoint
+      );
+      if (next !== currentDrawingElement) {
+        setCurrentDrawingElement(next);
       }
       return;
     }
@@ -585,54 +421,12 @@ export const Canvas: React.FC = () => {
         setHasMovedDuringDrag(true);
       }
 
-      // Collect all elements to move: selected elements + any indexed children of selected frames
-      const elementsToMove = new Map<
-        string,
-        { el: CanvasElement; dx: number; dy: number }
-      >();
-      const baseElements = dragBaseRef.current;
-
-      for (const id of selectedElementIds) {
-        const foundEl = baseElements.get(id);
-        if (foundEl) {
-          elementsToMove.set(id, { el: foundEl, dx, dy });
-        }
-      }
-
-      // 2. Lookup precomputed child element IDs from index (O(1) lookup during drag movement)
-      for (const childIds of dragChildrenMapRef.current.values()) {
-        for (const childId of childIds) {
-          if (!elementsToMove.has(childId)) {
-            const childEl = baseElements.get(childId);
-            if (childEl) {
-              elementsToMove.set(childId, { el: childEl, dx, dy });
-            }
-          }
-        }
-      }
-
-      const updates = Array.from(elementsToMove.entries()).map(
-        ([id, { el, dx: deltaX, dy: deltaY }]) => ({
-          id,
-          changes: {
-            x: el.x + deltaX,
-            y: el.y + deltaY,
-            ...(el.type === "line" || el.type === "arrow"
-              ? {
-                  endX: (el.endX ?? el.x) + deltaX,
-                  endY: (el.endY ?? el.y) + deltaY,
-                }
-              : {}),
-            ...(el.type === "pen" && Array.isArray((el as PenElement).points)
-              ? {
-                  points: (el as PenElement).points.map((pt) => ({
-                    x: pt.x + deltaX,
-                    y: pt.y + deltaY,
-                  })),
-                }
-              : {}),
-          },
-        })
+      const updates = getDragUpdates(
+        selectedElementIds,
+        dragBaseRef.current,
+        dragChildrenMapRef.current,
+        dx,
+        dy
       );
 
       // Throttle store updates to display refresh rate
@@ -655,41 +449,12 @@ export const Canvas: React.FC = () => {
         (element) => element.id === selectedElementIds[0]
       );
       if (el) {
-        const handle = isResizing;
-        const minDim = el.type === "frame" ? 100 : 10;
-        let newX = el.x;
-        let newY = el.y;
-        let newW = el.width;
-        let newH = el.height;
-
-        if (handle.includes("e")) {
-          newW = Math.max(minDim, worldPoint.x - el.x);
-        }
-        if (handle.includes("s")) {
-          newH = Math.max(minDim, worldPoint.y - el.y);
-        }
-        if (handle.includes("w")) {
-          const diff = el.x - worldPoint.x;
-          if (el.width + diff > minDim) {
-            newX = worldPoint.x;
-            newW = el.width + diff;
-          }
-        }
-        if (handle.includes("n")) {
-          const diff = el.y - worldPoint.y;
-          if (el.height + diff > minDim) {
-            newY = worldPoint.y;
-            newH = el.height + diff;
-          }
-        }
-
-        const resizeUpdates = [
+        pendingUpdatesRef.current = [
           {
             id: el.id,
-            changes: { x: newX, y: newY, width: newW, height: newH },
+            changes: getResizeChanges(el, isResizing, worldPoint),
           },
         ];
-        pendingUpdatesRef.current = resizeUpdates;
         if (!dragRafRef.current) {
           dragRafRef.current = requestAnimationFrame(() => {
             dragRafRef.current = null;
@@ -738,31 +503,9 @@ export const Canvas: React.FC = () => {
       }
 
       if (isDrawing && currentDrawingElement) {
-        // TODO: remove after user review confirmation - pen code not needed
-        const isPen = currentDrawingElement.type === "pen";
-        const penPoints = isPen
-          ? (currentDrawingElement as PenElement).points
-          : [];
-        const isValidPen =
-          isPen &&
-          penPoints.length >= 2 &&
-          penPoints.some(
-            (p) => p.x !== penPoints[0].x || p.y !== penPoints[0].y
-          );
-        const isValidShape =
-          !isPen &&
-          (currentDrawingElement.width > 5 || currentDrawingElement.height > 5);
-
-        if (isValidPen || isValidShape) {
-          let el = currentDrawingElement;
-          if (el.type === "frame") {
-            el = {
-              ...el,
-              fillColor: el.fillColor ?? el.background ?? "#ffffff",
-              background: el.background ?? el.fillColor ?? "#ffffff",
-            } as FrameElement;
-          }
-          addElement(el);
+        const finalized = finalizeDrawing(currentDrawingElement);
+        if (finalized) {
+          addElement(finalized);
         }
         setCurrentDrawingElement(null);
         setIsDrawing(false);
@@ -779,32 +522,13 @@ export const Canvas: React.FC = () => {
 
       // Commit marquee selection once on mouse up
       if (selectionBox) {
-        const boxMinX = Math.min(selectionBox.startX, selectionBox.endX);
-        const boxMaxX = Math.max(selectionBox.startX, selectionBox.endX);
-        const boxMinY = Math.min(selectionBox.startY, selectionBox.endY);
-        const boxMaxY = Math.max(selectionBox.startY, selectionBox.endY);
-
-        if (boxMaxX - boxMinX > 3 || boxMaxY - boxMinY > 3) {
-          const elementStateById = getEffectiveElementStateMap(elements);
-          const enclosedIds = elements
-            .filter((el) => {
-              const state = elementStateById.get(el.id);
-              if (state && (!state.visible || state.locked)) {
-                return false;
-              }
-              return (
-                el.x >= boxMinX &&
-                el.x + el.width <= boxMaxX &&
-                el.y >= boxMinY &&
-                el.y + el.height <= boxMaxY
-              );
-            })
-            .map((el) => el.id);
-
-          // biome-ignore lint/suspicious/noUnnecessaryConditions: guarded by prior checks or casts; biome cannot see the runtime narrowing
-          const initial = marqueeInitialSelectionRef.current || [];
-          const combined = Array.from(new Set([...initial, ...enclosedIds]));
-          selectElements(combined);
+        const selected = getMarqueeSelection(
+          elements,
+          selectionBox,
+          marqueeInitialSelectionRef.current
+        );
+        if (selected) {
+          selectElements(selected);
         }
         setSelectionBox(null);
       }
@@ -863,37 +587,11 @@ export const Canvas: React.FC = () => {
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const currentVp = activeViewportRef.current;
-      let nextVp = currentVp;
-
-      if (e.ctrlKey || e.metaKey) {
-        const zoomFactor = e.deltaY < 0 ? 1.06 : 0.94;
-        const newZoom = Math.min(
-          2.5,
-          Math.max(0.3, currentVp.zoom * zoomFactor)
-        );
-
-        const rect = container.getBoundingClientRect();
-        const mouseX = e.clientX - rect.left;
-        const mouseY = e.clientY - rect.top;
-
-        const newX =
-          mouseX - (mouseX - currentVp.x) * (newZoom / currentVp.zoom);
-        const newY =
-          mouseY - (mouseY - currentVp.y) * (newZoom / currentVp.zoom);
-
-        nextVp = { x: newX, y: newY, zoom: newZoom };
-      } else {
-        // Shift+wheel pans horizontally (mice only report deltaY; trackpads already send deltaX)
-        const dx = e.deltaX || (e.shiftKey ? e.deltaY : 0);
-        const dy = e.shiftKey ? 0 : e.deltaY;
-        nextVp = {
-          ...currentVp,
-          x: currentVp.x - dx,
-          y: currentVp.y - dy,
-        };
-      }
-
+      const nextVp = applyWheelGesture(
+        activeViewportRef.current,
+        container.getBoundingClientRect(),
+        e
+      );
       setActiveViewport(nextVp);
       persistViewport(nextVp);
     };
@@ -958,16 +656,9 @@ export const Canvas: React.FC = () => {
   // Start resizing a selected element (frame handles also adopt contained children)
   const handleResizeStart = useCallback(
     (el: CanvasElement, pos: string) => {
-      if (el.type === "frame") {
-        const contained = elements.filter((child) =>
-          isElementContainedInFrame(child, el as FrameElement)
-        );
-        const updates = contained
-          .filter((child) => child.frameId !== el.id)
-          .map((child) => ({ id: child.id, changes: { frameId: el.id } }));
-        if (updates.length > 0) {
-          updateElements(updates);
-        }
+      const updates = getFrameAdoptionUpdates(elements, el);
+      if (updates.length > 0) {
+        updateElements(updates);
       }
       recordHistory();
       setIsResizing(pos);
@@ -1108,34 +799,10 @@ export const Canvas: React.FC = () => {
                       effectiveSelected = [el.id];
                     }
 
-                    // Precompute frame children index ONCE at drag start (O(frames * elements) once, O(1) during drag)
-                    const childrenMap = new Map<string, string[]>();
-                    const selectedFrames = elements.filter(
-                      (elem) =>
-                        effectiveSelected.includes(elem.id) &&
-                        elem.type === "frame"
+                    dragChildrenMapRef.current = buildDragChildrenMap(
+                      elements,
+                      effectiveSelected
                     );
-                    for (const frame of selectedFrames) {
-                      const childIds: string[] = [];
-                      for (const child of elements) {
-                        if (
-                          child.id === frame.id ||
-                          effectiveSelected.includes(child.id)
-                        ) {
-                          continue;
-                        }
-                        if (
-                          isElementContainedInFrame(
-                            child,
-                            frame as FrameElement
-                          )
-                        ) {
-                          childIds.push(child.id);
-                        }
-                      }
-                      childrenMap.set(frame.id, childIds);
-                    }
-                    dragChildrenMapRef.current = childrenMap;
                     dragBaseRef.current = new Map(
                       elements.map((elem) => [elem.id, elem])
                     );

@@ -1,6 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import { useLocation } from "react-router";
-import { describe, expect, it, type Mock, vi } from "vitest";
+import type { Mock } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LoginForm } from "@/components/auth/login/LoginForm.tsx";
 import { Toaster } from "@/components/ui/sonner.tsx";
 import { signIn } from "@/lib/auth/auth-client.ts";

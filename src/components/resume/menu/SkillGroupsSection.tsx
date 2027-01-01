@@ -1,10 +1,8 @@
 import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { FormInput } from "@/components/common/form/FormInput.tsx";
-import {
-  MAX_SKILL_GROUPS,
-  type TResumeFormData,
-} from "@/components/resume/job-profile/resume.helpers.ts";
+import type { TResumeFormData } from "@/components/resume/job-profile/resume.helpers.ts";
+import { MAX_SKILL_GROUPS } from "@/components/resume/job-profile/resume.helpers.ts";
 import { Button } from "@/components/ui/button.tsx";
 import {
   Card,

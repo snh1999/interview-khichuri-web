@@ -1,10 +1,6 @@
 import { useDeferredValue, useMemo } from "react";
-import {
-  type IJob,
-  type TJobSortKey,
-  useCompanyJobs,
-  useDiscoverJobs,
-} from "@/api/jobs";
+import type { IJob, TJobSortKey } from "@/api/jobs";
+import { useCompanyJobs, useDiscoverJobs } from "@/api/jobs";
 import { useProfileQuery } from "@/api/profile/profiles";
 import { JobDiscoveryCard } from "@/components/jobs/view/JobDiscoveryCard.tsx";
 import {

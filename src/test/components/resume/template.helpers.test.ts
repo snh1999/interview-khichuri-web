@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TResumeFormData } from "@/components/resume/job-profile/resume.helpers.ts";
-import {
-  resolveSkillGroups,
-  toSkillList,
-} from "@/components/resume/template.helpers.ts";
+import { resolveSkillGroups, toSkillList } from "@/components/resume/utils.ts";
 
 const group = (id: string, label: string, keywords: string) => ({
   id,

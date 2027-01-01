@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts";
 import type { IAdminStats } from "@/api/admin";
+import type { ChartConfig } from "@/components/ui/chart.tsx";
 import {
-  type ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,

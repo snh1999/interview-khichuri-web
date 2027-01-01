@@ -2,12 +2,14 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiClient, queryKeys } from "@/api";
 import type { TApiKeyProvider } from "@/api/keys";
 import { api } from "@/lib/api-client";
+import type {
+  IAtsCacheEntry,
+  IAtsScoreFilter,
+  IStandaloneReviewCacheEntry,
+} from "@/lib/storage/indexdb.ts";
 import {
   getAtsScoreEntries,
   getCachedStandaloneReview,
-  type IAtsCacheEntry,
-  type IAtsScoreFilter,
-  type IStandaloneReviewCacheEntry,
   setAtsScore,
   setStandaloneReview,
 } from "@/lib/storage/indexdb.ts";
@@ -51,10 +53,7 @@ interface IScoreResumeDto {
 }
 
 export type TStandaloneCategoryKey =
-  | "toneAndStyle"
-  | "content"
-  | "structure"
-  | "skills";
+  "toneAndStyle" | "content" | "structure" | "skills";
 
 export interface TStandaloneCategory {
   key: TStandaloneCategoryKey;

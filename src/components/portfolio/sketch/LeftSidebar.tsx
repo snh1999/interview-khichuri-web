@@ -2,7 +2,8 @@ import type React from "react";
 import { useCallback, useState } from "react";
 import { LibraryTab } from "./left/LibraryTab";
 import { PagesTab } from "./left/PagesTab";
-import { type SidebarTab, SidebarTabs } from "./left/SidebarTabs";
+import type { SidebarTab } from "./left/SidebarTabs";
+import { SidebarTabs } from "./left/SidebarTabs";
 import { TemplatesTab } from "./left/TemplatesTab";
 
 export const LeftSidebar: React.FC = () => {

@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import type { IApiKey } from "@/api/keys";
 import {
-  type IApiKey,
   providerNeedsBaseUrl,
   useActivateApiKey,
   useDeleteApiKey,

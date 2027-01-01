@@ -3,11 +3,13 @@ import { generatePath, useNavigate, useSearchParams } from "react-router";
 import type { TJobStatus } from "@/api/jobs";
 import { JOB_STATUS } from "@/api/jobs";
 import { JOB_DETAIL_PAGE } from "@/app.constants.ts";
+import type {
+  TJobDatePresetKey,
+  TJobDateTypeSelection,
+} from "@/components/jobs/filters/jobDatePresets.ts";
 import {
   DATE_TYPE_SELECTIONS,
   getDatePreset,
-  type TJobDatePresetKey,
-  type TJobDateTypeSelection,
 } from "@/components/jobs/filters/jobDatePresets.ts";
 import { usePaste } from "@/hooks/usePaste.ts";
 import { isHttpUrl } from "@/lib/utils.ts";

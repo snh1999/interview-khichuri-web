@@ -3,7 +3,8 @@ import { renderHook } from "@testing-library/react";
 import { HttpResponse, http } from "msw/http";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import { type IJob, useTrackJob } from "@/api/jobs";
+import type { IJob } from "@/api/jobs";
+import { useTrackJob } from "@/api/jobs";
 import { server } from "@/test/msw/server.ts";
 
 const job: IJob = {

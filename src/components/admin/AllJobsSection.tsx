@@ -1,15 +1,11 @@
 import type { ColumnDef, ColumnVisibilityState } from "@tanstack/react-table";
 import { useCallback, useMemo, useState } from "react";
-import {
-  COMPANY_PROVIDERS,
-  type IAdminJob,
-  type IAdminJobsQuery,
-  useAdminJobs,
-} from "@/api/admin/companies";
+import type { IAdminJob, IAdminJobsQuery } from "@/api/admin/companies";
+import { COMPANY_PROVIDERS, useAdminJobs } from "@/api/admin/companies";
 import { JOB_STATES } from "@/api/jobs";
 import { AdminJobRowActions } from "@/components/admin/AdminJobRowActions.tsx";
+import type { adminTableFeatures } from "@/components/admin/data-table/data-table.tsx";
 import {
-  type adminTableFeatures,
   DataTable,
   DataTableSkeleton,
 } from "@/components/admin/data-table/data-table.tsx";

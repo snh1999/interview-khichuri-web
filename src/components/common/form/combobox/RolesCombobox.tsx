@@ -1,10 +1,9 @@
 import type { FieldValues } from "react-hook-form";
-import { type ILookupEntry, useCreateLookup, useRoles } from "@/api/lookups";
+import type { ILookupEntry } from "@/api/lookups";
+import { useCreateLookup, useRoles } from "@/api/lookups";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";
-import {
-  FormCombobox,
-  type TComboboxProps,
-} from "@/components/common/form/combobox/FormCombobox.tsx";
+import type { TComboboxProps } from "@/components/common/form/combobox/FormCombobox.tsx";
+import { FormCombobox } from "@/components/common/form/combobox/FormCombobox.tsx";
 import { Skeleton } from "@/components/ui/skeleton";
 import { capitalizeFirst } from "@/lib/utils";
 

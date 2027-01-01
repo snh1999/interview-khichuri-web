@@ -1,8 +1,8 @@
 import { PlusCircleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import type { ISessionWithQuestions } from "@/api/sessions";
+import type { IInterview } from "@/api/sessions/interviews.ts";
 import {
-  type IInterview,
   useClearInterviewArchive,
   useClearLocalInterviewState,
   useDeleteInterview,

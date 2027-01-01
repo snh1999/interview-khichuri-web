@@ -6,16 +6,14 @@ import { useParams } from "react-router";
 import { toast } from "sonner";
 import { useGetResumeById, useUpdateResume } from "@/api/resumes";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense.tsx";
+import type { TResumeFormData } from "@/components/resume/job-profile/resume.helpers.ts";
 import {
   mergeIntoFormData,
   resumeFormSchema,
-  type TResumeFormData,
 } from "@/components/resume/job-profile/resume.helpers.ts";
 import { ResumeFormPanel } from "@/components/resume/menu/ResumeFormPanel.tsx";
-import {
-  ResumeSettingsMenu,
-  type ResumeSettingsValue,
-} from "@/components/resume/menu/ResumeSettings.tsx";
+import type { ResumeSettingsValue } from "@/components/resume/menu/ResumeSettings.tsx";
+import { ResumeSettingsMenu } from "@/components/resume/menu/ResumeSettings.tsx";
 import { RenderProvider } from "@/components/resume/PDFAdapter.tsx";
 import {
   useTemplatePdfSettings,

@@ -1,6 +1,7 @@
 import { BriefcaseIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
-import { type IJobWithTrack, useFavoriteToggle } from "@/api/jobs";
+import type { IJobWithTrack } from "@/api/jobs";
+import { useFavoriteToggle } from "@/api/jobs";
 import { FavoriteButton } from "@/components/common/FavoriteButton.tsx";
 import { FitCircle } from "@/components/jobs/FitCircle.tsx";
 import { getDateInfo, STATUS_LABEL } from "@/components/jobs/jobs.helpers";

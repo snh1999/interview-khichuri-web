@@ -1,12 +1,9 @@
 import type { ColumnDef, ColumnVisibilityState } from "@tanstack/react-table";
 import { useCallback, useMemo, useState } from "react";
+import type { IAdminUser } from "@/api/admin";
+import { useAdminUsersQuery, useAdminUsersQueryParams } from "@/api/admin";
+import type { adminTableFeatures } from "@/components/admin/data-table/data-table.tsx";
 import {
-  type IAdminUser,
-  useAdminUsersQuery,
-  useAdminUsersQueryParams,
-} from "@/api/admin";
-import {
-  type adminTableFeatures,
   DataTable,
   DataTableSkeleton,
 } from "@/components/admin/data-table/data-table.tsx";

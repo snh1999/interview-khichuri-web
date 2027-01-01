@@ -2,10 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { IJob } from "@/api/jobs";
 import { FitCircle } from "@/components/jobs/FitCircle.tsx";
-import {
-  GutterCard,
-  type StatusVariant,
-} from "@/components/ui/custom/GutterCard.tsx";
+import type { StatusVariant } from "@/components/ui/custom/GutterCard.tsx";
+import { GutterCard } from "@/components/ui/custom/GutterCard.tsx";
 import { capitalizeFirst } from "@/lib/utils.ts";
 
 interface IProps {

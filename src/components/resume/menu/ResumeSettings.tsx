@@ -1,4 +1,5 @@
-import { FONT_FAMILIES, type TFontFamily } from "@/components/resume/font.ts";
+import type { TFontFamily } from "@/components/resume/font.ts";
+import { FONT_FAMILIES } from "@/components/resume/font.ts";
 import { TemplatePicker } from "@/components/resume/menu/TemplatePicker.tsx";
 import type {
   PdfSettings,

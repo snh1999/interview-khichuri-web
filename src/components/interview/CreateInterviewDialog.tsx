@@ -2,10 +2,10 @@ import { useCallback, useMemo } from "react";
 import { useController } from "react-hook-form";
 import { useJobQuery } from "@/api/jobs";
 import type { ISessionWithQuestions } from "@/api/sessions";
+import type { TInterviewMode } from "@/api/sessions/interviews.ts";
 import {
   FOCUS_TYPE_OPTIONS,
   INTERVIEW_MODE_OPTIONS,
-  type TInterviewMode,
 } from "@/api/sessions/interviews.ts";
 import { AiDialog } from "@/components/common/ai/AiDialog.tsx";
 import { TopicsAppCombobox } from "@/components/common/form/combobox/TopicsAppCombobox.tsx";

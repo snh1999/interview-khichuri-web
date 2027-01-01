@@ -52,6 +52,7 @@ export interface IApiMapping {
   titleField: string;
   locationField?: string;
   descriptionField?: string;
+  descriptionTemplate?: string;
   skipFirst?: number;
   pageParam?: string;
   maxPages?: number;

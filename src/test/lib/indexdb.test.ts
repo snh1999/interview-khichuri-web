@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { IAtsCacheEntry } from "@/lib/storage/indexdb.ts";
 import {
   ARCHIVE_STORE,
   clearAtsScores,
@@ -9,7 +10,6 @@ import {
   getAtsScoreEntries,
   getCachedStandaloneReview,
   getDb,
-  type IAtsCacheEntry,
   REVIEWS_STORE,
   retryLocalEntryCleanup,
   SCORES_STORE,

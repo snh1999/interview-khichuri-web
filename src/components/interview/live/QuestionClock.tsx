@@ -1,12 +1,6 @@
 import { ClockIcon } from "@phosphor-icons/react";
-import {
-  memo,
-  type RefObject,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { RefObject } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 
 export interface IInterviewTimingRefs {
   startRef: RefObject<number>;

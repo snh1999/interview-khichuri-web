@@ -1,4 +1,5 @@
-import { type ComponentProps, lazy, Suspense } from "react";
+import type { ComponentProps } from "react";
+import { lazy, Suspense } from "react";
 
 const HighlightedCode = lazy(() => import("./HighlightedCode"));
 

@@ -1,10 +1,9 @@
-import { type KeyboardEvent, useEffect, useMemo, useRef } from "react";
+import type { KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useCompanies } from "@/api/lookups";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";
-import {
-  AppCombobox,
-  type IComboboxOption,
-} from "@/components/common/form/combobox/AppCombobox.tsx";
+import type { IComboboxOption } from "@/components/common/form/combobox/AppCombobox.tsx";
+import { AppCombobox } from "@/components/common/form/combobox/AppCombobox.tsx";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface ICompaniesComboboxProps {

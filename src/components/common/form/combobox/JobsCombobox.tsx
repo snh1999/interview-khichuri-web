@@ -1,10 +1,9 @@
 import type { FieldValues } from "react-hook-form";
-import { type IJobWithTrack, useGetJobs } from "@/api/jobs";
+import type { IJobWithTrack } from "@/api/jobs";
+import { useGetJobs } from "@/api/jobs";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense";
-import {
-  FormCombobox,
-  type TComboboxProps,
-} from "@/components/common/form/combobox/FormCombobox.tsx";
+import type { TComboboxProps } from "@/components/common/form/combobox/FormCombobox.tsx";
+import { FormCombobox } from "@/components/common/form/combobox/FormCombobox.tsx";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const comboboxFallback = () => <Skeleton className="h-7 w-full rounded-md" />;

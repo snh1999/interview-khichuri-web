@@ -4,12 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { IJob } from "@/api/jobs";
 import type { IResume, TAtsCategory } from "@/api/resumes";
 import { ATSReview } from "@/components/resume/ats/ATSReview.tsx";
-import {
-  clearAtsScores,
-  getDb,
-  type IAtsCacheEntry,
-  SCORES_STORE,
-} from "@/lib/storage/indexdb";
+import type { IAtsCacheEntry } from "@/lib/storage/indexdb";
+import { clearAtsScores, getDb, SCORES_STORE } from "@/lib/storage/indexdb";
 import { server } from "@/test/msw/server.ts";
 import { render } from "@/test/render.tsx";
 

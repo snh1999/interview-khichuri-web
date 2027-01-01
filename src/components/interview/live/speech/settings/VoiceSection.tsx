@@ -1,11 +1,13 @@
 import { ArrowsClockwiseIcon, CheckIcon } from "@phosphor-icons/react";
 import { cn } from "cn";
 import { useCallback } from "react";
+import type {
+  IGeminiVoice,
+  ISpeechSettings,
+  IVoiceOption,
+} from "@/components/interview/live/speech/speech.ts";
 import {
   GEMINI_VOICES,
-  type IGeminiVoice,
-  type ISpeechSettings,
-  type IVoiceOption,
   PITCH_MAX,
   PITCH_MIN,
   RATE_MAX,

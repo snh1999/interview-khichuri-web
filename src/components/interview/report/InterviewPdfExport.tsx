@@ -1,9 +1,7 @@
 import { DownloadSimpleIcon } from "@phosphor-icons/react";
 import { useState } from "react";
-import {
-  type IInterview,
-  useInterviewArchive,
-} from "@/api/sessions/interviews.ts";
+import type { IInterview } from "@/api/sessions/interviews.ts";
+import { useInterviewArchive } from "@/api/sessions/interviews.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { Checkbox } from "@/components/ui/checkbox.tsx";
 import {
@@ -15,11 +13,8 @@ import {
   DrawLogTitle,
 } from "@/components/ui/custom/DrawLog";
 import { Label } from "@/components/ui/label.tsx";
-import {
-  ReportPdfTemplate,
-  SECTION_OPTIONS,
-  type TSectionKey,
-} from "./ReportPdfTemplate.tsx";
+import type { TSectionKey } from "./ReportPdfTemplate.tsx";
+import { ReportPdfTemplate, SECTION_OPTIONS } from "./ReportPdfTemplate.tsx";
 
 interface IProps {
   open: boolean;

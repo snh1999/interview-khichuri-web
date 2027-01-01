@@ -17,13 +17,13 @@ import { profileToFormData } from "@/components/job-profile/profile.helpers.ts";
 import { AddResume } from "@/components/resume/job-profile/AddResume.tsx";
 import { ExtractPreviewDialog } from "@/components/resume/job-profile/preview/ExtractPreviewDialog.tsx";
 import { ResumeListItem } from "@/components/resume/job-profile/ResumeListItem.tsx";
+import type { TResumeContent } from "@/components/resume/job-profile/resume.helpers.ts";
 import {
   applyExtractedLookupIds,
   collectExtractedLookupNames,
   EMPTY_FORM,
   mergeIntoFormData,
   profileApplySchema,
-  type TResumeContent,
 } from "@/components/resume/job-profile/resume.helpers.ts";
 import { ViewResume } from "@/components/resume/job-profile/ViewResume.tsx";
 import { Button } from "@/components/ui/button.tsx";

@@ -2,14 +2,12 @@ import { TrashIcon } from "@phosphor-icons/react";
 import type { ColumnDef, ColumnVisibilityState } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import type { IAdminPromptsQuery } from "@/api/admin/prompts";
+import { useAdminDeletePrompt, useAdminPrompts } from "@/api/admin/prompts";
+import type { IPrompt } from "@/api/prompts";
+import { PROMPT_TYPE_LABELS, PROMPT_TYPES } from "@/api/prompts";
+import type { adminTableFeatures } from "@/components/admin/data-table/data-table.tsx";
 import {
-  type IAdminPromptsQuery,
-  useAdminDeletePrompt,
-  useAdminPrompts,
-} from "@/api/admin/prompts";
-import { type IPrompt, PROMPT_TYPE_LABELS, PROMPT_TYPES } from "@/api/prompts";
-import {
-  type adminTableFeatures,
   DataTable,
   DataTableSkeleton,
 } from "@/components/admin/data-table/data-table.tsx";

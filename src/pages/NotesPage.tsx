@@ -4,7 +4,8 @@ import {
   PlusCircleIcon,
 } from "@phosphor-icons/react";
 import { useState } from "react";
-import { type INote, useGetNote, useUpdateNote } from "@/api/notes";
+import type { INote } from "@/api/notes";
+import { useGetNote, useUpdateNote } from "@/api/notes";
 import { AppErrorSuspense } from "@/components/common/boundary/AppErrorSuspense.tsx";
 import { PageHeader } from "@/components/common/PageHeader.tsx";
 import { NoteDetailDrawer } from "@/components/notes/NoteDetailDrawer.tsx";
